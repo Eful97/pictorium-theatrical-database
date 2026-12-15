@@ -127,3 +127,13 @@ test("buildSnapshot: a requested title is checked only in its region, with the r
   assert.equal(snap.regions.IN["7777"], undefined)
   assert.ok(snap.regions.US === undefined && snap.regions.IT && snap.regions.IN) // a failed request title never knocks a region out
 })
+
+test("buildSnapshot: far-ahead discover list covers tomorrow..+180 days, past one ends today", async () => {
+  const seen = []
+  const getJson = async (path, params) => {
+    if (path === "/discover/movie" && params.page === "1") seen.push([params["release_date.gte"], params["release_date.lte"]])
+    return fakeGetJson()(path, params)
+  }
+  await buildSnapshot({ getJson, regions: ["IT"], now: NOW })
+  assert.deepEqual(seen, [["2026-08-17", "2026-12-15"], ["2026-12-16", "2027-06-13"]])
+})

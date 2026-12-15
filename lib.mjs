@@ -4,6 +4,7 @@
 
 export const SCHEMA_VERSION = 1
 export const WINDOW_DAYS = 120 // "still in theaters" window after the theatrical date
+export const FUTURE_DAYS = 180 // far-ahead window: TMDB /movie/upcoming stops ~3 weeks out
 export const LIST_PAGES = 10 // TMDB pages per region and list (20 titles each, most popular first)
 export const VERIFY_MIN_AGE_DAYS = 7 // younger than this in theaters: JustWatch is not asked, it is not streaming yet
 export const MIN_ENTRIES = 20 // below this a run is considered broken and writes nothing
@@ -127,6 +128,8 @@ export async function buildSnapshot({
   const iso = (ms) => new Date(ms).toISOString().slice(0, 10)
   const from = iso(now - WINDOW_DAYS * DAY_MS)
   const today = iso(now)
+  const tomorrow = iso(now + DAY_MS)
+  const until = iso(now + FUTURE_DAYS * DAY_MS)
   // 1. candidate ids per region: released in the region's theaters inside the
   //    window (discover: a re-release of an old film is dropped later by its
   //    providers) + TMDB's own upcoming list.
@@ -149,6 +152,18 @@ export async function buildSnapshot({
       region,
       path: "/movie/upcoming",
       params: { region, page: String(p + 1) },
+    }))).concat(Array.from({ length: pages }, (_, p) => ({
+      region,
+      path: "/discover/movie",
+      params: {
+        region,
+        page: String(p + 1),
+        with_release_type: "2|3",
+        "release_date.gte": tomorrow,
+        "release_date.lte": until,
+        sort_by: "popularity.desc",
+        include_adult: "false",
+      },
     }))))
   let listFailures = 0
   await mapLimit(listJobs, concurrency, async ({ region, path, params }) => {
