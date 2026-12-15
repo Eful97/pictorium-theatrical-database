@@ -254,7 +254,7 @@ export function statsBlock(snapshot, allRegions = REGIONS) {
     `### ${distinct} movies mapped in ${covered} regions`,
     `Updated ${snapshot.generatedAt.slice(0, 16).replace("T", " ")} UTC`,
     "",
-    "| Region | In theaters | Upcoming | Total |",
+    "| Region | In theaters | Upcoming | Saved |",
     "| --- | ---: | ---: | ---: |",
     ...rows.map((r) =>
       r.covered

@@ -11,7 +11,7 @@ Which movies are **in theaters or coming soon, but not available to stream or re
 ### 832 movies mapped in 23 regions
 Updated 2026-12-15 16:20 UTC
 
-| Region | In theaters | Upcoming | Total |
+| Region | In theaters | Upcoming | Saved |
 | --- | ---: | ---: | ---: |
 | 🇫🇷 France | 83 | 53 | **136** |
 | 🇹🇷 Türkiye | 91 | 12 | **103** |
