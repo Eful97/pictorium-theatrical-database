@@ -11,7 +11,10 @@ One small JSON file, keyed by region and TMDB movie id. No API key, no rate limi
 ## Titles now
 
 <!-- stats:start -->
-- Updated: pending first run
+- Updated: 2026-12-15T16:16:20.344Z
+- Distinct titles: 832
+- In theaters (region entries): 1370
+- Upcoming (region entries): 440
 <!-- stats:end -->
 
 ## Use it
