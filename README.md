@@ -13,7 +13,7 @@ One small JSON file, keyed by region and TMDB movie id. No API key, no rate limi
 Titles saved (mapped) in the last run, per region. The README is refreshed on every run.
 
 <!-- stats:start -->
-**Updated 2026-12-15 16:16 UTC** · 832 distinct titles · 23/23 regions covered
+**Updated 2026-12-15 16:18 UTC** · 832 distinct titles · 23/23 regions covered
 
 | Region | In theaters | Upcoming | Saved |
 | --- | ---: | ---: | ---: |
