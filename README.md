@@ -65,4 +65,4 @@ Free to use, including commercial, under [CC BY 4.0](LICENSE). **You must credit
 
 > Data from [Pictorium Theatrical Database](https://github.com/Eful97/pictorium-theatrical-database), CC BY 4.0
 
-If you changed the data, say so. This product uses the TMDB API but is not endorsed or certified by TMDB.
+If you changed the data, say so. This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability data comes from [JustWatch](https://www.justwatch.com/), through TMDB.
