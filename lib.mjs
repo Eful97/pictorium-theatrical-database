@@ -4,7 +4,7 @@
 
 export const SCHEMA_VERSION = 1
 export const WINDOW_DAYS = 120 // "still in theaters" window after the theatrical date
-export const LIST_PAGES = 5 // TMDB pages per region and list (20 titles each, most popular first)
+export const LIST_PAGES = 10 // TMDB pages per region and list (20 titles each, most popular first)
 export const VERIFY_MIN_AGE_DAYS = 7 // younger than this in theaters: JustWatch is not asked, it is not streaming yet
 export const MIN_ENTRIES = 20 // below this a run is considered broken and writes nothing
 export const MAX_FAILURE_RATIO = 0.2 // detail requests allowed to fail before the run is rejected
