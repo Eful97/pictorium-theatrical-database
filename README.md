@@ -42,7 +42,7 @@ Updated 2026-12-15 16:24 UTC
 
 ## Is a movie missing or wrong?
 
-[Request a title](https://github.com/Eful97/pictorium-theatrical-database/issues/new?template=request-title.yml) with its TMDB id or link. The next run checks it in every region, answers on the issue and closes it.
+[Request a title](https://github.com/Eful97/pictorium-theatrical-database/issues/new?template=request-title.yml) with its TMDB id or link and the region. The next run checks the movie in that country, answers on the issue and closes it.
 
 Already streaming but still listed? [Report it](https://github.com/Eful97/pictorium-theatrical-database/issues/new?template=wrong-status.yml).
 

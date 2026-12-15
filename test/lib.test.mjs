@@ -1,7 +1,7 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import {
-  applyStats, buildSnapshot, classify, digitalDate, hasProviders, parseIssueTmdbId, theatricalDate, MIN_ENTRIES,
+  applyStats, buildSnapshot, classify, digitalDate, hasProviders, parseIssueRegion, parseIssueTmdbId, theatricalDate, MIN_ENTRIES,
 } from "../lib.mjs"
 
 const NOW = Date.parse("2026-12-15T00:00:00Z")
@@ -94,20 +94,36 @@ test("parseIssueTmdbId: id or movie link from the form field, nothing else", () 
   assert.equal(parseIssueTmdbId(undefined), null)
 })
 
-test("buildSnapshot: requested ids are checked in every region and reported", async () => {
+test("parseIssueRegion: region from the dropdown, only known codes", () => {
+  const form = (v) => `### TMDB id or link\n\n603\n\n### Region\n\n${v}`
+  assert.equal(parseIssueRegion(form("India (IN)")), "IN")
+  assert.equal(parseIssueRegion(form("IT")), "IT")
+  assert.equal(parseIssueRegion(form("Atlantis (XX)")), null)
+  assert.equal(parseIssueRegion(form("_No response_")), null)
+  assert.equal(parseIssueRegion("### TMDB id or link\n\n603"), null)
+})
+
+test("buildSnapshot: a requested title is checked only in its region, with the regional theatrical date", async () => {
   const base = fakeGetJson()
   const getJson = async (path, params) => {
-    if (path === "/movie/7777") return { id: 7777, release_date: "2026-12-01", release_dates: rd("IT", [{ type: 3, release_date: "2026-12-01T00:00:00.000Z" }]), "watch/providers": { results: { US: { rent: [{ provider_id: 2 }] } } } }
+    // 7777: released in theaters in IT only; global release_date is recent too
+    if (path === "/movie/7777") return { id: 7777, release_date: "2026-12-01", release_dates: rd("IT", [{ type: 3, release_date: "2026-12-01T00:00:00.000Z" }]), "watch/providers": { results: {} } }
     if (path === "/movie/8888") throw Object.assign(new Error("nf"), { status: 404 })
     if (path === "/movie/9999") throw Object.assign(new Error("down"), { status: 500 })
     return base(path, params)
   }
   const seen = new Map()
-  const snap = await buildSnapshot({ getJson, regions: ["IT", "US", "FR", "DE", "ES", "PT", "PL", "GB"], now: NOW, requestedIds: [7777, 8888, 9999], onRequested: (id, o) => seen.set(id, o) })
-  assert.equal(seen.get(7777).outcome, "listed")
-  assert.ok(seen.get(7777).regions.includes("IT")) // in theaters
-  assert.ok(!seen.get(7777).regions.includes("US")) // has providers there
-  assert.equal(seen.get(8888).outcome, "not-found")
-  assert.equal(seen.get(9999).outcome, "error")
-  assert.ok(snap.regions.US && snap.regions.IT) // a failed request title never knocks a region out
+  const regions = ["IT", "IN", "FR", "DE", "ES", "PT", "PL", "GB"]
+  const snap = await buildSnapshot({
+    getJson, regions, now: NOW,
+    requested: [{ id: 7777, region: "IT" }, { id: 7777, region: "IN" }, { id: 8888, region: "IT" }, { id: 9999, region: "FR" }],
+    onRequested: (id, region, o) => seen.set(`${id}:${region}`, o.outcome),
+  })
+  assert.equal(seen.get("7777:IT"), "listed")
+  assert.equal(seen.get("7777:IN"), "available") // no IN theatrical date: not listed, and no global fallback
+  assert.equal(seen.get("8888:IT"), "not-found")
+  assert.equal(seen.get("9999:FR"), "error")
+  assert.ok(snap.regions.IT["7777"])
+  assert.equal(snap.regions.IN["7777"], undefined)
+  assert.ok(snap.regions.US === undefined && snap.regions.IT && snap.regions.IN) // a failed request title never knocks a region out
 })

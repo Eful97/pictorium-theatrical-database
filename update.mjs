@@ -4,7 +4,7 @@
 // Env: TMDB_API_KEY (v3 key or v4 read token), GITHUB_TOKEN + GITHUB_REPOSITORY
 // (optional: read the open title-request issues). Writes nothing when the run looks broken.
 import { readFileSync, writeFileSync, existsSync } from "node:fs"
-import { REQUEST_TTL_DAYS, applyStats, buildSnapshot, parseIssueTmdbId } from "./lib.mjs"
+import { REGIONS, REQUEST_TTL_DAYS, applyStats, buildSnapshot, parseIssueRegion, parseIssueTmdbId } from "./lib.mjs"
 import { createJwVerifier, pruneCache } from "./jw.mjs"
 
 const API = "https://api.themoviedb.org/3"
@@ -61,42 +61,46 @@ async function loadIssues() {
 const DAY_MS = 24 * 60 * 60 * 1000
 const today = new Date().toISOString().slice(0, 10)
 
-// Remembered requests, minus the expired ones.
+// Remembered requests ("<tmdb id>:<region>"), minus the expired ones.
 const requests = readJson("requests.json", {})
-for (const [id, r] of Object.entries(requests)) {
-  if (!/^\d+$/.test(id) || !(Date.now() - Date.parse(r?.addedAt) < REQUEST_TTL_DAYS * DAY_MS)) delete requests[id]
+for (const [key, r] of Object.entries(requests)) {
+  const [id, region] = key.split(":")
+  if (!/^\d+$/.test(id) || !REGIONS.includes(region) || !(Date.now() - Date.parse(r?.addedAt) < REQUEST_TTL_DAYS * DAY_MS)) delete requests[key]
 }
 
 const results = [] // answered by post-issue-results.mjs after the data commit
-const issueIds = new Map() // tmdb id -> issue numbers
+const issueKeys = new Map() // "<tmdb id>:<region>" -> issue numbers
 for (const issue of await loadIssues()) {
   const id = parseIssueTmdbId(issue.body)
-  if (!id) { results.push({ number: issue.number, outcome: "invalid" }); continue }
-  if (!issueIds.has(id)) issueIds.set(id, [])
-  issueIds.get(id).push(issue.number)
+  const region = parseIssueRegion(issue.body)
+  if (!id || !region) { results.push({ number: issue.number, outcome: "invalid" }); continue }
+  const key = `${id}:${region}`
+  if (!issueKeys.has(key)) issueKeys.set(key, [])
+  issueKeys.get(key).push(issue.number)
 }
 
-const requestedIds = [...new Set([...Object.keys(requests).map(Number), ...issueIds.keys()])]
+const keys = [...new Set([...Object.keys(requests), ...issueKeys.keys()])]
+const requested = keys.map((k) => ({ id: Number(k.split(":")[0]), region: k.split(":")[1] }))
 const outcomes = new Map()
 // JustWatch is asked only where TMDB has no availability data; JW_BUDGET=0 turns it off.
 const jwBudget = Number(process.env.JW_BUDGET ?? "300")
 const jw = createJwVerifier({ cache: pruneCache(readJson("jw-cache.json", {})), budget: jwBudget })
 const snapshot = await buildSnapshot({
-  getJson, requestedIds, onRequested: (id, o) => outcomes.set(id, o),
+  getJson, requested, onRequested: (id, region, o) => outcomes.set(`${id}:${region}`, { id, region, ...o }),
   verify: jwBudget > 0 ? jw.verify : null,
 })
 console.log(`justwatch: ${JSON.stringify(jw.stats)}`)
 
-for (const [id, o] of outcomes) {
-  if (o.outcome === "listed") requests[id] ??= { addedAt: today }
-  else if (o.outcome === "available" || o.outcome === "not-found") delete requests[id]
+for (const [key, o] of outcomes) {
+  if (o.outcome === "listed") requests[key] ??= { addedAt: today }
+  else if (o.outcome === "available" || o.outcome === "not-found") delete requests[key]
   if (o.outcome !== "error") {
-    for (const number of issueIds.get(id) ?? []) results.push({ number, id, outcome: o.outcome, regions: o.regions })
+    for (const number of issueKeys.get(key) ?? []) results.push({ number, id: o.id, region: o.region, outcome: o.outcome })
   } // "error" = transient TMDB failure: the issue stays open and is retried next run
 }
 
 writeFileSync("theatrical.json", JSON.stringify(snapshot, null, 1) + "\n")
-writeFileSync("requests.json", JSON.stringify(Object.fromEntries(Object.entries(requests).sort(([a], [b]) => Number(a) - Number(b))), null, 1) + "\n")
+writeFileSync("requests.json", JSON.stringify(Object.fromEntries(Object.entries(requests).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n")
 writeFileSync("issue-results.json", JSON.stringify(results))
 writeFileSync("jw-cache.json", JSON.stringify(Object.fromEntries(Object.entries(pruneCache(jw.cache)).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n")
 if (existsSync("README.md")) {
@@ -105,4 +109,4 @@ if (existsSync("README.md")) {
   if (next !== readme) writeFileSync("README.md", next)
 }
 const total = Object.values(snapshot.regions).reduce((n, r) => n + Object.keys(r).length, 0)
-console.log(`theatrical.json written: ${total} region entries; ${requestedIds.length} requested titles; ${results.length} issues to answer`)
+console.log(`theatrical.json written: ${total} region entries; ${requested.length} requested titles; ${results.length} issues to answer`)

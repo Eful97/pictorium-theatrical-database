@@ -1,17 +1,49 @@
 name: Request a title
-description: Ask for a movie to be checked and, if it is still in theaters, added
+description: Ask for a movie to be checked in one region and, if it is still in theaters there, added
 title: "Title request"
 labels: ["title-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        Movies only. The next run checks your movie in every region, answers here and closes the issue.
-        If it is in theaters or upcoming, it stays listed and is re-checked every day until it is available digitally.
+        Movies only. The next run checks your movie in the region you pick, answers here and closes the issue.
+        If it is in theaters or upcoming there, it stays listed and is re-checked every day until it is available digitally.
+        A movie can be in theaters in one country and already streaming in another: that is why the region is needed.
   - type: input
     id: tmdb
     attributes:
       label: TMDB id or link
       description: "For example 603 or https://www.themoviedb.org/movie/603"
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Region
+      description: The country where you want the movie checked.
+      options:
+        - Australia (AU)
+        - Brazil (BR)
+        - Canada (CA)
+        - Czechia (CZ)
+        - France (FR)
+        - Germany (DE)
+        - India (IN)
+        - Israel (IL)
+        - Italy (IT)
+        - Japan (JP)
+        - Malaysia (MY)
+        - Mexico (MX)
+        - Netherlands (NL)
+        - Poland (PL)
+        - Portugal (PT)
+        - Romania (RO)
+        - Saudi Arabia (SA)
+        - South Korea (KR)
+        - Spain (ES)
+        - Sweden (SE)
+        - Türkiye (TR)
+        - United Kingdom (GB)
+        - United States (US)
     validations:
       required: true

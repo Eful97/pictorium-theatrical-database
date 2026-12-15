@@ -93,6 +93,15 @@ export function parseIssueTmdbId(body) {
   return n ? Number(n[1]) : null
 }
 
+/** Region code from the form field "Region" (a dropdown such as "Italy (IT)"); null when unknown. */
+export function parseIssueRegion(body, regions = REGIONS) {
+  if (typeof body !== "string") return null
+  const m = body.match(/###[ \t]*Region[^\n]*\n+([\s\S]*?)(?=\n###|$)/i)
+  if (!m) return null
+  const code = (m[1].match(/\(([A-Z]{2})\)/) ?? m[1].trim().match(/^([A-Z]{2})$/))?.[1]
+  return code && regions.includes(code) ? code : null
+}
+
 /** Run `fn` over `items` with at most `limit` in flight, keeping order. */
 export async function mapLimit(items, limit, fn) {
   const out = new Array(items.length)
@@ -113,7 +122,7 @@ export async function mapLimit(items, limit, fn) {
  */
 export async function buildSnapshot({
   getJson, regions = REGIONS, pages = LIST_PAGES, now = Date.now(), concurrency = 5,
-  requestedIds = [], onRequested = () => {}, verify = null,
+  requested = [], onRequested = () => {}, verify = null,
 }) {
   const iso = (ms) => new Date(ms).toISOString().slice(0, 10)
   const from = iso(now - WINDOW_DAYS * DAY_MS)
@@ -159,14 +168,17 @@ export async function buildSnapshot({
     throw new Error(`too many list failures: ${listFailures}/${listJobs.length}`)
   }
 
-  // Requested titles (issues, requests.json) are checked in every region, even
-  // when the lists above do not contain them. Their own failures never mark a
-  // region incomplete nor count toward the run-failure ratio.
-  const fromLists = new Set(candidates.keys())
-  const requested = new Set(requestedIds)
-  for (const id of requested) {
+  // Requested titles (issues, requests.json) are checked in the REGION they were
+  // requested for, even when the lists above do not contain them. There the
+  // regional theatrical date is mandatory (no fallback to the global release
+  // date). Their own failures never mark a region incomplete nor count toward
+  // the run-failure ratio.
+  const fromListRegions = new Map([...candidates].map(([id, set]) => [id, new Set(set)]))
+  const pairs = requested.filter((r) => Number.isInteger(r?.id) && regions.includes(r.region))
+  const requestedIds = new Set(pairs.map((r) => r.id))
+  for (const { id, region } of pairs) {
     if (!candidates.has(id)) candidates.set(id, new Set())
-    for (const region of regions) candidates.get(id).add(region)
+    candidates.get(id).add(region)
   }
   const failureStatus = new Map()
 
@@ -178,7 +190,7 @@ export async function buildSnapshot({
       return await getJson(`/movie/${id}`, { append_to_response: "release_dates,watch/providers" })
     } catch (err) {
       failureStatus.set(id, err?.status ?? 0)
-      if (!requested.has(id) || fromLists.has(id)) {
+      if (!requestedIds.has(id) || fromListRegions.has(id)) {
         detailFailures++
         for (const region of candidates.get(id)) incomplete.add(region)
       }
@@ -200,7 +212,8 @@ export async function buildSnapshot({
     for (const region of candidates.get(id)) {
       if (!out[region]) continue
       const digital = digitalDate(d.release_dates, region)
-      const theatrical = theatricalDate(d.release_dates, region, d.release_date)
+      const strict = !fromListRegions.get(id)?.has(region) // requested here only: regional date or nothing
+      const theatrical = theatricalDate(d.release_dates, region, strict ? null : d.release_date)
       const providers = hasProviders(d["watch/providers"], region)
       const phase = classify({ theatrical, digital, providers, now })
       if (phase) out[region][String(id)] = { phase, theatrical, digital }
@@ -229,12 +242,12 @@ export async function buildSnapshot({
     out[region] = Object.fromEntries(Object.entries(out[region]).sort(([a], [b]) => Number(a) - Number(b)))
   }
 
-  for (const id of requested) {
-    const listedIn = Object.keys(out).filter((region) => out[region][String(id)])
+  for (const { id, region } of pairs) {
     const status = failureStatus.get(id)
-    onRequested(id, {
-      outcome: listedIn.length ? "listed" : status === undefined ? "available" : status === 404 ? "not-found" : "error",
-      regions: listedIn,
+    onRequested(id, region, {
+      outcome: out[region]?.[String(id)] ? "listed"
+        : !out[region] ? "error" // region left out of the file today
+        : status === undefined ? "available" : status === 404 ? "not-found" : "error",
     })
   }
 

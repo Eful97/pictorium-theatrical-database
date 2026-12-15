@@ -7,10 +7,10 @@ import fs from "node:fs"
 import { REGIONS } from "./lib.mjs"
 
 const MESSAGES = {
-  listed: (id, regions) => `TMDB \`${id}\` is listed as in theaters or upcoming in: ${regions.join(", ")}. It is checked again on every daily run and removed once it is available digitally. Pictorium picks it up within a few hours.`,
-  available: (id) => `TMDB \`${id}\` is not listed: in none of the covered regions is it in theaters or upcoming without a digital release (it is already available digitally, or it is not in theaters). Nothing to add.`,
+  listed: (id, region) => `TMDB \`${id}\` is listed as in theaters or upcoming in **${region}**. It is checked again on every daily run and removed once it is available digitally there. Pictorium picks it up within a few hours.`,
+  available: (id, region) => `TMDB \`${id}\` is not listed for **${region}**: there it is already available digitally, or it is not in theaters. Nothing to add.`,
   "not-found": (id) => `TMDB has no movie with id \`${id}\`.`,
-  invalid: () => "No valid TMDB movie id or link (like `603` or `https://www.themoviedb.org/movie/603`) was found in the form. Please open a new request.",
+  invalid: () => "No valid TMDB movie id or link (like `603` or `https://www.themoviedb.org/movie/603`) together with a region was found in the form. Please open a new request.",
 }
 const NOT_PLANNED = new Set(["not-found", "invalid"])
 
@@ -38,9 +38,9 @@ for (const r of Array.isArray(results) ? results : []) {
   const make = MESSAGES[r?.outcome]
   if (!make || !Number.isInteger(r.number)) continue
   const id = Number.isInteger(r.id) && r.id > 0 ? r.id : 0
-  const regions = (Array.isArray(r.regions) ? r.regions : []).filter((c) => REGIONS.includes(c))
+  const region = REGIONS.includes(r.region) ? r.region : ""
   try {
-    await api(token, repo, "POST", `/issues/${r.number}/comments`, { body: make(id, regions) })
+    await api(token, repo, "POST", `/issues/${r.number}/comments`, { body: make(id, region) })
     await api(token, repo, "PATCH", `/issues/${r.number}`, { state: "closed", state_reason: NOT_PLANNED.has(r.outcome) ? "not_planned" : "completed" })
   } catch (err) {
     console.error(err instanceof Error ? err.message : err) // keep going: other issues still get answered
