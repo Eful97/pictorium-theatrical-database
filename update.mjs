@@ -5,6 +5,7 @@
 // (optional: read the open title-request issues). Writes nothing when the run looks broken.
 import { readFileSync, writeFileSync, existsSync } from "node:fs"
 import { REQUEST_TTL_DAYS, applyStats, buildSnapshot, parseIssueTmdbId } from "./lib.mjs"
+import { createJwVerifier, pruneCache } from "./jw.mjs"
 
 const API = "https://api.themoviedb.org/3"
 const key = (process.env.TMDB_API_KEY ?? "").trim()
@@ -77,7 +78,14 @@ for (const issue of await loadIssues()) {
 
 const requestedIds = [...new Set([...Object.keys(requests).map(Number), ...issueIds.keys()])]
 const outcomes = new Map()
-const snapshot = await buildSnapshot({ getJson, requestedIds, onRequested: (id, o) => outcomes.set(id, o) })
+// JustWatch is asked only where TMDB has no availability data; JW_BUDGET=0 turns it off.
+const jwBudget = Number(process.env.JW_BUDGET ?? "300")
+const jw = createJwVerifier({ cache: pruneCache(readJson("jw-cache.json", {})), budget: jwBudget })
+const snapshot = await buildSnapshot({
+  getJson, requestedIds, onRequested: (id, o) => outcomes.set(id, o),
+  verify: jwBudget > 0 ? jw.verify : null,
+})
+console.log(`justwatch: ${JSON.stringify(jw.stats)}`)
 
 for (const [id, o] of outcomes) {
   if (o.outcome === "listed") requests[id] ??= { addedAt: today }
@@ -90,6 +98,7 @@ for (const [id, o] of outcomes) {
 writeFileSync("theatrical.json", JSON.stringify(snapshot, null, 1) + "\n")
 writeFileSync("requests.json", JSON.stringify(Object.fromEntries(Object.entries(requests).sort(([a], [b]) => Number(a) - Number(b))), null, 1) + "\n")
 writeFileSync("issue-results.json", JSON.stringify(results))
+writeFileSync("jw-cache.json", JSON.stringify(Object.fromEntries(Object.entries(pruneCache(jw.cache)).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n")
 if (existsSync("README.md")) {
   const readme = readFileSync("README.md", "utf8")
   const next = applyStats(readme, snapshot)

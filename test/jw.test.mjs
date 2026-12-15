@@ -1,0 +1,63 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { createJwVerifier, hasDigitalOffer, pruneCache } from "../jw.mjs"
+import { buildSnapshot, MIN_ENTRIES } from "../lib.mjs"
+
+const NOW = Date.parse("2026-12-15T00:00:00Z")
+const reply = (edges, status = 200) => ({ ok: status < 400, status, json: async () => ({ data: { popularTitles: { edges } } }) })
+const edge = (tmdbId, types) => ({ node: { content: { externalIds: { tmdbId: String(tmdbId) } }, offers: types.map((monetizationType) => ({ monetizationType })) } })
+
+test("hasDigitalOffer: cinema tickets do not count", () => {
+  assert.equal(hasDigitalOffer([{ monetizationType: "CINEMA" }]), false)
+  assert.equal(hasDigitalOffer([{ monetizationType: "CINEMA" }, { monetizationType: "RENT" }]), true)
+  assert.equal(hasDigitalOffer([]), false)
+})
+
+test("verify: matches by TMDB id, caches the answer, a miss is unknown", async () => {
+  let calls = 0
+  const fetchImpl = async () => { calls++; return reply([edge(1, ["RENT"]), edge(2, ["CINEMA"])]) }
+  const v = createJwVerifier({ fetchImpl, now: NOW, delayMs: 0 })
+  assert.equal(await v.verify(1, "A", "IT"), true)
+  assert.equal(await v.verify(2, "B", "IT"), false)
+  assert.equal(await v.verify(3, "C", "IT"), null) // not among the 5 results
+  assert.equal(await v.verify(1, "A", "IT"), true) // cached: no new call
+  assert.equal(calls, 3)
+  assert.deepEqual(Object.keys(v.cache).sort(), ["1:IT", "2:IT"])
+})
+
+test("verify: a 403 blocks the rest of the run, budget caps requests", async () => {
+  let calls = 0
+  const blocked = createJwVerifier({ fetchImpl: async () => { calls++; return reply([], 403) }, now: NOW, delayMs: 0 })
+  assert.equal(await blocked.verify(1, "A", "IT"), null)
+  assert.equal(await blocked.verify(2, "B", "IT"), null)
+  assert.equal(calls, 1)
+  assert.equal(blocked.stats.blocked, true)
+
+  calls = 0
+  const capped = createJwVerifier({ fetchImpl: async () => { calls++; return reply([edge(9, ["BUY"])]) }, now: NOW, delayMs: 0, budget: 2 })
+  for (let id = 1; id <= 5; id++) await capped.verify(id, "T", "IT")
+  assert.equal(calls, 2)
+})
+
+test("pruneCache: available lasts long, not-available is re-asked soon", () => {
+  const cache = { "1:IT": { a: true, t: "2026-10-01" }, "2:IT": { a: false, t: "2026-12-10" }, "3:IT": { a: false, t: "2026-12-14" } }
+  assert.deepEqual(Object.keys(pruneCache(cache, NOW)).sort(), ["1:IT", "3:IT"])
+})
+
+test("buildSnapshot: JustWatch 'available' removes an old in-theaters entry, a young one is not asked", async () => {
+  const movies = Array.from({ length: MIN_ENTRIES + 5 }, (_, i) => 1000 + i)
+  const getJson = async (path, params) => {
+    if (path === "/discover/movie") return { results: params.page === "1" ? movies.map((id) => ({ id })) : [] }
+    if (path === "/movie/upcoming") return { results: [] }
+    const id = Number(path.split("/").pop())
+    const theatrical = id === 1001 ? "2026-12-14" : "2026-11-01" // 1001 is one day old
+    return { id, title: `T${id}`, release_date: theatrical, release_dates: { results: [{ iso_3166_1: "IT", release_dates: [{ type: 3, release_date: `${theatrical}T00:00:00.000Z` }] }] }, "watch/providers": { results: {} } }
+  }
+  const asked = []
+  const verify = async (id) => { asked.push(id); return id === 1002 }
+  const snap = await buildSnapshot({ getJson, regions: ["IT"], now: NOW, verify })
+  assert.equal(snap.regions.IT["1002"], undefined) // JW: available -> dropped
+  assert.ok(snap.regions.IT["1003"]) // JW: not available / unknown -> TMDB verdict stays
+  assert.ok(snap.regions.IT["1001"]) // young: kept without asking
+  assert.ok(!asked.includes(1001))
+})

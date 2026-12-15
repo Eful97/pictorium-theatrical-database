@@ -5,6 +5,7 @@
 export const SCHEMA_VERSION = 1
 export const WINDOW_DAYS = 120 // "still in theaters" window after the theatrical date
 export const LIST_PAGES = 5 // TMDB pages per region and list (20 titles each, most popular first)
+export const VERIFY_MIN_AGE_DAYS = 7 // younger than this in theaters: JustWatch is not asked, it is not streaming yet
 export const MIN_ENTRIES = 20 // below this a run is considered broken and writes nothing
 export const MAX_FAILURE_RATIO = 0.2 // detail requests allowed to fail before the run is rejected
 
@@ -112,7 +113,7 @@ export async function mapLimit(items, limit, fn) {
  */
 export async function buildSnapshot({
   getJson, regions = REGIONS, pages = LIST_PAGES, now = Date.now(), concurrency = 5,
-  requestedIds = [], onRequested = () => {},
+  requestedIds = [], onRequested = () => {}, verify = null,
 }) {
   const iso = (ms) => new Date(ms).toISOString().slice(0, 10)
   const from = iso(now - WINDOW_DAYS * DAY_MS)
@@ -205,6 +206,25 @@ export async function buildSnapshot({
       if (phase) out[region][String(id)] = { phase, theatrical, digital }
     }
   })
+  // 3b. TMDB had no availability data for these (no providers, no digital date):
+  //     ask JustWatch, which is better stocked. Oldest first, since a title that
+  //     has been in theaters longer is the likelier to be streaming already.
+  //     JW saying "available" removes the entry; anything else leaves TMDB's verdict.
+  if (verify) {
+    const titleOf = new Map(ids.map((id, i) => [id, details[i]?.title]))
+    const queue = []
+    for (const region of Object.keys(out)) {
+      for (const [idStr, e] of Object.entries(out[region])) {
+        const age = (now - Date.parse(`${e.theatrical}T00:00:00Z`)) / DAY_MS
+        if (e.phase === "inTheaters" && Number.isFinite(age) && age >= VERIFY_MIN_AGE_DAYS) queue.push({ region, id: Number(idStr), age })
+      }
+    }
+    queue.sort((a, b) => b.age - a.age)
+    for (const { region, id } of queue) {
+      if ((await verify(id, titleOf.get(id), region)) === true) delete out[region][String(id)]
+    }
+  }
+
   for (const region of Object.keys(out)) {
     out[region] = Object.fromEntries(Object.entries(out[region]).sort(([a], [b]) => Number(a) - Number(b)))
   }

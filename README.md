@@ -38,7 +38,7 @@ Updated 2026-12-15 16:20 UTC
 | 🇧🇷 Brazil | 31 | 20 | **51** |
 <!-- stats:end -->
 
-*In theaters*: already out in cinemas, not yet available digitally. *Upcoming*: not released yet.
+*In theaters*: already out in cinemas, not yet available digitally. *Upcoming*: not released yet. Data comes from TMDB, double-checked with JustWatch where TMDB has no availability data.
 
 ## Is a movie missing or wrong?
 
