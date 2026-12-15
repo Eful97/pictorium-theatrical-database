@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-15T16:24:05.744Z",
+ "generatedAt": "2026-12-15T16:31:20.879Z",
  "regions": {
   "IT": {
    "656908": {
@@ -106,11 +106,6 @@
    "1140521": {
     "phase": "inTheaters",
     "theatrical": "2026-10-08",
-    "digital": null
-   },
-   "1153576": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-15",
     "digital": null
    },
    "1154730": {
@@ -1694,11 +1689,6 @@
    "1400336": {
     "phase": "inTheaters",
     "theatrical": "2026-11-26",
-    "digital": null
-   },
-   "1400837": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-14",
     "digital": null
    },
    "1400940": {
@@ -6181,11 +6171,6 @@
    "1591675": {
     "phase": "inTheaters",
     "theatrical": "2026-12-03",
-    "digital": null
-   },
-   "1596296": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-09",
     "digital": null
    },
    "1603262": {

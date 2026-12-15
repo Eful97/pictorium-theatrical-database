@@ -8,12 +8,12 @@ Which movies are **in theaters or coming soon, but not available to stream or re
 ## Titles mapped today
 
 <!-- stats:start -->
-### 831 movies mapped in 23 regions
-Updated 2026-12-15 16:24 UTC
+### 830 movies mapped in 23 regions
+Updated 2026-12-15 16:31 UTC
 
 | Region | In theaters | Upcoming | Saved |
 | --- | ---: | ---: | ---: |
-| 🇫🇷 France | 77 | 53 | **130** |
+| 🇫🇷 France | 76 | 53 | **129** |
 | 🇹🇷 Türkiye | 91 | 12 | **103** |
 | 🇯🇵 Japan | 75 | 25 | **100** |
 | 🇰🇷 South Korea | 70 | 25 | **95** |
@@ -25,14 +25,14 @@ Updated 2026-12-15 16:24 UTC
 | 🇩🇪 Germany | 44 | 38 | **82** |
 | 🇲🇾 Malaysia | 73 | 5 | **78** |
 | 🇳🇱 Netherlands | 55 | 22 | **77** |
-| 🇮🇹 Italy | 56 | 20 | **76** |
 | 🇵🇱 Poland | 64 | 12 | **76** |
+| 🇮🇹 Italy | 55 | 20 | **75** |
 | 🇺🇸 United States | 25 | 49 | **74** |
 | 🇵🇹 Portugal | 67 | 4 | **71** |
 | 🇷🇴 Romania | 58 | 1 | **59** |
-| 🇦🇺 Australia | 47 | 11 | **58** |
 | 🇲🇽 Mexico | 46 | 12 | **58** |
 | 🇸🇪 Sweden | 52 | 6 | **58** |
+| 🇦🇺 Australia | 46 | 11 | **57** |
 | 🇨🇦 Canada | 42 | 14 | **56** |
 | 🇬🇧 United Kingdom | 37 | 17 | **54** |
 | 🇧🇷 Brazil | 31 | 20 | **51** |
