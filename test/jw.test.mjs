@@ -21,8 +21,10 @@ test("verify: matches by TMDB id, caches the answer, a miss is unknown", async (
   assert.equal(await v.verify(2, "B", "IT"), false)
   assert.equal(await v.verify(3, "C", "IT"), null) // not among the 5 results
   assert.equal(await v.verify(1, "A", "IT"), true) // cached: no new call
+  assert.equal(await v.verify(3, "C", "IT"), null) // the miss is remembered too: no new call
   assert.equal(calls, 3)
-  assert.deepEqual(Object.keys(v.cache).sort(), ["1:IT", "2:IT"])
+  assert.deepEqual(Object.keys(v.cache).sort(), ["1:IT", "2:IT", "3:IT"])
+  assert.equal(v.cache["3:IT"].a, null)
 })
 
 test("verify: a 403 blocks the rest of the run, budget caps requests", async () => {
@@ -40,8 +42,8 @@ test("verify: a 403 blocks the rest of the run, budget caps requests", async () 
 })
 
 test("pruneCache: available lasts long, not-available is re-asked soon", () => {
-  const cache = { "1:IT": { a: true, t: "2026-10-01" }, "2:IT": { a: false, t: "2026-12-10" }, "3:IT": { a: false, t: "2026-12-14" } }
-  assert.deepEqual(Object.keys(pruneCache(cache, NOW)).sort(), ["1:IT", "3:IT"])
+  const cache = { "1:IT": { a: true, t: "2026-10-01" }, "2:IT": { a: false, t: "2026-12-10" }, "3:IT": { a: false, t: "2026-12-14" }, "4:IT": { a: null, t: "2026-12-12" }, "5:IT": { a: null, t: "2026-12-01" } }
+  assert.deepEqual(Object.keys(pruneCache(cache, NOW)).sort(), ["1:IT", "3:IT", "4:IT"])
 })
 
 test("buildSnapshot: JustWatch 'available' removes an old in-theaters entry, a young one is not asked", async () => {

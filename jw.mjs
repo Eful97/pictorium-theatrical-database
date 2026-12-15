@@ -15,6 +15,7 @@ const QUERY = `query GetTitleOffers($country: Country!, $language: Language!, $f
 const DAY_MS = 24 * 60 * 60 * 1000
 export const TTL_AVAILABLE_DAYS = 120 // "available" does not come back to theaters
 export const TTL_NOT_AVAILABLE_DAYS = 3 // "no digital offers yet" is re-asked soon
+export const TTL_UNKNOWN_DAYS = 7 // title not found among the JW results: do not ask again every run
 const HEADERS = {
   "Content-Type": "application/json",
   Accept: "application/json",
@@ -31,13 +32,15 @@ export function hasDigitalOffer(offers) {
   return Array.isArray(offers) && offers.some((o) => String(o?.monetizationType ?? "").toUpperCase() !== "CINEMA")
 }
 
+const ttlDays = (entry) => (entry.a === true ? TTL_AVAILABLE_DAYS : entry.a === false ? TTL_NOT_AVAILABLE_DAYS : TTL_UNKNOWN_DAYS)
+
 /** Drop cache entries past their TTL. */
 export function pruneCache(cache, now = Date.now()) {
   const out = {}
   for (const [k, v] of Object.entries(cache ?? {})) {
     const age = now - Date.parse(v?.t)
     if (!Number.isFinite(age)) continue
-    if (age < (v.a ? TTL_AVAILABLE_DAYS : TTL_NOT_AVAILABLE_DAYS) * DAY_MS) out[k] = v
+    if (age < ttlDays(v) * DAY_MS) out[k] = v
   }
   return out
 }
@@ -53,9 +56,9 @@ export function createJwVerifier({ cache = {}, now = Date.now(), budget = 300, d
   async function verify(tmdbId, title, region) {
     const key = `${tmdbId}:${region}`
     const hit = cache[key]
-    if (hit && now - Date.parse(hit.t) < (hit.a ? TTL_AVAILABLE_DAYS : TTL_NOT_AVAILABLE_DAYS) * DAY_MS) {
+    if (hit && now - Date.parse(hit.t) < ttlDays(hit) * DAY_MS) {
       stats.cached++
-      return hit.a
+      return hit.a === null ? null : hit.a
     }
     if (stats.blocked || stats.asked >= budget || !title) return null
     stats.asked++
@@ -77,7 +80,11 @@ export function createJwVerifier({ cache = {}, now = Date.now(), budget = 300, d
       consecutiveErrors = 0
       const edges = json?.data?.popularTitles?.edges ?? []
       const node = edges.map((e) => e?.node).find((n) => Number(n?.content?.externalIds?.tmdbId) === tmdbId)
-      if (!node) { stats.unknown++; return null } // a miss is not proof of anything
+      if (!node) { // a miss is not proof of anything, but it is remembered so the budget moves on
+        stats.unknown++
+        cache[key] = { a: null, t: new Date(now).toISOString().slice(0, 10) }
+        return null
+      }
       const available = hasDigitalOffer(node.offers)
       cache[key] = { a: available, t: new Date(now).toISOString().slice(0, 10) }
       available ? stats.available++ : stats.notAvailable++
