@@ -1,0 +1,43 @@
+name: Daily update
+
+# Once a day (and on demand): TMDB discover/upcoming per region -> theatrical.json.
+# A broken run (too many TMDB failures, too few entries) exits non-zero and
+# commits nothing, so the previous good snapshot stays live.
+on:
+  schedule:
+    - cron: "23 3 * * *" # every day 03:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Update
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: node update.mjs
+      - name: Commit
+        run: |
+          if git diff --quiet -- theatrical.json README.md; then
+            echo "no data change"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add theatrical.json README.md
+            git commit -m "chore: theatrical update"
+            git pull --rebase origin main
+            git push
+          fi

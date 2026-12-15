@@ -1,0 +1,37 @@
+name: Wrong status
+description: A movie is listed as in theaters / upcoming but is already available digitally (or the other way round)
+title: "Wrong status: "
+labels: ["wrong-status"]
+body:
+  - type: input
+    id: tmdb
+    attributes:
+      label: TMDB id
+      description: The number in the movie's TMDB URL, e.g. 603 for themoviedb.org/movie/603.
+      placeholder: "603"
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Region
+      description: ISO 3166-1 country code, e.g. IT or US.
+      placeholder: IT
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      options:
+        - Listed, but already available digitally
+        - Not listed, but still in theaters only
+        - Wrong phase (in theaters vs upcoming)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Where you saw it (streaming service, release date). Optional.

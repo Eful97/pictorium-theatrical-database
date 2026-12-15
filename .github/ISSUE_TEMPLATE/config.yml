@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Pictorium (the addon that uses this data)
+    url: https://github.com/Eful97/Pictorium/issues
+    about: Problems with badges or posters in Pictorium itself belong there.
