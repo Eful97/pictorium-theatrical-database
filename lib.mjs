@@ -179,24 +179,41 @@ export async function buildSnapshot({ getJson, regions = REGIONS, pages = LIST_P
   return { version: SCHEMA_VERSION, generatedAt: new Date(now).toISOString(), regions: out }
 }
 
-/** Markdown stats block for the README (counts per phase over all regions). */
-export function statsBlock(snapshot) {
-  let inTheaters = 0
-  let upcoming = 0
-  const ids = new Set()
-  for (const entries of Object.values(snapshot.regions)) {
-    for (const [id, e] of Object.entries(entries)) {
-      ids.add(id)
-      if (e.phase === "inTheaters") inTheaters++
-      else upcoming++
-    }
+const flag = (code) => String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65))
+const regionName = (code) => {
+  try {
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? code
+  } catch {
+    return code
   }
+}
+
+/**
+ * Markdown stats block for the README: one row per region with the number of
+ * titles saved (listed) today, split by phase. Regions left out of the file
+ * (a request failed that day) are shown as "not covered".
+ */
+export function statsBlock(snapshot, allRegions = REGIONS) {
+  const rows = allRegions.map((code) => {
+    const entries = snapshot.regions[code]
+    if (!entries) return { code, covered: false, inTheaters: 0, upcoming: 0, total: 0 }
+    const list = Object.values(entries)
+    const inTheaters = list.filter((e) => e.phase === "inTheaters").length
+    return { code, covered: true, inTheaters, upcoming: list.length - inTheaters, total: list.length }
+  })
+  rows.sort((a, b) => b.total - a.total || a.code.localeCompare(b.code))
+  const distinct = new Set(Object.values(snapshot.regions).flatMap((r) => Object.keys(r))).size
+  const covered = rows.filter((r) => r.covered).length
   return [
     "<!-- stats:start -->",
-    `- Updated: ${snapshot.generatedAt}`,
-    `- Distinct titles: ${ids.size}`,
-    `- In theaters (region entries): ${inTheaters}`,
-    `- Upcoming (region entries): ${upcoming}`,
+    `**Updated ${snapshot.generatedAt.slice(0, 16).replace("T", " ")} UTC** · ${distinct} distinct titles · ${covered}/${rows.length} regions covered`,
+    "",
+    "| Region | In theaters | Upcoming | Saved |",
+    "| --- | ---: | ---: | ---: |",
+    ...rows.map((r) =>
+      r.covered
+        ? `| ${flag(r.code)} ${regionName(r.code)} | ${r.inTheaters} | ${r.upcoming} | **${r.total}** |`
+        : `| ${flag(r.code)} ${regionName(r.code)} | n/a | n/a | not covered today |`),
     "<!-- stats:end -->",
   ].join("\n")
 }
@@ -204,6 +221,6 @@ export function statsBlock(snapshot) {
 export function applyStats(readme, snapshot) {
   const block = statsBlock(snapshot)
   return readme.includes("<!-- stats:start -->")
-    ? readme.replace(/<!-- stats:start -->[\s\S]*?<!-- stats:end -->/, block)
+    ? readme.replace(/<!-- stats:start -->[\s\S]*?<!-- stats:end -->/, () => block)
     : readme
 }

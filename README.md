@@ -10,11 +10,36 @@ One small JSON file, keyed by region and TMDB movie id. No API key, no rate limi
 
 ## Titles now
 
+Titles saved (mapped) in the last run, per region. The README is refreshed on every run.
+
 <!-- stats:start -->
-- Updated: 2026-12-15T16:16:20.344Z
-- Distinct titles: 832
-- In theaters (region entries): 1370
-- Upcoming (region entries): 440
+**Updated 2026-12-15 16:16 UTC** · 832 distinct titles · 23/23 regions covered
+
+| Region | In theaters | Upcoming | Saved |
+| --- | ---: | ---: | ---: |
+| 🇫🇷 France | 83 | 53 | **136** |
+| 🇹🇷 Türkiye | 91 | 12 | **103** |
+| 🇯🇵 Japan | 75 | 25 | **100** |
+| 🇰🇷 South Korea | 70 | 25 | **95** |
+| 🇸🇦 Saudi Arabia | 90 | 4 | **94** |
+| 🇮🇱 Israel | 78 | 12 | **90** |
+| 🇨🇿 Czechia | 76 | 12 | **88** |
+| 🇩🇪 Germany | 49 | 38 | **87** |
+| 🇪🇸 Spain | 62 | 23 | **85** |
+| 🇮🇳 India | 42 | 43 | **85** |
+| 🇲🇾 Malaysia | 74 | 5 | **79** |
+| 🇳🇱 Netherlands | 55 | 22 | **77** |
+| 🇮🇹 Italy | 56 | 20 | **76** |
+| 🇵🇱 Poland | 64 | 12 | **76** |
+| 🇺🇸 United States | 25 | 49 | **74** |
+| 🇵🇹 Portugal | 67 | 4 | **71** |
+| 🇷🇴 Romania | 58 | 1 | **59** |
+| 🇦🇺 Australia | 47 | 11 | **58** |
+| 🇲🇽 Mexico | 46 | 12 | **58** |
+| 🇸🇪 Sweden | 52 | 6 | **58** |
+| 🇨🇦 Canada | 42 | 14 | **56** |
+| 🇬🇧 United Kingdom | 37 | 17 | **54** |
+| 🇧🇷 Brazil | 31 | 20 | **51** |
 <!-- stats:end -->
 
 ## Use it

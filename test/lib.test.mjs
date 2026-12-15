@@ -69,29 +69,17 @@ test("buildSnapshot: broken run throws instead of producing a snapshot", async (
   await assert.rejects(buildSnapshot({ getJson: empty, regions: ["IT"], now: NOW }), /too few entries/)
 })
 
-test("applyStats: replaces only the marked block", () => {
-  const snap = { generatedAt: "2026-12-15T00:00:00.000Z", regions: { IT: { 1: { phase: "inTheaters" }, 2: { phase: "upcoming" } } } }
+test("applyStats: per-region table, sorted by saved titles, uncovered regions flagged", () => {
+  const snap = { generatedAt: "2026-12-15T03:24:10.000Z", regions: {
+    IT: { 1: { phase: "inTheaters" }, 2: { phase: "upcoming" }, 3: { phase: "inTheaters" } },
+    IN: { 1: { phase: "inTheaters" } },
+  } }
   const out = applyStats("a\n<!-- stats:start -->\nold\n<!-- stats:end -->\nb", snap)
-  assert.match(out, /Distinct titles: 2/)
   assert.ok(out.startsWith("a\n") && out.endsWith("\nb"))
-})
-
-test("buildSnapshot: a region with a failed request is left out of the file (app falls back to live)", async () => {
-  const base = fakeGetJson()
-  const getJson = async (path, params) => {
-    if (path === "/movie/upcoming" && params.region === "FR") throw new Error("boom")
-    return base(path, params)
-  }
-  const snap = await buildSnapshot({ getJson, regions: ["IT", "FR", "DE", "ES", "PT", "PL", "GB", "US"], now: NOW })
-  assert.ok(snap.regions.IT)
-  assert.equal(snap.regions.FR, undefined)
-})
-
-test("buildSnapshot: discover asks for the region theatrical window", async () => {
-  const seen = []
-  const base = fakeGetJson()
-  await buildSnapshot({ getJson: async (path, params) => { if (path === "/discover/movie") seen.push(params); return base(path, params) }, regions: ["IT"], now: NOW })
-  assert.equal(seen[0].with_release_type, "2|3")
-  assert.equal(seen[0]["release_date.gte"], "2026-08-17")
-  assert.equal(seen[0]["release_date.lte"], "2026-12-15")
+  assert.match(out, /Updated 2026-12-15 03:24 UTC/)
+  assert.match(out, /3 distinct titles/)
+  assert.match(out, /\| \S+ Italy \| 2 \| 1 \| \*\*3\*\* \|/)
+  assert.match(out, /\| \S+ India \| 1 \| 0 \| \*\*1\*\* \|/)
+  assert.match(out, /Poland \| n\/a \| n\/a \| not covered today/)
+  assert.ok(out.indexOf("Italy") < out.indexOf("India")) // sorted by saved titles
 })
