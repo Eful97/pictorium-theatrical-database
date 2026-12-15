@@ -7,9 +7,12 @@ on:
   schedule:
     - cron: "23 3 * * *" # every day 03:23 UTC
   workflow_dispatch:
+  issues:
+    types: [opened, reopened] # title requests; the issue text is only ever read as data by update.mjs
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-update
@@ -28,16 +31,21 @@ jobs:
       - name: Update
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: node update.mjs
       - name: Commit
         run: |
-          if git diff --quiet -- theatrical.json README.md; then
+          if git diff --quiet -- theatrical.json requests.json README.md; then
             echo "no data change"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add theatrical.json README.md
+            git add theatrical.json requests.json README.md
             git commit -m "chore: theatrical update"
             git pull --rebase origin main
             git push
           fi
+      - name: Answer title requests
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node post-issue-results.mjs

@@ -14,6 +14,8 @@ export const REGIONS = [
   "BR", "IN", "CA", "AU", "CZ", "RO", "SA", "TR", "NL", "SE", "MY",
 ]
 
+export const REQUEST_TTL_DAYS = 150 // a requested title is re-checked daily for this long, then dropped
+
 const DAY_MS = 24 * 60 * 60 * 1000
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 // TMDB release types: 1 premiere, 2 limited theatrical, 3 theatrical, 4 digital, 5 physical, 6 TV.
@@ -73,6 +75,23 @@ export function classify({ theatrical, digital, providers, now = Date.now() }) {
   return now - t < WINDOW_DAYS * DAY_MS ? "inTheaters" : null
 }
 
+/**
+ * TMDB movie id from a title-request issue body (form field "TMDB id or link").
+ * The issue text is DATA: only the id is extracted, nothing else is used or echoed.
+ * A tv/person link is not a movie: null.
+ */
+export function parseIssueTmdbId(body) {
+  if (typeof body !== "string") return null
+  const m = body.match(/###[ \t]*TMDB id or link[^\n]*\n+([\s\S]*?)(?=\n###|$)/i)
+  if (!m) return null
+  const text = m[1]
+  const url = text.match(/themoviedb\.org\/movie\/(\d{1,9})(?!\d)/i)
+  if (url) return Number(url[1])
+  if (/themoviedb\.org\//i.test(text)) return null
+  const n = text.match(/(?<!\d)(\d{1,9})(?!\d)/)
+  return n ? Number(n[1]) : null
+}
+
 /** Run `fn` over `items` with at most `limit` in flight, keeping order. */
 export async function mapLimit(items, limit, fn) {
   const out = new Array(items.length)
@@ -91,7 +110,10 @@ export async function mapLimit(items, limit, fn) {
  * Throws when the run looks broken (too many failures or too few entries), so a
  * bad run never overwrites good data.
  */
-export async function buildSnapshot({ getJson, regions = REGIONS, pages = LIST_PAGES, now = Date.now(), concurrency = 5 }) {
+export async function buildSnapshot({
+  getJson, regions = REGIONS, pages = LIST_PAGES, now = Date.now(), concurrency = 5,
+  requestedIds = [], onRequested = () => {},
+}) {
   const iso = (ms) => new Date(ms).toISOString().slice(0, 10)
   const from = iso(now - WINDOW_DAYS * DAY_MS)
   const today = iso(now)
@@ -136,15 +158,29 @@ export async function buildSnapshot({ getJson, regions = REGIONS, pages = LIST_P
     throw new Error(`too many list failures: ${listFailures}/${listJobs.length}`)
   }
 
+  // Requested titles (issues, requests.json) are checked in every region, even
+  // when the lists above do not contain them. Their own failures never mark a
+  // region incomplete nor count toward the run-failure ratio.
+  const fromLists = new Set(candidates.keys())
+  const requested = new Set(requestedIds)
+  for (const id of requested) {
+    if (!candidates.has(id)) candidates.set(id, new Set())
+    for (const region of regions) candidates.get(id).add(region)
+  }
+  const failureStatus = new Map()
+
   // 2. one detail request per title (release dates + watch providers appended).
   const ids = [...candidates.keys()].sort((a, b) => a - b)
   let detailFailures = 0
   const details = await mapLimit(ids, concurrency, async (id) => {
     try {
       return await getJson(`/movie/${id}`, { append_to_response: "release_dates,watch/providers" })
-    } catch {
-      detailFailures++
-      for (const region of candidates.get(id)) incomplete.add(region)
+    } catch (err) {
+      failureStatus.set(id, err?.status ?? 0)
+      if (!requested.has(id) || fromLists.has(id)) {
+        detailFailures++
+        for (const region of candidates.get(id)) incomplete.add(region)
+      }
       return null
     }
   })
@@ -171,6 +207,15 @@ export async function buildSnapshot({ getJson, regions = REGIONS, pages = LIST_P
   })
   for (const region of Object.keys(out)) {
     out[region] = Object.fromEntries(Object.entries(out[region]).sort(([a], [b]) => Number(a) - Number(b)))
+  }
+
+  for (const id of requested) {
+    const listedIn = Object.keys(out).filter((region) => out[region][String(id)])
+    const status = failureStatus.get(id)
+    onRequested(id, {
+      outcome: listedIn.length ? "listed" : status === undefined ? "available" : status === 404 ? "not-found" : "error",
+      regions: listedIn,
+    })
   }
 
   const total = Object.values(out).reduce((n, r) => n + Object.keys(r).length, 0)
@@ -206,9 +251,10 @@ export function statsBlock(snapshot, allRegions = REGIONS) {
   const covered = rows.filter((r) => r.covered).length
   return [
     "<!-- stats:start -->",
-    `**Updated ${snapshot.generatedAt.slice(0, 16).replace("T", " ")} UTC** · ${distinct} distinct titles · ${covered}/${rows.length} regions covered`,
+    `### ${distinct} movies mapped in ${covered} regions`,
+    `Updated ${snapshot.generatedAt.slice(0, 16).replace("T", " ")} UTC`,
     "",
-    "| Region | In theaters | Upcoming | Saved |",
+    "| Region | In theaters | Upcoming | Total |",
     "| --- | ---: | ---: | ---: |",
     ...rows.map((r) =>
       r.covered

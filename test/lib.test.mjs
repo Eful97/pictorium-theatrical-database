@@ -1,7 +1,7 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import {
-  applyStats, buildSnapshot, classify, digitalDate, hasProviders, theatricalDate, MIN_ENTRIES,
+  applyStats, buildSnapshot, classify, digitalDate, hasProviders, parseIssueTmdbId, theatricalDate, MIN_ENTRIES,
 } from "../lib.mjs"
 
 const NOW = Date.parse("2026-12-15T00:00:00Z")
@@ -69,7 +69,7 @@ test("buildSnapshot: broken run throws instead of producing a snapshot", async (
   await assert.rejects(buildSnapshot({ getJson: empty, regions: ["IT"], now: NOW }), /too few entries/)
 })
 
-test("applyStats: per-region table, sorted by saved titles, uncovered regions flagged", () => {
+test("applyStats: per-region table, sorted by total, uncovered regions flagged", () => {
   const snap = { generatedAt: "2026-12-15T03:24:10.000Z", regions: {
     IT: { 1: { phase: "inTheaters" }, 2: { phase: "upcoming" }, 3: { phase: "inTheaters" } },
     IN: { 1: { phase: "inTheaters" } },
@@ -77,9 +77,37 @@ test("applyStats: per-region table, sorted by saved titles, uncovered regions fl
   const out = applyStats("a\n<!-- stats:start -->\nold\n<!-- stats:end -->\nb", snap)
   assert.ok(out.startsWith("a\n") && out.endsWith("\nb"))
   assert.match(out, /Updated 2026-12-15 03:24 UTC/)
-  assert.match(out, /3 distinct titles/)
+  assert.match(out, /### 3 movies mapped in 2 regions/)
   assert.match(out, /\| \S+ Italy \| 2 \| 1 \| \*\*3\*\* \|/)
   assert.match(out, /\| \S+ India \| 1 \| 0 \| \*\*1\*\* \|/)
   assert.match(out, /Poland \| n\/a \| n\/a \| not covered today/)
-  assert.ok(out.indexOf("Italy") < out.indexOf("India")) // sorted by saved titles
+  assert.ok(out.indexOf("Italy") < out.indexOf("India")) // sorted by total
+})
+
+test("parseIssueTmdbId: id or movie link from the form field, nothing else", () => {
+  const form = (v) => `### TMDB id or link\n\n${v}\n\n### Other\n\n999`
+  assert.equal(parseIssueTmdbId(form("603")), 603)
+  assert.equal(parseIssueTmdbId(form("https://www.themoviedb.org/movie/603-the-matrix")), 603)
+  assert.equal(parseIssueTmdbId(form("https://www.themoviedb.org/tv/1399")), null) // not a movie
+  assert.equal(parseIssueTmdbId(form("no id here")), null)
+  assert.equal(parseIssueTmdbId("### Something else\n\n603"), null)
+  assert.equal(parseIssueTmdbId(undefined), null)
+})
+
+test("buildSnapshot: requested ids are checked in every region and reported", async () => {
+  const base = fakeGetJson()
+  const getJson = async (path, params) => {
+    if (path === "/movie/7777") return { id: 7777, release_date: "2026-12-01", release_dates: rd("IT", [{ type: 3, release_date: "2026-12-01T00:00:00.000Z" }]), "watch/providers": { results: { US: { rent: [{ provider_id: 2 }] } } } }
+    if (path === "/movie/8888") throw Object.assign(new Error("nf"), { status: 404 })
+    if (path === "/movie/9999") throw Object.assign(new Error("down"), { status: 500 })
+    return base(path, params)
+  }
+  const seen = new Map()
+  const snap = await buildSnapshot({ getJson, regions: ["IT", "US", "FR", "DE", "ES", "PT", "PL", "GB"], now: NOW, requestedIds: [7777, 8888, 9999], onRequested: (id, o) => seen.set(id, o) })
+  assert.equal(seen.get(7777).outcome, "listed")
+  assert.ok(seen.get(7777).regions.includes("IT")) // in theaters
+  assert.ok(!seen.get(7777).regions.includes("US")) // has providers there
+  assert.equal(seen.get(8888).outcome, "not-found")
+  assert.equal(seen.get(9999).outcome, "error")
+  assert.ok(snap.regions.US && snap.regions.IT) // a failed request title never knocks a region out
 })

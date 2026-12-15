@@ -1,0 +1,17 @@
+name: Request a title
+description: Ask for a movie to be checked and, if it is still in theaters, added
+title: "Title request"
+labels: ["title-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Movies only. The next run checks your movie in every region, answers here and closes the issue.
+        If it is in theaters or upcoming, it stays listed and is re-checked every day until it is available digitally.
+  - type: input
+    id: tmdb
+    attributes:
+      label: TMDB id or link
+      description: "For example 603 or https://www.themoviedb.org/movie/603"
+    validations:
+      required: true
