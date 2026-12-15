@@ -147,20 +147,23 @@ async function discoverRegion({ region, getJson, ranges, maxPages, maxCalls, upc
       sources.get(m.id).add(src)
     }
   }
-  const call = async (path, params) => {
+  // `soft` = the list is redundant (/movie/upcoming): an error degrades the region to
+  // truncated instead of dropping it from the file.
+  const call = async (path, params, soft = false) => {
     if (r.listCalls >= maxCalls) return { budget: true }
     r.listCalls++
     try {
       return { json: await getJson(path, params) }
     } catch {
-      r.failed = true
+      if (soft) r.truncated.push("upcoming-error")
+      else r.failed = true
       return { error: true }
     }
   }
-  const readPages = async (path, base, first, limit, src) => {
+  const readPages = async (path, base, first, limit, src, soft = false) => {
     const total = Math.min(first?.total_pages ?? 1, limit)
     for (let p = 2; p <= total; p++) {
-      const res = await call(path, { ...base, page: String(p) })
+      const res = await call(path, { ...base, page: String(p) }, soft)
       if (res.budget) { r.truncated.push("budget"); return }
       if (res.error) return
       add(res.json, src)
@@ -189,10 +192,12 @@ async function discoverRegion({ region, getJson, ranges, maxPages, maxCalls, upc
   }
   if (upcoming && !r.failed) {
     const base = { region }
-    const res = await call("/movie/upcoming", { ...base, page: "1" })
+    const res = await call("/movie/upcoming", { ...base, page: "1" }, true)
+    if (res.budget) r.truncated.push("budget") // never asked: it may hold titles the discover windows do not
     if (res.json) {
       add(res.json, "upcoming")
-      await readPages("/movie/upcoming", base, res.json, maxPages, "upcoming")
+      if ((res.json.total_pages ?? 1) > maxPages) r.truncated.push("upcoming-cap")
+      await readPages("/movie/upcoming", base, res.json, maxPages, "upcoming", true)
     }
   }
   return r

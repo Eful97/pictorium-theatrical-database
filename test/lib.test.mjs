@@ -300,3 +300,41 @@ test("buildSnapshot: cached JustWatch answers are applied before the budget is s
   assert.deepEqual(asked, [5]) // budget gone, but the cached verdict still removes the title
   assert.equal(snap.regions.IT["5"], undefined)
 })
+
+// ---- /movie/upcoming must never leave a region "complete" when it was not fully read ----
+
+const upcomingMock = (upcoming) => {
+  const base = pagedTmdb({ titlesIn: () => ids(25) })
+  return (path, params) => path === "/movie/upcoming" ? upcoming(params) : base(path, params)
+}
+
+test("coverage: upcoming with more pages than the cap -> truncated (upcoming-cap)", async () => {
+  const getJson = upcomingMock((p) => ({ total_pages: 20, results: [{ id: 5000 + Number(p.page) }] }))
+  const snap = await buildSnapshot({ getJson, regions: ["IT"], now: NOW })
+  assert.equal(snap.coverage.IT.complete, false)
+  assert.ok(snap.coverage.IT.reasons.includes("upcoming-cap"))
+})
+
+test("coverage: budget spent before upcoming is asked -> truncated (budget)", async () => {
+  // 15 discover slices use the whole budget; upcoming is never called
+  const getJson = upcomingMock(() => { throw new Error("must not be called") })
+  const snap = await buildSnapshot({ getJson, regions: ["IT"], now: NOW, maxListCallsPerRegion: 15 })
+  assert.equal(snap.coverage.IT.complete, false)
+  assert.ok(snap.coverage.IT.reasons.includes("budget"))
+})
+
+test("coverage: an upcoming error degrades the region to truncated instead of dropping it", async () => {
+  const first = upcomingMock(() => { throw Object.assign(new Error("boom"), { status: 500 }) })
+  const a = await buildSnapshot({ getJson: first, regions: ["IT"], now: NOW })
+  assert.ok(a.regions.IT)
+  assert.deepEqual([a.coverage.IT.complete, a.coverage.IT.reasons], [false, ["upcoming-error"]])
+  const later = upcomingMock((p) => { if (p.page === "2") throw new Error("boom"); return { total_pages: 3, results: [] } })
+  const b = await buildSnapshot({ getJson: later, regions: ["IT"], now: NOW })
+  assert.ok(b.regions.IT)
+  assert.equal(b.coverage.IT.complete, false)
+})
+
+test("coverage: fully read upcoming keeps the region complete", async () => {
+  const snap = await buildSnapshot({ getJson: upcomingMock(() => ({ total_pages: 1, results: [{ id: 1 }] })), regions: ["IT"], now: NOW })
+  assert.equal(snap.coverage.IT.complete, true)
+})
