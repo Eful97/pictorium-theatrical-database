@@ -1,11 +1,15 @@
 // Pure logic of the theatrical database (no I/O besides the injected `getJson`).
 // Mirrors Pictorium's `resolveTheatricalPhase` (src/lib/pre-release.ts): a title
 // is listed only with POSITIVE proof that it is not yet available digitally.
+import { createHash } from "node:crypto"
 
 export const SCHEMA_VERSION = 1
 export const WINDOW_DAYS = 120 // "still in theaters" window after the theatrical date
 export const FUTURE_DAYS = 180 // far-ahead window: TMDB /movie/upcoming stops ~3 weeks out
-export const LIST_PAGES = 10 // TMDB pages per region and list (20 titles each, most popular first)
+export const LIST_PAGES = 10 // max TMDB pages per discover query (20 titles each); an interval above this is sliced in half
+export const PAST_CHUNK_DAYS = 14 // initial slice of the past window
+export const FUTURE_CHUNK_DAYS = 30 // initial slice of the far-ahead window
+export const MAX_LIST_CALLS_PER_REGION = 150 // hard budget; reaching it marks the region truncated
 export const VERIFY_MIN_AGE_DAYS = 7 // younger than this in theaters: JustWatch is not asked, it is not streaming yet
 export const MIN_ENTRIES = 20 // below this a run is considered broken and writes nothing
 export const MAX_FAILURE_RATIO = 0.2 // detail requests allowed to fail before the run is rejected
@@ -116,71 +120,125 @@ export async function mapLimit(items, limit, fn) {
   return out
 }
 
+const addDays = (dateStr, n) => new Date(Date.parse(`${dateStr}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10)
+const spanDays = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY_MS) + 1
+
+/** Split [from, to] (inclusive dates) into consecutive chunks of at most `step` days. */
+export function chunkRange(from, to, step) {
+  const out = []
+  for (let a = from; a <= to; a = addDays(a, step)) out.push([a, addDays(a, step - 1) < to ? addDays(a, step - 1) : to])
+  return out
+}
+
+/**
+ * Read every discover candidate of one region inside [from, until], slicing a date
+ * interval in half whenever it holds more than `maxPages` pages (TMDB sorts by
+ * popularity, so a plain page cap would silently drop the least popular titles).
+ * An interval that cannot be split further, or a spent call budget, marks the
+ * region truncated: it is never reported as complete.
+ */
+async function discoverRegion({ region, getJson, ranges, maxPages, maxCalls, upcoming }) {
+  const sources = new Map() // id -> Set(source)
+  const r = { region, sources, listCalls: 0, failed: false, truncated: [], tmdbTotalSeen: 0 }
+  const add = (json, src) => {
+    for (const m of json?.results ?? []) {
+      if (!Number.isInteger(m?.id)) continue
+      if (!sources.has(m.id)) sources.set(m.id, new Set())
+      sources.get(m.id).add(src)
+    }
+  }
+  const call = async (path, params) => {
+    if (r.listCalls >= maxCalls) return { budget: true }
+    r.listCalls++
+    try {
+      return { json: await getJson(path, params) }
+    } catch {
+      r.failed = true
+      return { error: true }
+    }
+  }
+  const readPages = async (path, base, first, limit, src) => {
+    const total = Math.min(first?.total_pages ?? 1, limit)
+    for (let p = 2; p <= total; p++) {
+      const res = await call(path, { ...base, page: String(p) })
+      if (res.budget) { r.truncated.push("budget"); return }
+      if (res.error) return
+      add(res.json, src)
+    }
+  }
+  const stack = ranges.map(([a, b, src]) => ({ a, b, src })).reverse()
+  while (stack.length && !r.failed) {
+    const { a, b, src } = stack.pop()
+    const base = {
+      region, with_release_type: "2|3", "release_date.gte": a, "release_date.lte": b,
+      sort_by: "popularity.desc", include_adult: "false",
+    }
+    const res = await call("/discover/movie", { ...base, page: "1" })
+    if (res.budget) { r.truncated.push("budget"); break }
+    if (res.error) break
+    add(res.json, src)
+    const pages = res.json?.total_pages ?? 1
+    if (pages > maxPages && spanDays(a, b) > 1) {
+      const mid = addDays(a, Math.floor((spanDays(a, b) - 1) / 2))
+      stack.push({ a: addDays(mid, 1), b, src }, { a, b: mid, src }) // pop() takes the earlier half first
+      continue
+    }
+    if (pages > maxPages) r.truncated.push(`cap ${a}..${b}`)
+    await readPages("/discover/movie", base, res.json, maxPages, src)
+    if (r.failed) break
+  }
+  if (upcoming && !r.failed) {
+    const base = { region }
+    const res = await call("/movie/upcoming", { ...base, page: "1" })
+    if (res.json) {
+      add(res.json, "upcoming")
+      await readPages("/movie/upcoming", base, res.json, maxPages, "upcoming")
+    }
+  }
+  return r
+}
+
 /**
  * Build the snapshot. `getJson(path, params)` returns parsed TMDB JSON or throws.
  * Throws when the run looks broken (too many failures or too few entries), so a
- * bad run never overwrites good data.
+ * bad run never overwrites good data. `metrics` (optional object) is filled with
+ * call counts, per-region coverage and JustWatch queue figures.
  */
 export async function buildSnapshot({
   getJson, regions = REGIONS, pages = LIST_PAGES, now = Date.now(), concurrency = 5,
-  requested = [], onRequested = () => {}, verify = null,
+  requested = [], onRequested = () => {}, verify = null, verifier = null, metrics = {},
+  includeUpcoming = true, maxListCallsPerRegion = MAX_LIST_CALLS_PER_REGION,
 }) {
   const iso = (ms) => new Date(ms).toISOString().slice(0, 10)
   const from = iso(now - WINDOW_DAYS * DAY_MS)
   const today = iso(now)
   const tomorrow = iso(now + DAY_MS)
   const until = iso(now + FUTURE_DAYS * DAY_MS)
-  // 1. candidate ids per region: released in the region's theaters inside the
-  //    window (discover: a re-release of an old film is dropped later by its
-  //    providers) + TMDB's own upcoming list.
-  const candidates = new Map() // id -> Set(region)
+  // 1. candidate ids per region: released in the region's theaters inside the past
+  //    window (a re-release of an old film is dropped later by its providers) or
+  //    in the far-ahead window, sliced by date so no title is cut by a popularity
+  //    cap; plus (while it is kept) TMDB's own upcoming list.
+  const ranges = [
+    ...chunkRange(from, today, PAST_CHUNK_DAYS).map(([a, b]) => [a, b, "past"]),
+    ...chunkRange(tomorrow, until, FUTURE_CHUNK_DAYS).map(([a, b]) => [a, b, "future"]),
+  ]
   const incomplete = new Set() // regions with any failed request: never published as "covered"
-  const listJobs = regions.flatMap((region) =>
-    Array.from({ length: pages }, (_, p) => ({
-      region,
-      path: "/discover/movie",
-      params: {
-        region,
-        page: String(p + 1),
-        with_release_type: "2|3",
-        "release_date.gte": from,
-        "release_date.lte": today,
-        sort_by: "popularity.desc",
-        include_adult: "false",
-      },
-    })).concat(Array.from({ length: pages }, (_, p) => ({
-      region,
-      path: "/movie/upcoming",
-      params: { region, page: String(p + 1) },
-    }))).concat(Array.from({ length: pages }, (_, p) => ({
-      region,
-      path: "/discover/movie",
-      params: {
-        region,
-        page: String(p + 1),
-        with_release_type: "2|3",
-        "release_date.gte": tomorrow,
-        "release_date.lte": until,
-        sort_by: "popularity.desc",
-        include_adult: "false",
-      },
-    }))))
-  let listFailures = 0
-  await mapLimit(listJobs, concurrency, async ({ region, path, params }) => {
-    try {
-      const json = await getJson(path, params)
-      for (const m of json?.results ?? []) {
-        if (!Number.isInteger(m?.id)) continue
-        if (!candidates.has(m.id)) candidates.set(m.id, new Set())
-        candidates.get(m.id).add(region)
-      }
-    } catch {
-      listFailures++
-      incomplete.add(region)
+  const found = await mapLimit(regions, concurrency, (region) =>
+    discoverRegion({ region, getJson, ranges, maxPages: pages, maxCalls: maxListCallsPerRegion, upcoming: includeUpcoming }))
+  const candidates = new Map() // id -> Set(region)
+  const sourcesOf = new Map() // `${id}:${region}` -> Set(source)
+  const listCalls = found.reduce((n, r) => n + r.listCalls, 0)
+  let listFailedRegions = 0
+  for (const r of found) {
+    if (r.failed) { listFailedRegions++; incomplete.add(r.region) }
+    for (const [id, srcs] of r.sources) {
+      if (!candidates.has(id)) candidates.set(id, new Set())
+      candidates.get(id).add(r.region)
+      sourcesOf.set(`${id}:${r.region}`, srcs)
     }
-  })
-  if (listFailures > listJobs.length * MAX_FAILURE_RATIO) {
-    throw new Error(`too many list failures: ${listFailures}/${listJobs.length}`)
+  }
+  if (listFailedRegions > regions.length * MAX_FAILURE_RATIO) {
+    throw new Error(`too many list failures: ${listFailedRegions}/${regions.length} regions`)
   }
 
   // Requested titles (issues, requests.json) are checked in the REGION they were
@@ -200,6 +258,7 @@ export async function buildSnapshot({
   // 2. one detail request per title (release dates + watch providers appended).
   const ids = [...candidates.keys()].sort((a, b) => a - b)
   let detailFailures = 0
+  const regionErrors = new Map() // region -> failed details
   const details = await mapLimit(ids, concurrency, async (id) => {
     try {
       return await getJson(`/movie/${id}`, { append_to_response: "release_dates,watch/providers" })
@@ -207,7 +266,10 @@ export async function buildSnapshot({
       failureStatus.set(id, err?.status ?? 0)
       if (!requestedIds.has(id) || fromListRegions.has(id)) {
         detailFailures++
-        for (const region of candidates.get(id)) incomplete.add(region)
+        for (const region of candidates.get(id)) {
+          incomplete.add(region)
+          regionErrors.set(region, (regionErrors.get(region) ?? 0) + 1)
+        }
       }
       return null
     }
@@ -234,22 +296,63 @@ export async function buildSnapshot({
       if (phase) out[region][String(id)] = { phase, theatrical, digital }
     }
   })
+
+  // Shadow figure for the /movie/upcoming decision: how much does it add that the
+  // two discover windows do not already give?
+  const upcomingShadow = {}
+  for (const r of found) {
+    const only = [...r.sources].filter(([, s]) => s.size === 1 && s.has("upcoming")).map(([id]) => id)
+    upcomingShadow[r.region] = {
+      onlyCandidates: only.length,
+      onlyEntries: out[r.region] ? only.filter((id) => out[r.region][String(id)]).length : 0,
+    }
+  }
+
   // 3b. TMDB had no availability data for these (no providers, no digital date):
-  //     ask JustWatch, which is better stocked. Oldest first, since a title that
-  //     has been in theaters longer is the likelier to be streaming already.
-  //     JW saying "available" removes the entry; anything else leaves TMDB's verdict.
-  if (verify) {
+  //     ask JustWatch, which is better stocked. Cached answers are free and go
+  //     first; the budget for new questions is then shared round-robin between
+  //     regions (oldest film first inside a region, start region rotating daily),
+  //     so no region is starved by the others. JW saying "available" removes the
+  //     entry; anything else leaves TMDB's verdict.
+  const jwv = verifier ?? (verify ? { verify } : null)
+  const jwMetrics = { eligible: 0, removed: 0, backlog: {}, oldestUnverifiedDays: {} }
+  if (jwv) {
+    const has = jwv.has ?? (() => false)
+    const exhausted = jwv.exhausted ?? (() => false)
     const titleOf = new Map(ids.map((id, i) => [id, details[i]?.title]))
-    const queue = []
+    const pending = new Map() // region -> uncached items, oldest first
+    const check = async (region, id) => {
+      if ((await jwv.verify(id, titleOf.get(id), region)) === true) { delete out[region][String(id)]; jwMetrics.removed++ }
+    }
     for (const region of Object.keys(out)) {
+      const queue = []
       for (const [idStr, e] of Object.entries(out[region])) {
         const age = (now - Date.parse(`${e.theatrical}T00:00:00Z`)) / DAY_MS
-        if (e.phase === "inTheaters" && Number.isFinite(age) && age >= VERIFY_MIN_AGE_DAYS) queue.push({ region, id: Number(idStr), age })
+        if (e.phase === "inTheaters" && Number.isFinite(age) && age >= VERIFY_MIN_AGE_DAYS) queue.push({ id: Number(idStr), age })
       }
+      queue.sort((a, b) => b.age - a.age || a.id - b.id)
+      jwMetrics.eligible += queue.length
+      const rest = []
+      for (const item of queue) {
+        if (has(item.id, region)) await check(region, item.id)
+        else rest.push(item)
+      }
+      if (rest.length) pending.set(region, rest)
     }
-    queue.sort((a, b) => b.age - a.age)
-    for (const { region, id } of queue) {
-      if ((await verify(id, titleOf.get(id), region)) === true) delete out[region][String(id)]
+    const order = [...pending.keys()]
+    const shift = order.length ? Math.floor(now / DAY_MS) % order.length : 0
+    const rotated = order.slice(shift).concat(order.slice(0, shift))
+    for (let i = 0; rotated.some((r) => pending.get(r)[i]); i++) {
+      for (const region of rotated) {
+        const item = pending.get(region)[i]
+        if (!item) continue
+        if (exhausted()) {
+          jwMetrics.backlog[region] = (jwMetrics.backlog[region] ?? 0) + 1
+          jwMetrics.oldestUnverifiedDays[region] = Math.max(jwMetrics.oldestUnverifiedDays[region] ?? 0, Math.round(item.age))
+        } else {
+          await check(region, item.id)
+        }
+      }
     }
   }
 
@@ -269,7 +372,32 @@ export async function buildSnapshot({
   const total = Object.values(out).reduce((n, r) => n + Object.keys(r).length, 0)
   if (total < MIN_ENTRIES) throw new Error(`too few entries: ${total} < ${MIN_ENTRIES}`)
 
-  return { version: SCHEMA_VERSION, generatedAt: new Date(now).toISOString(), regions: out }
+  // Declared coverage: `complete` only when every interval/page was read, with no
+  // error and no cap or budget reached. Consumers may treat an absent title as a
+  // certain negative only where complete is true.
+  const coverage = {}
+  for (const r of found) {
+    if (!out[r.region]) continue
+    const discovered = [...r.sources.keys()]
+    const truncated = r.truncated.length > 0
+    coverage[r.region] = {
+      complete: !truncated,
+      truncated,
+      candidateCount: discovered.length,
+      checkedCount: discovered.length - (regionErrors.get(r.region) ?? 0),
+      listCalls: r.listCalls,
+      errors: regionErrors.get(r.region) ?? 0,
+      ...(truncated ? { reasons: [...new Set(r.truncated)].slice(0, 10) } : {}),
+    }
+  }
+  Object.assign(metrics, {
+    calls: { tmdbList: listCalls, tmdbDetail: ids.length },
+    candidates: candidates.size,
+    upcomingShadow,
+    justwatch: jwMetrics,
+  })
+
+  return { version: SCHEMA_VERSION, generatedAt: new Date(now).toISOString(), coverage, regions: out }
 }
 
 const flag = (code) => String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65))
@@ -317,4 +445,95 @@ export function applyStats(readme, snapshot) {
   return readme.includes("<!-- stats:start -->")
     ? readme.replace(/<!-- stats:start -->[\s\S]*?<!-- stats:end -->/, () => block)
     : readme
+}
+
+// ---- run report: diff against the previous snapshot, guardrails, manifest ----
+
+export const MAX_TOTAL_DROP = 0.35 // total entries falling more than this fails the run
+export const MAX_REGION_DROP = 0.6 // a region losing more than this is reported (never fatal)
+export const MIN_REGION_FOR_DROP = 30 // regions smaller than this are too noisy to judge
+
+const entriesOf = (snap) => snap?.regions ?? {}
+const countOf = (snap) => Object.values(entriesOf(snap)).reduce((n, r) => n + Object.keys(r).length, 0)
+
+/** Per-region added / removed / phase-changed entries between two snapshots. */
+export function diffSnapshots(prev, next) {
+  const p = entriesOf(prev), n = entriesOf(next)
+  const regions = {}
+  for (const code of new Set([...Object.keys(p), ...Object.keys(n)])) {
+    const a = p[code] ?? {}, b = n[code] ?? {}
+    const added = Object.keys(b).filter((id) => !(id in a)).length
+    const removed = Object.keys(a).filter((id) => !(id in b)).length
+    const changed = Object.keys(b).filter((id) => id in a && a[id].phase !== b[id].phase).length
+    regions[code] = { prev: Object.keys(a).length, next: Object.keys(b).length, added, removed, changed }
+  }
+  const totalPrev = countOf(prev), totalNext = countOf(next)
+  return {
+    total: { prev: totalPrev, next: totalNext, pct: totalPrev ? Math.round(((totalNext - totalPrev) / totalPrev) * 1000) / 10 : null },
+    regionsAdded: Object.keys(n).filter((c) => !(c in p)),
+    regionsRemoved: Object.keys(p).filter((c) => !(c in n)),
+    regions,
+  }
+}
+
+/** { errors, warnings } for a diff. Errors must stop publication, warnings only get logged. */
+export function checkGuardrails(diff, { maxTotalDrop = MAX_TOTAL_DROP, maxRegionDrop = MAX_REGION_DROP } = {}) {
+  const errors = [], warnings = []
+  const { prev, next } = diff.total
+  if (prev > 0 && (prev - next) / prev > maxTotalDrop) {
+    errors.push(`total entries fell ${prev} -> ${next} (more than ${Math.round(maxTotalDrop * 100)}%)`)
+  }
+  for (const [code, r] of Object.entries(diff.regions)) {
+    if (r.prev >= MIN_REGION_FOR_DROP && (r.prev - r.next) / r.prev > maxRegionDrop) {
+      warnings.push(`${code} fell ${r.prev} -> ${r.next}`)
+    }
+  }
+  if (diff.regionsRemoved.length) warnings.push(`regions no longer covered: ${diff.regionsRemoved.join(", ")}`)
+  return { errors, warnings }
+}
+
+/** Markdown report for the workflow log / step summary. */
+export function formatReport({ diff, manifest, guardrails }) {
+  const lines = [
+    "## Run report",
+    `Entries: ${diff.total.prev} -> ${diff.total.next}${diff.total.pct === null ? "" : ` (${diff.total.pct > 0 ? "+" : ""}${diff.total.pct}%)`}. Regions covered: ${manifest.counts.regions}.`,
+    `TMDB calls: ${manifest.calls.tmdbList} list, ${manifest.calls.tmdbDetail} detail (${manifest.calls.tmdbRetries} retries, ${manifest.errors.rateLimited} rate-limited). JustWatch: ${manifest.calls.justWatchNew} new, ${manifest.calls.justWatchCacheHits} cached.`,
+    "",
+    "| Region | Before | After | Added | Removed | Phase changed | Coverage |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | --- |",
+    ...Object.entries(diff.regions).sort(([a], [b]) => a.localeCompare(b)).map(([c, r]) => {
+      const cov = manifest.coverage[c]
+      return `| ${c} | ${r.prev} | ${r.next} | ${r.added} | ${r.removed} | ${r.changed} | ${cov ? (cov.complete ? "complete" : `truncated (${cov.reasons?.join("; ") ?? ""})`) : "not covered"} |`
+    }),
+  ]
+  for (const w of guardrails.warnings) lines.push("", `warning: ${w}`)
+  for (const e of guardrails.errors) lines.push("", `ERROR: ${e}`)
+  return lines.join("\n")
+}
+
+/** manifest.json: integrity and metrics of one run, published next to the snapshot. */
+export function buildManifest({ snapshot, snapshotText, metrics, http, jwStats, runCommit = null, durationSec = null }) {
+  const byPhase = { inTheaters: 0, upcoming: 0 }
+  const byRegion = {}
+  for (const [code, entries] of Object.entries(snapshot.regions)) {
+    byRegion[code] = Object.keys(entries).length
+    for (const e of Object.values(entries)) byPhase[e.phase]++
+  }
+  return {
+    schemaVersion: 1,
+    generatedAt: snapshot.generatedAt,
+    ...(runCommit ? { basedOnCommit: runCommit } : {}),
+    snapshot: { file: "theatrical.json", bytes: Buffer.byteLength(snapshotText), sha256: createHash("sha256").update(snapshotText).digest("hex") },
+    counts: { regions: Object.keys(snapshot.regions).length, entries: Object.values(byRegion).reduce((a, b) => a + b, 0), byPhase, byRegion },
+    coverage: snapshot.coverage ?? {},
+    calls: {
+      ...metrics.calls, tmdbRetries: http.retries, candidates: metrics.candidates,
+      justWatchNew: jwStats.asked, justWatchCacheHits: jwStats.cached,
+    },
+    errors: { tmdb: http.errors, justWatch: jwStats.unknown, rateLimited: http.rateLimited },
+    justWatch: { ...metrics.justwatch, blocked: jwStats.blocked },
+    upcomingShadow: metrics.upcomingShadow,
+    ...(durationSec === null ? {} : { durationSec }),
+    sources: ["TMDB", "JustWatch"],
+  }
 }

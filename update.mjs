@@ -3,8 +3,11 @@
 // titles remembered in requests.json are checked in every region.
 // Env: TMDB_API_KEY (v3 key or v4 read token), GITHUB_TOKEN + GITHUB_REPOSITORY
 // (optional: read the open title-request issues). Writes nothing when the run looks broken.
-import { readFileSync, writeFileSync, existsSync } from "node:fs"
-import { REGIONS, REQUEST_TTL_DAYS, applyStats, buildSnapshot, parseIssueRegion, parseIssueTmdbId } from "./lib.mjs"
+import { readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs"
+import {
+  REGIONS, REQUEST_TTL_DAYS, applyStats, buildManifest, buildSnapshot, checkGuardrails, diffSnapshots, formatReport,
+  parseIssueRegion, parseIssueTmdbId,
+} from "./lib.mjs"
 import { createJwVerifier, pruneCache } from "./jw.mjs"
 
 const API = "https://api.themoviedb.org/3"
@@ -15,6 +18,8 @@ if (!key) {
 }
 const bearer = key.length > 40 // v4 read tokens are long JWTs, v3 keys are 32 hex chars
 
+const http = { retries: 0, rateLimited: 0, errors: 0 } // run-wide TMDB counters for manifest.json
+
 async function getJson(path, params = {}, attempt = 0) {
   const url = new URL(API + path)
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v)
@@ -23,12 +28,17 @@ async function getJson(path, params = {}, attempt = 0) {
     headers: { accept: "application/json", ...(bearer ? { authorization: `Bearer ${key}` } : {}) },
     signal: AbortSignal.timeout(15000),
   })
+  if (res.status === 429) http.rateLimited++
   if ((res.status === 429 || res.status >= 500) && attempt < 3) {
+    http.retries++
     const wait = Math.min(Number(res.headers.get("retry-after")) || 2 ** attempt, 30)
     await new Promise((r) => setTimeout(r, wait * 1000))
     return getJson(path, params, attempt + 1)
   }
-  if (!res.ok) throw Object.assign(new Error(`TMDB ${res.status} ${path}`), { status: res.status })
+  if (!res.ok) {
+    http.errors++
+    throw Object.assign(new Error(`TMDB ${res.status} ${path}`), { status: res.status })
+  }
   return res.json()
 }
 
@@ -85,11 +95,32 @@ const outcomes = new Map()
 // JustWatch is asked only where TMDB has no availability data; JW_BUDGET=0 turns it off.
 const jwBudget = Number(process.env.JW_BUDGET ?? "300")
 const jw = createJwVerifier({ cache: pruneCache(readJson("jw-cache.json", {})), budget: jwBudget })
+const metrics = {}
+const startedAt = Date.now()
+const previous = readJson("theatrical.json", null)
 const snapshot = await buildSnapshot({
   getJson, requested, onRequested: (id, region, o) => outcomes.set(`${id}:${region}`, { id, region, ...o }),
-  verify: jwBudget > 0 ? jw.verify : null,
+  verifier: jwBudget > 0 ? jw : null, metrics,
+  includeUpcoming: process.env.UPCOMING !== "0", // kept until the shadow figures (manifest.upcomingShadow) justify dropping it
 })
 console.log(`justwatch: ${JSON.stringify(jw.stats)}`)
+
+// Report + guardrails BEFORE anything is written: a regression stops here and the
+// previous snapshot stays live. ALLOW_SHRINK=1 overrides a legitimate large drop.
+const snapshotText = JSON.stringify(snapshot, null, 1) + "\n"
+const manifest = buildManifest({
+  snapshot, snapshotText, metrics, http, jwStats: jw.stats,
+  runCommit: process.env.GITHUB_SHA, durationSec: Math.round((Date.now() - startedAt) / 1000),
+})
+const diff = diffSnapshots(previous, snapshot)
+const guardrails = checkGuardrails(diff)
+const report = formatReport({ diff, manifest, guardrails })
+console.log(report)
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + "\n")
+if (guardrails.errors.length && process.env.ALLOW_SHRINK !== "1") {
+  console.error("guardrail failed, nothing written (set ALLOW_SHRINK=1 to override)")
+  process.exit(1)
+}
 
 for (const [key, o] of outcomes) {
   if (o.outcome === "listed") requests[key] ??= { addedAt: today }
@@ -99,7 +130,8 @@ for (const [key, o] of outcomes) {
   } // "error" = transient TMDB failure: the issue stays open and is retried next run
 }
 
-writeFileSync("theatrical.json", JSON.stringify(snapshot, null, 1) + "\n")
+writeFileSync("theatrical.json", snapshotText)
+writeFileSync("manifest.json", JSON.stringify(manifest, null, 1) + "\n")
 writeFileSync("requests.json", JSON.stringify(Object.fromEntries(Object.entries(requests).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n")
 writeFileSync("issue-results.json", JSON.stringify(results))
 writeFileSync("jw-cache.json", JSON.stringify(Object.fromEntries(Object.entries(pruneCache(jw.cache)).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n")

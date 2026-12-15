@@ -36,12 +36,12 @@ jobs:
         run: node update.mjs
       - name: Commit
         run: |
-          if git diff --quiet -- theatrical.json requests.json jw-cache.json README.md; then
+          if git diff --quiet -- theatrical.json manifest.json requests.json jw-cache.json README.md; then
             echo "no data change"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add theatrical.json requests.json jw-cache.json README.md
+            git add theatrical.json manifest.json requests.json jw-cache.json README.md
             git commit -m "chore: theatrical update"
             git pull --rebase origin main
             git push

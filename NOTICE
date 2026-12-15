@@ -1,0 +1,35 @@
+Pictorium Theatrical Database - NOTICE
+
+Scope of the licenses
+---------------------
+The code is licensed under MIT (LICENSE-CODE).
+
+The CC BY 4.0 license (LICENSE-DATA) applies only to the original selection,
+arrangement, classification logic, schema, documentation and other rights held
+by the repository contributors. It does not grant rights in third-party data,
+identifiers, release dates, availability information or other material
+obtained from external sources. Such material remains subject to the
+applicable source terms. Commercial users must independently verify that their
+use complies with those terms or obtain any required permission.
+
+Attribution
+-----------
+Downstream use of the compiled data must credit this repository and link to it:
+
+  Data from Pictorium Theatrical Database
+  (https://github.com/Eful97/pictorium-theatrical-database), CC BY 4.0
+
+and must say if the data was changed.
+
+Sources and disclaimers
+-----------------------
+- Release dates and watch providers come from TMDB. This product uses the TMDB
+  API but is not endorsed or certified by TMDB.
+- Additional availability checks, for titles where TMDB has no availability
+  data, query JustWatch directly through an unofficial endpoint. This project
+  is not affiliated with, endorsed or certified by JustWatch.
+- The final classification (`inTheaters` / `upcoming`) is computed by this
+  project from those inputs.
+
+This file describes the project's intent and is not legal advice. Details per
+source are in DATA_SOURCES.md.

@@ -1,1 +1,1 @@
-{ "name": "pictorium-theatrical-database", "private": true, "type": "module", "scripts": { "test": "node --test", "update": "node update.mjs" } }
+{ "name": "pictorium-theatrical-database", "private": true, "license": "(MIT AND CC-BY-4.0)", "type": "module", "scripts": { "test": "node --test", "update": "node update.mjs" } }

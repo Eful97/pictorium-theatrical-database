@@ -53,10 +53,14 @@ export function createJwVerifier({ cache = {}, now = Date.now(), budget = 300, d
   const stats = { cached: 0, asked: 0, available: 0, notAvailable: 0, unknown: 0, blocked: false }
   let consecutiveErrors = 0
 
+  const fresh = (hit) => Boolean(hit) && now - Date.parse(hit.t) < ttlDays(hit) * DAY_MS
+  const has = (tmdbId, region) => fresh(cache[`${tmdbId}:${region}`]) // answered from cache: costs no budget
+  const exhausted = () => stats.blocked || stats.asked >= budget
+
   async function verify(tmdbId, title, region) {
     const key = `${tmdbId}:${region}`
     const hit = cache[key]
-    if (hit && now - Date.parse(hit.t) < ttlDays(hit) * DAY_MS) {
+    if (fresh(hit)) {
       stats.cached++
       return hit.a === null ? null : hit.a
     }
@@ -95,5 +99,5 @@ export function createJwVerifier({ cache = {}, now = Date.now(), budget = 300, d
       return null
     }
   }
-  return { verify, stats, cache }
+  return { verify, has, exhausted, stats, cache }
 }
