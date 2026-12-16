@@ -338,3 +338,50 @@ test("coverage: fully read upcoming keeps the region complete", async () => {
   const snap = await buildSnapshot({ getJson: upcomingMock(() => ({ total_pages: 1, results: [{ id: 1 }] })), regions: ["IT"], now: NOW })
   assert.equal(snap.coverage.IT.complete, true)
 })
+
+// ---- failed or malformed TMDB answers ----
+
+const failing = (bad) => {
+  const base = pagedTmdb({ titlesIn: () => ids(25) })
+  return (path, params) => {
+    if (bad.includes(path)) throw Object.assign(new Error("nf"), { status: 404 })
+    return base(path, params)
+  }
+}
+
+test("buildSnapshot: a few failed details publish the region as truncated, too many leave it out", async () => {
+  const seen = []
+  const one = await buildSnapshot({
+    getJson: failing(["/movie/3"]), regions: ["IT"], now: NOW, includeUpcoming: false,
+    requested: [{ id: 3, region: "IT" }], onRequested: (id, region, o) => seen.push(o.outcome),
+  })
+  assert.equal(Object.keys(one.regions.IT).length, 24)
+  assert.deepEqual([one.coverage.IT.complete, one.coverage.IT.errors, one.coverage.IT.checkedCount, one.coverage.IT.reasons], [false, 1, 24, ["detail-errors 1"]])
+  assert.deepEqual(seen, ["not-found"])
+  const many = failing(["/movie/3", "/movie/4"]) // 2/25 = 8% > 5%
+  await assert.rejects(buildSnapshot({ getJson: many, regions: ["IT"], now: NOW, includeUpcoming: false }), /too few entries/)
+})
+
+test("buildSnapshot: a failed detail does not degrade a region that only requested the title", async () => {
+  const base = pagedTmdb({ titlesIn: () => ids(25) })
+  const getJson = (path, params) => {
+    if (path === "/movie/3") throw new Error("down")
+    if (path === "/discover/movie" && params.region === "FR") return { total_pages: 1, results: ids(25, 100).map((id) => ({ id })) }
+    return base(path, params)
+  }
+  const snap = await buildSnapshot({ getJson, regions: ["IT", "FR"], now: NOW, includeUpcoming: false, requested: [{ id: 3, region: "FR" }] })
+  assert.equal(snap.coverage.FR.complete, true)
+  assert.equal(snap.coverage.IT.complete, false)
+})
+
+test("buildSnapshot: a 200 without the expected shape is an error, never a complete region", async () => {
+  const base = pagedTmdb({ titlesIn: () => ids(25) })
+  const regions = ["IT", "PL", "ES", "PT", "GB", "FR"]
+  const list = (path, params) => path === "/discover/movie" && params.region === "FR" ? {} : base(path, params)
+  const a = await buildSnapshot({ getJson: list, regions, now: NOW, includeUpcoming: false })
+  assert.equal(a.regions.FR, undefined)
+  const detail = (path, params) => path === "/movie/3" ? { id: 3 } : base(path, params)
+  const b = await buildSnapshot({ getJson: detail, regions: ["IT"], now: NOW, includeUpcoming: false })
+  assert.equal(b.regions.IT["3"], undefined)
+  assert.equal(b.coverage.IT.complete, false)
+})
