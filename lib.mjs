@@ -156,8 +156,8 @@ async function discoverRegion({ region, getJson, ranges, maxPages, maxCalls, upc
     if (path === "/movie/upcoming") r.upcomingCalls++
     try {
       const json = await getJson(path, params)
-      // a 200 without `results` must not read as an empty (and therefore complete) interval
-      if (!Array.isArray(json?.results)) throw new Error(`malformed TMDB list ${path}`)
+      // a 200 without `results` or `total_pages` must not read as an empty or single-page (and therefore complete) list
+      if (!Array.isArray(json?.results) || !Number.isInteger(json.total_pages)) throw new Error(`malformed TMDB list ${path}`)
       return { json }
     } catch {
       if (soft) r.truncated.push("upcoming-error")

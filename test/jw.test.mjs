@@ -64,8 +64,8 @@ test("verify: budget 0 asks nothing but still answers from the cache", async () 
 test("buildSnapshot: JustWatch 'available' removes an old in-theaters entry, a young one is not asked", async () => {
   const movies = Array.from({ length: MIN_ENTRIES + 5 }, (_, i) => 1000 + i)
   const getJson = async (path, params) => {
-    if (path === "/discover/movie") return { results: params.page === "1" ? movies.map((id) => ({ id })) : [] }
-    if (path === "/movie/upcoming") return { results: [] }
+    if (path === "/discover/movie") return { total_pages: 1, results: params.page === "1" ? movies.map((id) => ({ id })) : [] }
+    if (path === "/movie/upcoming") return { total_pages: 1, results: [] }
     const id = Number(path.split("/").pop())
     const theatrical = id === 1001 ? "2026-12-14" : "2026-11-01" // 1001 is one day old
     return { id, title: `T${id}`, release_date: theatrical, release_dates: { results: [{ iso_3166_1: "IT", release_dates: [{ type: 3, release_date: `${theatrical}T00:00:00.000Z` }] }] }, "watch/providers": { results: {} } }
@@ -77,4 +77,12 @@ test("buildSnapshot: JustWatch 'available' removes an old in-theaters entry, a y
   assert.ok(snap.regions.IT["1003"]) // JW: not available / unknown -> TMDB verdict stays
   assert.ok(snap.regions.IT["1001"]) // young: kept without asking
   assert.ok(!asked.includes(1001))
+})
+
+test("verify: a GraphQL error inside a 200 is an error, not a cached miss", async () => {
+  for (const body of [{ errors: [{ message: "boom" }] }, { errors: [{ message: "partial" }], data: { popularTitles: { edges: [] } } }, { data: null }]) {
+    const v = createJwVerifier({ fetchImpl: async () => ({ ok: true, status: 200, json: async () => body }), now: NOW, delayMs: 0 })
+    assert.equal(await v.verify(1, "A", "IT"), null)
+    assert.deepEqual([v.stats.errors, v.stats.miss, Object.keys(v.cache)], [1, 0, []])
+  }
 })

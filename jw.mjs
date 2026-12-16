@@ -91,8 +91,10 @@ export function createJwVerifier({ cache = {}, now = Date.now(), budget = DEFAUL
       if (res.status === 403 || res.status === 429) { stats.blocked = true; stats.errors++; return null }
       if (!res.ok) throw new Error(`JustWatch ${res.status}`)
       const json = await res.json()
+      // GraphQL reports failures inside a 200: an error, never a miss to remember
+      const edges = json?.data?.popularTitles?.edges
+      if (json?.errors?.length || !Array.isArray(edges)) throw new Error("JustWatch GraphQL error")
       consecutiveErrors = 0
-      const edges = json?.data?.popularTitles?.edges ?? []
       const node = edges.map((e) => e?.node).find((n) => Number(n?.content?.externalIds?.tmdbId) === tmdbId)
       if (!node) { // a miss is not proof of anything, but it is remembered so the budget moves on
         stats.miss++
