@@ -258,14 +258,15 @@ test("buildManifest: counts, hash and size match the published text", () => {
   const text = JSON.stringify(snapshot, null, 1) + "\n"
   const m = buildManifest({
     snapshot, snapshotText: text, metrics: { calls: { tmdbList: 5, tmdbDetail: 3 }, candidates: 3, upcomingShadow: {}, justwatch: {} },
-    http: { retries: 1, rateLimited: 1, errors: 0 }, jwStats: { asked: 2, cached: 4, unknown: 1, blocked: false },
+    http: { retries: 1, rateLimited: 1, errors: 0 }, jwStats: { asked: 4, cached: 4, available: 1, notAvailable: 1, miss: 1, errors: 1, blocked: false },
   })
   assert.equal(m.counts.entries, 3)
   assert.deepEqual(m.counts.byPhase, { inTheaters: 2, upcoming: 1 })
   assert.equal(m.snapshot.bytes, Buffer.byteLength(text))
   assert.equal(m.snapshot.sha256, createHash("sha256").update(text).digest("hex"))
   assert.equal(m.coverage.IT.complete, true)
-  assert.deepEqual([m.calls.justWatchNew, m.calls.justWatchCacheHits, m.errors.rateLimited], [2, 4, 1])
+  assert.deepEqual([m.calls.justWatchNew, m.calls.justWatchCacheHits, m.errors.rateLimited], [4, 4, 1])
+  assert.deepEqual([m.errors.justWatch, m.justWatch.miss, m.justWatch.available, m.justWatch.notAvailable], [1, 1, 1, 1])
 })
 
 // ---- JustWatch queue: cached first, then round-robin between regions ----
