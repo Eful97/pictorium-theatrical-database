@@ -68,7 +68,7 @@ A run is rejected when more than 20% of the regions fail on their list requests,
 
 ### `manifest.json`
 
-Written with every snapshot: file size and SHA-256 of `theatrical.json`, entry counts by region and phase, coverage, TMDB and JustWatch call counts, error and rate-limit counts, JustWatch backlog per region, and how many titles `/movie/upcoming` alone contributed (`upcomingShadow`). Consumers can ignore it. A run whose total entries fall by more than 35% against the previous snapshot publishes nothing (override with `ALLOW_SHRINK=1`); the per-region diff is printed in the workflow log and summary.
+Written with every snapshot: file size and SHA-256 of `theatrical.json`, entry counts by region and phase, coverage, TMDB and JustWatch call counts, error and rate-limit counts, JustWatch backlog per region, and how many titles `/movie/upcoming` alone contributed (`upcomingShadow`). Consumers can ignore it. A run whose total entries fall by more than 35% against the previous snapshot, or grow by more than 50% in the regions both cover, publishes nothing (override with `ALLOW_SHRINK=1`). `alerts` (a region missing two runs in a row, fewer than 22 complete regions) does not block publication but fails the workflow afterwards. `upcomingStreak.days` counts the days in a row with every region complete and no entry coming from `/movie/upcoming` alone: at 7 that list can be retired; the per-region diff is printed in the workflow log and summary.
 
 JustWatch questions (default 300 new per run, cached answers are free) are shared round-robin between regions, oldest film first, so one region cannot use up the budget.
 

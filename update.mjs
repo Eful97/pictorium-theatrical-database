@@ -3,7 +3,7 @@
 // titles remembered in requests.json are checked in every region.
 // Env: TMDB_API_KEY (v3 key or v4 read token), GITHUB_TOKEN + GITHUB_REPOSITORY
 // (optional: read the open title-request issues). Writes nothing when the run looks broken.
-import { readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs"
+import { readFileSync, writeFileSync, renameSync, appendFileSync, existsSync } from "node:fs"
 import {
   REGIONS, REQUEST_TTL_DAYS, applyStats, buildManifest, buildSnapshot, checkGuardrails, diffSnapshots, formatReport,
   parseIssueRegion, parseIssueTmdbId,
@@ -50,6 +50,12 @@ async function getJson(path, params = {}, attempt = 0) {
     throw Object.assign(new Error(`TMDB ${res.status} ${path}`), { status: res.status })
   }
   return body
+}
+
+/** Write through a temporary file: a killed run never leaves a half-written file. */
+const writeAtomic = (file, text) => {
+  writeFileSync(`${file}.tmp`, text)
+  renameSync(`${file}.tmp`, file)
 }
 
 const readJson = (file, fallback) => {
@@ -116,10 +122,11 @@ const snapshot = await buildSnapshot({
 console.log(`justwatch: ${JSON.stringify(jw.stats)}`)
 
 // Report + guardrails BEFORE anything is written: a regression stops here and the
-// previous snapshot stays live. ALLOW_SHRINK=1 overrides a legitimate large drop.
+// previous snapshot stays live. ALLOW_SHRINK=1 overrides a legitimate large change.
 const snapshotText = JSON.stringify(snapshot, null, 1) + "\n"
 const manifest = buildManifest({
   snapshot, snapshotText, metrics, http, jwStats: jw.stats,
+  previousSnapshot: previous, previousManifest: readJson("manifest.json", null),
   runCommit: process.env.GITHUB_SHA, durationSec: Math.round((Date.now() - startedAt) / 1000),
 })
 const diff = diffSnapshots(previous, snapshot)
@@ -140,15 +147,15 @@ for (const [key, o] of outcomes) {
   } // "error" = transient TMDB failure: the issue stays open and is retried next run
 }
 
-writeFileSync("theatrical.json", snapshotText)
-writeFileSync("manifest.json", JSON.stringify(manifest, null, 1) + "\n")
-writeFileSync("requests.json", JSON.stringify(Object.fromEntries(Object.entries(requests).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n")
+writeAtomic("theatrical.json", snapshotText)
+writeAtomic("manifest.json", JSON.stringify(manifest, null, 1) + "\n")
+writeAtomic("requests.json", JSON.stringify(Object.fromEntries(Object.entries(requests).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n")
 writeFileSync("issue-results.json", JSON.stringify(results))
-writeFileSync("jw-cache.json", JSON.stringify(Object.fromEntries(Object.entries(pruneCache(jw.cache)).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n")
+writeAtomic("jw-cache.json", JSON.stringify(Object.fromEntries(Object.entries(pruneCache(jw.cache)).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n")
 if (existsSync("README.md")) {
   const readme = readFileSync("README.md", "utf8")
   const next = applyStats(readme, snapshot)
-  if (next !== readme) writeFileSync("README.md", next)
+  if (next !== readme) writeAtomic("README.md", next)
 }
 const total = Object.values(snapshot.regions).reduce((n, r) => n + Object.keys(r).length, 0)
 console.log(`theatrical.json written: ${total} region entries; ${requested.length} requested titles; ${results.length} issues to answer`)

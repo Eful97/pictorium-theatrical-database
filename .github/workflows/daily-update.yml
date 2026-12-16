@@ -50,3 +50,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node post-issue-results.mjs
+      - name: Alerts
+        # data is already published; a red run is what notifies the owner
+        run: node -e 'const a = require("./manifest.json").alerts ?? []; a.forEach((m) => console.log("::error::" + m)); process.exit(a.length ? 1 : 0)'

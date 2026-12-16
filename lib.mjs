@@ -140,7 +140,7 @@ export function chunkRange(from, to, step) {
  */
 async function discoverRegion({ region, getJson, ranges, maxPages, maxCalls, upcoming }) {
   const sources = new Map() // id -> Set(source)
-  const r = { region, sources, listCalls: 0, failed: false, truncated: [], tmdbTotalSeen: 0 }
+  const r = { region, sources, listCalls: 0, upcomingCalls: 0, failed: false, truncated: [], tmdbTotalSeen: 0 }
   const add = (json, src) => {
     for (const m of json?.results ?? []) {
       if (!Number.isInteger(m?.id)) continue
@@ -153,6 +153,7 @@ async function discoverRegion({ region, getJson, ranges, maxPages, maxCalls, upc
   const call = async (path, params, soft = false) => {
     if (r.listCalls >= maxCalls) return { budget: true }
     r.listCalls++
+    if (path === "/movie/upcoming") r.upcomingCalls++
     try {
       const json = await getJson(path, params)
       // a 200 without `results` must not read as an empty (and therefore complete) interval
@@ -368,6 +369,7 @@ export async function buildSnapshot({
     const only = [...r.sources].filter(([, s]) => s.size === 1 && s.has("upcoming")).map(([id]) => id)
     upcomingShadow[r.region] = {
       onlyCandidates: only.length,
+      ...(only.length ? { ids: only.slice(0, 10) } : {}), // to explain them before dropping the list
       onlyEntries: out[r.region] ? only.filter((id) => out[r.region][String(id)]).length : null,
     }
   }
@@ -410,7 +412,11 @@ export async function buildSnapshot({
     }
   }
   Object.assign(metrics, {
-    calls: { tmdbList: listCalls, tmdbDetail: ids.length },
+    calls: {
+      tmdbList: listCalls, tmdbDetail: ids.length,
+      tmdbUpcoming: found.reduce((n, r) => n + r.upcomingCalls, 0),
+      tmdbDiscover: found.reduce((n, r) => n + r.listCalls - r.upcomingCalls, 0),
+    },
     candidates: candidates.size,
     upcomingShadow,
     justwatch: jwMetrics,
@@ -469,7 +475,9 @@ export function applyStats(readme, snapshot) {
 // ---- run report: diff against the previous snapshot, guardrails, manifest ----
 
 export const MAX_TOTAL_DROP = 0.35 // total entries falling more than this fails the run
-export const MAX_REGION_DROP = 0.6 // a region losing more than this is reported (never fatal)
+export const MAX_REGION_DROP = 0.25 // a region losing more than this is reported (never fatal)
+export const MAX_TOTAL_GROWTH = 0.5 // entries of the regions in both snapshots growing more than this fails the run
+export const MIN_COMPLETE_REGIONS = 22 // fewer complete regions raises an alert
 export const MIN_REGION_FOR_DROP = 30 // regions smaller than this are too noisy to judge
 
 const entriesOf = (snap) => snap?.regions ?? {}
@@ -502,6 +510,12 @@ export function checkGuardrails(diff, { maxTotalDrop = MAX_TOTAL_DROP, maxRegion
   if (prev > 0 && (prev - next) / prev > maxTotalDrop) {
     errors.push(`total entries fell ${prev} -> ${next} (more than ${Math.round(maxTotalDrop * 100)}%)`)
   }
+  // only regions present in both: one coming back after an omission is not an anomaly
+  const both = Object.values(diff.regions).filter((r) => r.prev && r.next)
+  const was = both.reduce((n, r) => n + r.prev, 0), is = both.reduce((n, r) => n + r.next, 0)
+  if (was > 0 && (is - was) / was > MAX_TOTAL_GROWTH) {
+    errors.push(`entries grew ${was} -> ${is} (more than ${Math.round(MAX_TOTAL_GROWTH * 100)}%)`)
+  }
   for (const [code, r] of Object.entries(diff.regions)) {
     if (r.prev >= MIN_REGION_FOR_DROP && (r.prev - r.next) / r.prev > maxRegionDrop) {
       warnings.push(`${code} fell ${r.prev} -> ${r.next}`)
@@ -509,6 +523,31 @@ export function checkGuardrails(diff, { maxTotalDrop = MAX_TOTAL_DROP, maxRegion
   }
   if (diff.regionsRemoved.length) warnings.push(`regions no longer covered: ${diff.regionsRemoved.join(", ")}`)
   return { errors, warnings }
+}
+
+/**
+ * Problems that do not stop publication (partial data beats stale data) but must
+ * be noticed: the workflow fails after publishing when this is not empty.
+ */
+export function runAlerts(previous, snapshot, regions = REGIONS) {
+  const alerts = []
+  const twice = previous ? regions.filter((c) => !previous.regions?.[c] && !snapshot.regions[c]) : []
+  if (twice.length) alerts.push(`regions missing two runs in a row: ${twice.join(", ")}`)
+  const complete = Object.values(snapshot.coverage ?? {}).filter((c) => c.complete).length
+  const wanted = Math.min(MIN_COMPLETE_REGIONS, regions.length)
+  if (complete < wanted) alerts.push(`only ${complete}/${regions.length} regions complete`)
+  return alerts
+}
+
+/**
+ * Days in a row meeting the criterion to retire /movie/upcoming: every region
+ * complete and the list alone adding no entry. Re-runs of a day count once.
+ */
+export function upcomingStreak(previous, snapshot, shadow, regions = REGIONS) {
+  const date = snapshot.generatedAt.slice(0, 10)
+  const ok = regions.every((c) => snapshot.coverage?.[c]?.complete && shadow?.[c]?.onlyEntries === 0)
+  const before = previous?.date === date ? previous.days - 1 : previous?.days ?? 0
+  return { date, days: ok ? Math.max(before, 0) + 1 : 0 }
 }
 
 /** Markdown report for the workflow log / step summary. */
@@ -526,12 +565,13 @@ export function formatReport({ diff, manifest, guardrails }) {
     }),
   ]
   for (const w of guardrails.warnings) lines.push("", `warning: ${w}`)
+  for (const a of manifest.alerts ?? []) lines.push("", `ALERT: ${a}`)
   for (const e of guardrails.errors) lines.push("", `ERROR: ${e}`)
   return lines.join("\n")
 }
 
 /** manifest.json: integrity and metrics of one run, published next to the snapshot. */
-export function buildManifest({ snapshot, snapshotText, metrics, http, jwStats, runCommit = null, durationSec = null }) {
+export function buildManifest({ snapshot, snapshotText, metrics, http, jwStats, previousSnapshot = null, previousManifest = null, regions = REGIONS, runCommit = null, durationSec = null }) {
   const byPhase = { inTheaters: 0, upcoming: 0 }
   const byRegion = {}
   for (const [code, entries] of Object.entries(snapshot.regions)) {
@@ -543,6 +583,9 @@ export function buildManifest({ snapshot, snapshotText, metrics, http, jwStats, 
     generatedAt: snapshot.generatedAt,
     ...(runCommit ? { basedOnCommit: runCommit } : {}),
     snapshot: { file: "theatrical.json", bytes: Buffer.byteLength(snapshotText), sha256: createHash("sha256").update(snapshotText).digest("hex") },
+    regions: { expected: regions.length, missing: regions.filter((c) => !snapshot.regions[c]) },
+    alerts: runAlerts(previousSnapshot, snapshot, regions),
+    upcomingStreak: upcomingStreak(previousManifest?.upcomingStreak, snapshot, metrics.upcomingShadow, regions),
     counts: { regions: Object.keys(snapshot.regions).length, entries: Object.values(byRegion).reduce((a, b) => a + b, 0), byPhase, byRegion },
     coverage: snapshot.coverage ?? {},
     calls: {
