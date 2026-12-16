@@ -43,8 +43,8 @@ test("classify: providers veto; digital date decides; window rules", () => {
 function fakeGetJson({ failDetails = false } = {}) {
   const movies = Array.from({ length: MIN_ENTRIES + 5 }, (_, i) => 1000 + i)
   return async (path, params) => {
-    if (path === "/discover/movie") return { results: params.page === "1" ? movies.map((id) => ({ id })) : [] }
-    if (path === "/movie/upcoming") return { results: [] }
+    if (path === "/discover/movie") return { total_pages: 1, results: params.page === "1" ? movies.map((id) => ({ id })) : [] }
+    if (path === "/movie/upcoming") return { total_pages: 1, results: [] }
     if (failDetails) throw new Error("boom")
     const id = Number(path.split("/").pop())
     return {
@@ -66,7 +66,7 @@ test("buildSnapshot: lists in-theaters titles, drops the ones with providers", a
 
 test("buildSnapshot: broken run throws instead of producing a snapshot", async () => {
   await assert.rejects(buildSnapshot({ getJson: fakeGetJson({ failDetails: true }), regions: ["IT"], now: NOW }), /detail failures/)
-  const empty = async () => ({ results: [] })
+  const empty = async () => ({ total_pages: 0, results: [] })
   await assert.rejects(buildSnapshot({ getJson: empty, regions: ["IT"], now: NOW }), /too few entries/)
 })
 
@@ -404,4 +404,12 @@ test("runAlerts and upcomingStreak", () => {
   assert.equal(upcomingStreak({ date: "2026-12-15", days: 3 }, full, zero, regions).days, 4)
   assert.equal(upcomingStreak({ date: "2026-12-16", days: 4 }, full, zero, regions).days, 4) // same day re-run
   assert.equal(upcomingStreak({ date: "2026-12-15", days: 3 }, noUs, zero, regions).days, 0)
+})
+
+test("buildSnapshot: a list without total_pages is malformed, never a complete single page", async () => {
+  const base = pagedTmdb({ titlesIn: () => ids(25) })
+  const getJson = (path, params) => path === "/discover/movie" && params.region === "FR" ? { results: [{ id: 1 }] } : base(path, params)
+  const snap = await buildSnapshot({ getJson, regions: ["IT", "PL", "ES", "PT", "GB", "FR"], now: NOW, includeUpcoming: false })
+  assert.equal(snap.regions.FR, undefined)
+  assert.equal(snap.coverage.IT.complete, true)
 })
