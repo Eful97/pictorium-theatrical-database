@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { createJwVerifier, hasDigitalOffer, pruneCache } from "../jw.mjs"
+import { createJwVerifier, hasDigitalOffer, parseBudget, pruneCache } from "../jw.mjs"
 import { buildSnapshot, MIN_ENTRIES } from "../lib.mjs"
 
 const NOW = Date.parse("2026-12-15T00:00:00Z")
@@ -19,7 +19,7 @@ test("verify: matches by TMDB id, caches the answer, a miss is unknown", async (
   const v = createJwVerifier({ fetchImpl, now: NOW, delayMs: 0 })
   assert.equal(await v.verify(1, "A", "IT"), true)
   assert.equal(await v.verify(2, "B", "IT"), false)
-  assert.equal(await v.verify(3, "C", "IT"), null) // not among the 5 results
+  assert.equal(await v.verify(3, "C", "IT"), null) // not among the results
   assert.equal(await v.verify(1, "A", "IT"), true) // cached: no new call
   assert.equal(await v.verify(3, "C", "IT"), null) // the miss is remembered too: no new call
   assert.equal(calls, 3)
@@ -42,8 +42,23 @@ test("verify: a 403 blocks the rest of the run, budget caps requests", async () 
 })
 
 test("pruneCache: available lasts long, not-available is re-asked soon", () => {
-  const cache = { "1:IT": { a: true, t: "2026-10-01" }, "2:IT": { a: false, t: "2026-12-10" }, "3:IT": { a: false, t: "2026-12-14" }, "4:IT": { a: null, t: "2026-12-12" }, "5:IT": { a: null, t: "2026-12-01" } }
-  assert.deepEqual(Object.keys(pruneCache(cache, NOW)).sort(), ["1:IT", "3:IT", "4:IT"])
+  const cache = {
+    "1:IT": { a: true, t: "2026-10-01" }, "2:IT": { a: false, t: "2026-12-07" }, "3:IT": { a: false, t: "2026-12-10" },
+    "4:IT": { a: null, n: 20, t: "2026-12-01" }, "5:IT": { a: null, n: 20, t: "2026-11-10" },
+    "6:IT": { a: null, t: "2026-12-12" }, "7:IT": { a: null, t: "2026-12-01" }, // legacy misses keep 7 days
+  }
+  assert.deepEqual(Object.keys(pruneCache(cache, NOW)).sort(), ["1:IT", "3:IT", "4:IT", "6:IT"])
+})
+
+test("parseBudget: only a non-negative integer overrides the default", () => {
+  assert.deepEqual(["0", "450", undefined, "", "abc", "-1"].map(parseBudget), [0, 450, 300, 300, 300, 300])
+})
+
+test("verify: budget 0 asks nothing but still answers from the cache", async () => {
+  const v = createJwVerifier({ cache: { "1:IT": { a: true, t: "2026-12-14" } }, now: NOW, budget: 0, fetchImpl: async () => { throw new Error("must not be called") } })
+  assert.equal(await v.verify(1, "A", "IT"), true)
+  assert.equal(await v.verify(2, "B", "IT"), null)
+  assert.equal(v.stats.asked, 0)
 })
 
 test("buildSnapshot: JustWatch 'available' removes an old in-theaters entry, a young one is not asked", async () => {

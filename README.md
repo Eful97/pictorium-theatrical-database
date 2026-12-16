@@ -62,9 +62,9 @@ Keyed by country code, then [TMDB](https://www.themoviedb.org/) movie id. A coun
 
 **Reading an absent title.** Only where `coverage[region].complete` is `true` does "not listed" mean "not pre-digital there". If `complete` is `false` (`truncated: true`, with `reasons`), discovery hit a cap or budget and a title may be missing: treat it as unknown and check it live. Snapshots without `coverage` (older ones) say nothing about completeness. `coverage` is optional and additive, so `version` stays `1`.
 
-Discovery reads each region's theatrical releases in date slices (14 days for the past 120, 30 for the next 180). A slice with more than 200 titles is halved until it can be read in full; a single day above 200 titles, more than 150 list calls for a region, or a `/movie/upcoming` list that was not read in full (`upcoming-cap`, `upcoming-error`, `budget`) marks it truncated. `reasons` is free diagnostic text, not an enum to parse; `errors` and `checkedCount` are informational too (a region with a failed detail request is omitted, not published).
+Discovery reads each region's theatrical releases in date slices (14 days for the past 120, 30 for the next 180). A slice with more than 200 titles is halved until it can be read in full; a single day above 200 titles, more than 150 list calls for a region, or a `/movie/upcoming` list that was not read in full (`upcoming-cap`, `upcoming-error`, `budget`) marks it truncated. `reasons` is free diagnostic text, not an enum to parse; `errors` and `checkedCount` are informational too. A few failed title detail requests (up to 5% of a region's candidates) publish the region as `complete: false` (reason `detail-errors N`); above that the region is omitted.
 
-A run is rejected when more than 20% of the regions fail on their list requests, or more than 20% of the title detail requests fail. Fewer failed regions are published without them, and consumers fall back to live detection for those.
+A run is rejected when more than 20% of the regions fail on their list requests, or more than 20% of the title detail requests fail. Fewer failed regions are left out of the file, and consumers fall back to live detection for those.
 
 ### `manifest.json`
 

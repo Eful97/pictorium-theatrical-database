@@ -8,7 +8,7 @@ import {
   REGIONS, REQUEST_TTL_DAYS, applyStats, buildManifest, buildSnapshot, checkGuardrails, diffSnapshots, formatReport,
   parseIssueRegion, parseIssueTmdbId,
 } from "./lib.mjs"
-import { createJwVerifier, pruneCache } from "./jw.mjs"
+import { createJwVerifier, parseBudget, pruneCache } from "./jw.mjs"
 
 const API = "https://api.themoviedb.org/3"
 const key = (process.env.TMDB_API_KEY ?? "").trim()
@@ -24,22 +24,32 @@ async function getJson(path, params = {}, attempt = 0) {
   const url = new URL(API + path)
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v)
   if (!bearer) url.searchParams.set("api_key", key)
-  const res = await fetch(url, {
-    headers: { accept: "application/json", ...(bearer ? { authorization: `Bearer ${key}` } : {}) },
-    signal: AbortSignal.timeout(15000),
-  })
+  const retry = async (seconds) => {
+    http.retries++
+    await new Promise((r) => setTimeout(r, seconds * 1000))
+    return getJson(path, params, attempt + 1)
+  }
+  let res, body
+  try {
+    res = await fetch(url, {
+      headers: { accept: "application/json", ...(bearer ? { authorization: `Bearer ${key}` } : {}) },
+      signal: AbortSignal.timeout(15000),
+    })
+    if (res.ok) body = await res.json()
+  } catch (err) { // network, timeout or unparsable body
+    if (attempt < 3) return retry(2 ** attempt)
+    http.errors++
+    throw err
+  }
   if (res.status === 429) http.rateLimited++
   if ((res.status === 429 || res.status >= 500) && attempt < 3) {
-    http.retries++
-    const wait = Math.min(Number(res.headers.get("retry-after")) || 2 ** attempt, 30)
-    await new Promise((r) => setTimeout(r, wait * 1000))
-    return getJson(path, params, attempt + 1)
+    return retry(Math.min(Number(res.headers.get("retry-after")) || 2 ** attempt, 30))
   }
   if (!res.ok) {
     http.errors++
     throw Object.assign(new Error(`TMDB ${res.status} ${path}`), { status: res.status })
   }
-  return res.json()
+  return body
 }
 
 const readJson = (file, fallback) => {
@@ -92,15 +102,15 @@ for (const issue of await loadIssues()) {
 const keys = [...new Set([...Object.keys(requests), ...issueKeys.keys()])]
 const requested = keys.map((k) => ({ id: Number(k.split(":")[0]), region: k.split(":")[1] }))
 const outcomes = new Map()
-// JustWatch is asked only where TMDB has no availability data; JW_BUDGET=0 turns it off.
-const jwBudget = Number(process.env.JW_BUDGET ?? "300")
-const jw = createJwVerifier({ cache: pruneCache(readJson("jw-cache.json", {})), budget: jwBudget })
+// JustWatch is asked only where TMDB has no availability data; JW_BUDGET=0 asks
+// nothing new (cached answers still apply).
+const jw = createJwVerifier({ cache: pruneCache(readJson("jw-cache.json", {})), budget: parseBudget(process.env.JW_BUDGET) })
 const metrics = {}
 const startedAt = Date.now()
 const previous = readJson("theatrical.json", null)
 const snapshot = await buildSnapshot({
   getJson, requested, onRequested: (id, region, o) => outcomes.set(`${id}:${region}`, { id, region, ...o }),
-  verifier: jwBudget > 0 ? jw : null, metrics,
+  verifier: jw, metrics,
   includeUpcoming: process.env.UPCOMING !== "0", // kept until the shadow figures (manifest.upcomingShadow) justify dropping it
 })
 console.log(`justwatch: ${JSON.stringify(jw.stats)}`)

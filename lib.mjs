@@ -13,6 +13,7 @@ export const MAX_LIST_CALLS_PER_REGION = 150 // hard budget; reaching it marks t
 export const VERIFY_MIN_AGE_DAYS = 7 // younger than this in theaters: JustWatch is not asked, it is not streaming yet
 export const MIN_ENTRIES = 20 // below this a run is considered broken and writes nothing
 export const MAX_FAILURE_RATIO = 0.2 // detail requests allowed to fail before the run is rejected
+export const MAX_REGION_DETAIL_ERROR_RATIO = 0.05 // above this a region is left out; below, published as truncated
 
 // Same regions as Pictorium's region picker.
 export const REGIONS = [
@@ -153,7 +154,10 @@ async function discoverRegion({ region, getJson, ranges, maxPages, maxCalls, upc
     if (r.listCalls >= maxCalls) return { budget: true }
     r.listCalls++
     try {
-      return { json: await getJson(path, params) }
+      const json = await getJson(path, params)
+      // a 200 without `results` must not read as an empty (and therefore complete) interval
+      if (!Array.isArray(json?.results)) throw new Error(`malformed TMDB list ${path}`)
+      return { json }
     } catch {
       if (soft) r.truncated.push("upcoming-error")
       else r.failed = true
@@ -266,13 +270,15 @@ export async function buildSnapshot({
   const regionErrors = new Map() // region -> failed details
   const details = await mapLimit(ids, concurrency, async (id) => {
     try {
-      return await getJson(`/movie/${id}`, { append_to_response: "release_dates,watch/providers" })
+      const d = await getJson(`/movie/${id}`, { append_to_response: "release_dates,watch/providers" })
+      // without the appended blocks "no providers, no digital date" would be invented
+      if (!Array.isArray(d?.release_dates?.results) || !d["watch/providers"]?.results) throw new Error(`malformed TMDB detail ${id}`)
+      return d
     } catch (err) {
       failureStatus.set(id, err?.status ?? 0)
       if (!requestedIds.has(id) || fromListRegions.has(id)) {
         detailFailures++
-        for (const region of candidates.get(id)) {
-          incomplete.add(region)
+        for (const region of fromListRegions.get(id) ?? []) { // a region that only requested it is not degraded
           regionErrors.set(region, (regionErrors.get(region) ?? 0) + 1)
         }
       }
@@ -283,9 +289,13 @@ export async function buildSnapshot({
     throw new Error(`too many detail failures: ${detailFailures}/${ids.length}`)
   }
 
-  // 3. classify per (title, region). A region with any failed request is left
-  //    OUT of the file: the app then falls back to the live detection for it
-  //    instead of reading a hole as "not pre-digital".
+  // 3. classify per (title, region). A region with a failed list request, or too
+  //    many failed details, is left OUT of the file: the app then falls back to the
+  //    live detection for it. A few failed details only make it `complete: false`,
+  //    so the app checks the absent titles live.
+  for (const r of found) {
+    if ((regionErrors.get(r.region) ?? 0) > r.sources.size * MAX_REGION_DETAIL_ERROR_RATIO) incomplete.add(r.region)
+  }
   const out = {}
   for (const region of regions) if (!incomplete.has(region)) out[region] = {}
   ids.forEach((id, i) => {
@@ -301,17 +311,6 @@ export async function buildSnapshot({
       if (phase) out[region][String(id)] = { phase, theatrical, digital }
     }
   })
-
-  // Shadow figure for the /movie/upcoming decision: how much does it add that the
-  // two discover windows do not already give?
-  const upcomingShadow = {}
-  for (const r of found) {
-    const only = [...r.sources].filter(([, s]) => s.size === 1 && s.has("upcoming")).map(([id]) => id)
-    upcomingShadow[r.region] = {
-      onlyCandidates: only.length,
-      onlyEntries: out[r.region] ? only.filter((id) => out[r.region][String(id)]).length : 0,
-    }
-  }
 
   // 3b. TMDB had no availability data for these (no providers, no digital date):
   //     ask JustWatch, which is better stocked. Cached answers are free and go
@@ -351,13 +350,25 @@ export async function buildSnapshot({
       for (const region of rotated) {
         const item = pending.get(region)[i]
         if (!item) continue
-        if (exhausted()) {
+        if (exhausted() || !titleOf.get(item.id)) { // no title: JW cannot be asked
           jwMetrics.backlog[region] = (jwMetrics.backlog[region] ?? 0) + 1
           jwMetrics.oldestUnverifiedDays[region] = Math.max(jwMetrics.oldestUnverifiedDays[region] ?? 0, Math.round(item.age))
         } else {
           await check(region, item.id)
         }
       }
+    }
+  }
+
+  // Shadow figure for the /movie/upcoming decision: how much does it add that the
+  // two discover windows do not already give? Counted after JustWatch; null when
+  // the region was left out.
+  const upcomingShadow = {}
+  for (const r of found) {
+    const only = [...r.sources].filter(([, s]) => s.size === 1 && s.has("upcoming")).map(([id]) => id)
+    upcomingShadow[r.region] = {
+      onlyCandidates: only.length,
+      onlyEntries: out[r.region] ? only.filter((id) => out[r.region][String(id)]).length : null,
     }
   }
 
@@ -384,15 +395,18 @@ export async function buildSnapshot({
   for (const r of found) {
     if (!out[r.region]) continue
     const discovered = [...r.sources.keys()]
-    const truncated = r.truncated.length > 0
+    const errors = regionErrors.get(r.region) ?? 0
+    const reasons = [...new Set(r.truncated)]
+    if (errors) reasons.unshift(`detail-errors ${errors}`)
+    const truncated = reasons.length > 0
     coverage[r.region] = {
       complete: !truncated,
       truncated,
       candidateCount: discovered.length,
-      checkedCount: discovered.length - (regionErrors.get(r.region) ?? 0),
+      checkedCount: discovered.length - errors,
       listCalls: r.listCalls,
-      errors: regionErrors.get(r.region) ?? 0,
-      ...(truncated ? { reasons: [...new Set(r.truncated)].slice(0, 10) } : {}),
+      errors,
+      ...(truncated ? { reasons: reasons.slice(0, 10) } : {}),
     }
   }
   Object.assign(metrics, {
@@ -535,8 +549,12 @@ export function buildManifest({ snapshot, snapshotText, metrics, http, jwStats, 
       ...metrics.calls, tmdbRetries: http.retries, candidates: metrics.candidates,
       justWatchNew: jwStats.asked, justWatchCacheHits: jwStats.cached,
     },
-    errors: { tmdb: http.errors, justWatch: jwStats.unknown, rateLimited: http.rateLimited },
-    justWatch: { ...metrics.justwatch, blocked: jwStats.blocked },
+    errors: { tmdb: http.errors, justWatch: jwStats.errors, rateLimited: http.rateLimited },
+    justWatch: {
+      ...metrics.justwatch,
+      available: jwStats.available, notAvailable: jwStats.notAvailable, miss: jwStats.miss, // new questions only
+      blocked: jwStats.blocked,
+    },
     upcomingShadow: metrics.upcomingShadow,
     ...(durationSec === null ? {} : { durationSec }),
     sources: ["TMDB", "JustWatch"],
