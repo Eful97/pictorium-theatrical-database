@@ -2,7 +2,7 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
 import {
-  applyStats, buildManifest, buildSnapshot, checkGuardrails, chunkRange, classify, diffSnapshots, digitalDate, hasProviders, parseIssueRegion, parseIssueTmdbId, theatricalDate, MIN_ENTRIES,
+  applyStats, buildManifest, buildSnapshot, checkGuardrails, chunkRange, classify, diffSnapshots, digitalDate, runAlerts, upcomingStreak, hasProviders, parseIssueRegion, parseIssueTmdbId, theatricalDate, MIN_ENTRIES,
 } from "../lib.mjs"
 
 const NOW = Date.parse("2026-12-15T00:00:00Z")
@@ -223,7 +223,7 @@ test("buildSnapshot: shadow figure counts titles only /movie/upcoming brings", a
   const getJson = async (path, params) => path === "/movie/upcoming" ? { total_pages: 1, results: [{ id: 1 }, { id: 9001 }] } : base(path, params)
   const metrics = {}
   await buildSnapshot({ getJson, regions: ["IT"], now: NOW, metrics })
-  assert.deepEqual(metrics.upcomingShadow.IT, { onlyCandidates: 1, onlyEntries: 1 })
+  assert.deepEqual(metrics.upcomingShadow.IT, { onlyCandidates: 1, ids: [9001], onlyEntries: 1 })
 })
 
 // ---- diff, guardrails, manifest ----
@@ -385,4 +385,23 @@ test("buildSnapshot: a 200 without the expected shape is an error, never a compl
   const b = await buildSnapshot({ getJson: detail, regions: ["IT"], now: NOW, includeUpcoming: false })
   assert.equal(b.regions.IT["3"], undefined)
   assert.equal(b.coverage.IT.complete, false)
+})
+
+test("checkGuardrails: anomalous growth is an error, a region coming back is not", () => {
+  const prev = snapOf({ IT: entries(100) })
+  assert.equal(checkGuardrails(diffSnapshots(prev, snapOf({ IT: entries(200) }))).errors.length, 1)
+  assert.deepEqual(checkGuardrails(diffSnapshots(prev, snapOf({ IT: entries(100), US: entries(900) }))).errors, [])
+})
+
+test("runAlerts and upcomingStreak", () => {
+  const regions = ["IT", "US"]
+  const full = { generatedAt: "2026-12-16T03:00:00Z", regions: { IT: {}, US: {} }, coverage: { IT: { complete: true }, US: { complete: true } } }
+  const noUs = { ...full, regions: { IT: {} }, coverage: { IT: { complete: true } } }
+  assert.deepEqual(runAlerts(full, full, regions), [])
+  assert.deepEqual(runAlerts(full, noUs, regions), ["only 1/2 regions complete"])
+  assert.match(runAlerts(noUs, noUs, regions)[0], /two runs in a row: US/)
+  const zero = { IT: { onlyEntries: 0 }, US: { onlyEntries: 0 } }
+  assert.equal(upcomingStreak({ date: "2026-12-15", days: 3 }, full, zero, regions).days, 4)
+  assert.equal(upcomingStreak({ date: "2026-12-16", days: 4 }, full, zero, regions).days, 4) // same day re-run
+  assert.equal(upcomingStreak({ date: "2026-12-15", days: 3 }, noUs, zero, regions).days, 0)
 })
