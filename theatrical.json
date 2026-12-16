@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-16T14:31:20.865Z",
+ "generatedAt": "2026-12-16T18:32:15.689Z",
  "coverage": {
   "IT": {
    "complete": true,
@@ -18,11 +18,19 @@
    "listCalls": 18,
    "errors": 0
   },
+  "US": {
+   "complete": true,
+   "truncated": false,
+   "candidateCount": 1670,
+   "checkedCount": 1670,
+   "listCalls": 103,
+   "errors": 0
+  },
   "GB": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 901,
-   "checkedCount": 901,
+   "candidateCount": 902,
+   "checkedCount": 902,
    "listCalls": 57,
    "errors": 0
   },
@@ -93,16 +101,16 @@
   "BR": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 777,
-   "checkedCount": 777,
+   "candidateCount": 775,
+   "checkedCount": 775,
    "listCalls": 47,
    "errors": 0
   },
   "IN": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 538,
-   "checkedCount": 538,
+   "candidateCount": 537,
+   "checkedCount": 537,
    "listCalls": 35,
    "errors": 0
   },
@@ -165,8 +173,8 @@
   "SE": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 155,
-   "checkedCount": 155,
+   "candidateCount": 156,
+   "checkedCount": 156,
    "listCalls": 16,
    "errors": 0
   },
@@ -522,8 +530,8 @@
     "digital": null
    },
    "1316999": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-27",
+    "phase": "upcoming",
+    "theatrical": "2027-02-25",
     "digital": null
    },
    "1317149": {
@@ -1795,6 +1803,16 @@
     "phase": "inTheaters",
     "theatrical": "2026-10-10",
     "digital": null
+   },
+   "1882441": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-06",
+    "digital": null
+   },
+   "1882570": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-07",
+    "digital": null
    }
   },
   "PL": {
@@ -2474,6 +2492,5908 @@
     "digital": null
    }
   },
+  "US": {
+   "10404": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "64536": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-14",
+    "digital": null
+   },
+   "303313": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "347196": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-19",
+    "digital": null
+   },
+   "458896": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-19",
+    "digital": null
+   },
+   "532652": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-06",
+    "digital": null
+   },
+   "548845": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-25",
+    "digital": null
+   },
+   "556682": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-14",
+    "digital": null
+   },
+   "582473": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-03",
+    "digital": null
+   },
+   "586353": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "615121": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-05",
+    "digital": null
+   },
+   "621304": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "626547": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-18",
+    "digital": null
+   },
+   "645708": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-10",
+    "digital": null
+   },
+   "656908": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-05",
+    "digital": null
+   },
+   "701244": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": "2027-01-15"
+   },
+   "730910": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-08",
+    "digital": null
+   },
+   "767750": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "773549": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-08",
+    "digital": null
+   },
+   "797716": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-06",
+    "digital": null
+   },
+   "822653": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
+    "digital": null
+   },
+   "848700": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "853777": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "876640": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "887583": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "891621": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "920167": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-29",
+    "digital": null
+   },
+   "927711": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "940009": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-04",
+    "digital": "2026-12-18"
+   },
+   "947493": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-22",
+    "digital": null
+   },
+   "951018": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-02",
+    "digital": null
+   },
+   "951687": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-30",
+    "digital": null
+   },
+   "1003596": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-18",
+    "digital": null
+   },
+   "1013822": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1029639": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-08",
+    "digital": null
+   },
+   "1035190": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-04",
+    "digital": null
+   },
+   "1045968": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1072643": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-01",
+    "digital": null
+   },
+   "1075981": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-29",
+    "digital": null
+   },
+   "1078446": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1088548": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1090158": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1091227": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-08",
+    "digital": null
+   },
+   "1096831": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-29",
+    "digital": null
+   },
+   "1109469": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-07",
+    "digital": null
+   },
+   "1117898": {
+    "phase": "upcoming",
+    "theatrical": "2026-11-06",
+    "digital": "2026-12-22"
+   },
+   "1124006": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-22",
+    "digital": null
+   },
+   "1125822": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1129104": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1135582": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-19",
+    "digital": null
+   },
+   "1138528": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-21",
+    "digital": null
+   },
+   "1145110": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-24",
+    "digital": null
+   },
+   "1147572": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": "2027-04-02"
+   },
+   "1150369": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-04",
+    "digital": null
+   },
+   "1151265": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-08",
+    "digital": null
+   },
+   "1154730": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-18",
+    "digital": null
+   },
+   "1159957": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1162823": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1170608": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-18",
+    "digital": null
+   },
+   "1175410": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-18",
+    "digital": null
+   },
+   "1176962": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1177369": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-30",
+    "digital": null
+   },
+   "1179380": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1189974": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-19",
+    "digital": null
+   },
+   "1191876": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-01",
+    "digital": null
+   },
+   "1197022": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-09",
+    "digital": null
+   },
+   "1198663": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-01",
+    "digital": null
+   },
+   "1198746": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1206628": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-22",
+    "digital": null
+   },
+   "1211283": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-06",
+    "digital": null
+   },
+   "1212310": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1213227": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1213243": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-26",
+    "digital": null
+   },
+   "1213643": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-11",
+    "digital": "2026-12-18"
+   },
+   "1214368": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-08",
+    "digital": null
+   },
+   "1215458": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-11",
+    "digital": null
+   },
+   "1217892": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-14",
+    "digital": null
+   },
+   "1218976": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-18",
+    "digital": null
+   },
+   "1229334": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-13",
+    "digital": null
+   },
+   "1241478": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1244711": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1247305": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-07",
+    "digital": null
+   },
+   "1248820": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1248832": {
+    "phase": "upcoming",
+    "theatrical": "2026-10-02",
+    "digital": "2026-12-29"
+   },
+   "1250502": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-03",
+    "digital": null
+   },
+   "1250854": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1256593": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1260649": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-25",
+    "digital": null
+   },
+   "1266643": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-26",
+    "digital": null
+   },
+   "1287365": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1287520": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1288248": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-07",
+    "digital": null
+   },
+   "1288438": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-26",
+    "digital": null
+   },
+   "1290000": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1290505": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-14",
+    "digital": null
+   },
+   "1290511": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-14",
+    "digital": null
+   },
+   "1297467": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-12",
+    "digital": null
+   },
+   "1299329": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1300926": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-23",
+    "digital": null
+   },
+   "1300968": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1303855": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-11",
+    "digital": null
+   },
+   "1306322": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-23",
+    "digital": null
+   },
+   "1308858": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-21",
+    "digital": null
+   },
+   "1310387": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-01",
+    "digital": null
+   },
+   "1313587": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-03",
+    "digital": "2026-12-25"
+   },
+   "1314279": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-28",
+    "digital": null
+   },
+   "1316999": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1319117": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1321883": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1327450": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-21",
+    "digital": null
+   },
+   "1335955": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1337446": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1340208": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-05",
+    "digital": null
+   },
+   "1352071": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-02",
+    "digital": null
+   },
+   "1358274": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-12",
+    "digital": null
+   },
+   "1359916": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1361258": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-13",
+    "digital": null
+   },
+   "1361326": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-17",
+    "digital": null
+   },
+   "1365598": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-02",
+    "digital": null
+   },
+   "1370191": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1372443": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-25",
+    "digital": null
+   },
+   "1375156": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1378746": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-29",
+    "digital": null
+   },
+   "1379537": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1380163": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-01",
+    "digital": null
+   },
+   "1381071": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1381087": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-16",
+    "digital": null
+   },
+   "1382513": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1384528": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-19",
+    "digital": null
+   },
+   "1384758": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-05",
+    "digital": null
+   },
+   "1387981": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-19",
+    "digital": null
+   },
+   "1388805": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1391021": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1391239": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1391640": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1394740": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1395627": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1397972": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-09",
+    "digital": null
+   },
+   "1398195": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-23",
+    "digital": null
+   },
+   "1398487": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-26",
+    "digital": null
+   },
+   "1400336": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-25",
+    "digital": null
+   },
+   "1401586": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-19",
+    "digital": null
+   },
+   "1402435": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-03",
+    "digital": null
+   },
+   "1403703": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-15",
+    "digital": null
+   },
+   "1404362": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1405200": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1408207": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1412795": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1414602": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-26",
+    "digital": null
+   },
+   "1416153": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-18",
+    "digital": null
+   },
+   "1417668": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-28",
+    "digital": null
+   },
+   "1417808": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1418428": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1418665": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-16",
+    "digital": null
+   },
+   "1421903": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-25",
+    "digital": null
+   },
+   "1422008": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1423316": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-11",
+    "digital": null
+   },
+   "1424261": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-01",
+    "digital": null
+   },
+   "1425472": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-29",
+    "digital": null
+   },
+   "1425859": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-05",
+    "digital": null
+   },
+   "1431738": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1433601": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1437696": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1437882": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-23",
+    "digital": null
+   },
+   "1437981": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-25",
+    "digital": null
+   },
+   "1439171": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1439667": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-19",
+    "digital": null
+   },
+   "1439881": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-22",
+    "digital": "2027-01-26"
+   },
+   "1440769": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1440978": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1442761": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-29",
+    "digital": null
+   },
+   "1443069": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-31",
+    "digital": null
+   },
+   "1444424": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-24",
+    "digital": null
+   },
+   "1450771": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-28",
+    "digital": "2027-01-29"
+   },
+   "1450980": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1451238": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-29",
+    "digital": null
+   },
+   "1452067": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-10",
+    "digital": null
+   },
+   "1452168": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1453909": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-18",
+    "digital": null
+   },
+   "1457866": {
+    "phase": "upcoming",
+    "theatrical": "2026-11-25",
+    "digital": "2026-12-23"
+   },
+   "1458319": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-21",
+    "digital": null
+   },
+   "1459062": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-17",
+    "digital": null
+   },
+   "1464544": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-23",
+    "digital": null
+   },
+   "1466228": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-05",
+    "digital": null
+   },
+   "1468009": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-07",
+    "digital": null
+   },
+   "1468229": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1470198": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-05",
+    "digital": null
+   },
+   "1472813": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-30",
+    "digital": "2027-07-02"
+   },
+   "1472837": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-19",
+    "digital": null
+   },
+   "1472841": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-30",
+    "digital": null
+   },
+   "1473439": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-05",
+    "digital": null
+   },
+   "1473784": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1474107": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1475027": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1476614": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-25",
+    "digital": null
+   },
+   "1479429": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-02",
+    "digital": null
+   },
+   "1480503": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-19",
+    "digital": null
+   },
+   "1481690": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-21",
+    "digital": null
+   },
+   "1482214": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-04",
+    "digital": null
+   },
+   "1483483": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-24",
+    "digital": null
+   },
+   "1484986": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-30",
+    "digital": null
+   },
+   "1487395": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-12",
+    "digital": null
+   },
+   "1489396": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1489932": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-12",
+    "digital": null
+   },
+   "1491387": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1491920": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1492146": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1492198": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-15",
+    "digital": null
+   },
+   "1494621": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-24",
+    "digital": null
+   },
+   "1497464": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-05",
+    "digital": null
+   },
+   "1498915": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-15",
+    "digital": null
+   },
+   "1500774": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-08",
+    "digital": null
+   },
+   "1503865": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-26",
+    "digital": null
+   },
+   "1505424": {
+    "phase": "upcoming",
+    "theatrical": "2026-11-13",
+    "digital": "2027-01-12"
+   },
+   "1505506": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-01",
+    "digital": null
+   },
+   "1505644": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-19",
+    "digital": null
+   },
+   "1514011": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-28",
+    "digital": null
+   },
+   "1514056": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-28",
+    "digital": null
+   },
+   "1514328": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-10",
+    "digital": null
+   },
+   "1514872": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1515139": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-28",
+    "digital": null
+   },
+   "1515403": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-15",
+    "digital": null
+   },
+   "1516092": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-05",
+    "digital": null
+   },
+   "1517123": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-28",
+    "digital": null
+   },
+   "1517156": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-19",
+    "digital": null
+   },
+   "1517333": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-26",
+    "digital": null
+   },
+   "1518403": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-22",
+    "digital": null
+   },
+   "1520103": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-21",
+    "digital": null
+   },
+   "1520514": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1520592": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1522227": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-11",
+    "digital": null
+   },
+   "1526383": {
+    "phase": "upcoming",
+    "theatrical": "2026-10-10",
+    "digital": "2027-01-05"
+   },
+   "1527075": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-16",
+    "digital": null
+   },
+   "1528000": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1529597": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-04",
+    "digital": null
+   },
+   "1531610": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1532610": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-11",
+    "digital": "2027-01-08"
+   },
+   "1533611": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-26",
+    "digital": null
+   },
+   "1534221": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1535193": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1536163": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-14",
+    "digital": null
+   },
+   "1537546": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-19",
+    "digital": null
+   },
+   "1538497": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-25",
+    "digital": null
+   },
+   "1538738": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-05",
+    "digital": null
+   },
+   "1540936": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-07",
+    "digital": null
+   },
+   "1541179": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-11",
+    "digital": null
+   },
+   "1542074": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1542546": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-09",
+    "digital": null
+   },
+   "1543556": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-22",
+    "digital": null
+   },
+   "1544437": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1544948": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
+    "digital": null
+   },
+   "1545083": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-19",
+    "digital": "2027-02-25"
+   },
+   "1547524": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1549617": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-21",
+    "digital": null
+   },
+   "1552504": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1553200": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-21",
+    "digital": null
+   },
+   "1554131": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-26",
+    "digital": null
+   },
+   "1554708": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-21",
+    "digital": null
+   },
+   "1555984": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1558682": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-24",
+    "digital": null
+   },
+   "1559764": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-01",
+    "digital": null
+   },
+   "1560850": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-05",
+    "digital": null
+   },
+   "1562642": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-11",
+    "digital": null
+   },
+   "1563588": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1563654": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-12",
+    "digital": null
+   },
+   "1563758": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-22",
+    "digital": null
+   },
+   "1563867": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-12",
+    "digital": null
+   },
+   "1565345": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-05",
+    "digital": null
+   },
+   "1566727": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-04",
+    "digital": null
+   },
+   "1566920": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-26",
+    "digital": null
+   },
+   "1567605": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1567937": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1570588": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1571521": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-07",
+    "digital": null
+   },
+   "1571654": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-16",
+    "digital": null
+   },
+   "1572116": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1573054": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-02",
+    "digital": null
+   },
+   "1575667": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1576389": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1578299": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-05",
+    "digital": null
+   },
+   "1579361": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1579699": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-12",
+    "digital": null
+   },
+   "1584855": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1585239": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1586293": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-14",
+    "digital": null
+   },
+   "1586876": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-09",
+    "digital": null
+   },
+   "1587392": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-05",
+    "digital": null
+   },
+   "1589722": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1591675": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-30",
+    "digital": null
+   },
+   "1592312": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1594307": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1594719": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1595210": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1595247": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1595346": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1595699": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1595886": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1596276": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-16",
+    "digital": null
+   },
+   "1596282": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1596300": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1596302": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-10",
+    "digital": null
+   },
+   "1596312": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1597242": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1599181": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1599230": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1600162": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1601885": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-08",
+    "digital": null
+   },
+   "1602702": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-27",
+    "digital": null
+   },
+   "1603262": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1607833": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1608544": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1608787": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1612811": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1613690": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-05",
+    "digital": null
+   },
+   "1614346": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1614760": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-07",
+    "digital": null
+   },
+   "1616344": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": "2027-01-15"
+   },
+   "1617234": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1617377": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-25",
+    "digital": null
+   },
+   "1620936": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1624274": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1629064": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-05",
+    "digital": null
+   },
+   "1629360": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-17",
+    "digital": null
+   },
+   "1630237": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-30",
+    "digital": null
+   },
+   "1630464": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-18",
+    "digital": null
+   },
+   "1631279": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-01",
+    "digital": null
+   },
+   "1631536": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1632305": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1632665": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-12",
+    "digital": null
+   },
+   "1639037": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-03",
+    "digital": null
+   },
+   "1641958": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1642323": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1644313": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1645468": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1646372": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1647945": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-24",
+    "digital": null
+   },
+   "1648626": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-22",
+    "digital": null
+   },
+   "1649403": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1649674": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-19",
+    "digital": null
+   },
+   "1649866": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-12",
+    "digital": null
+   },
+   "1650675": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1650896": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-22",
+    "digital": null
+   },
+   "1651216": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1651315": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-29",
+    "digital": null
+   },
+   "1651316": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1651547": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-16",
+    "digital": null
+   },
+   "1652192": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1655014": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-17",
+    "digital": null
+   },
+   "1655419": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1657013": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1657555": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-14",
+    "digital": null
+   },
+   "1657843": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1657967": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-26",
+    "digital": null
+   },
+   "1660299": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-05",
+    "digital": null
+   },
+   "1661914": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1662511": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1662628": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-05",
+    "digital": null
+   },
+   "1662715": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1663287": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1664187": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1664449": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-11",
+    "digital": null
+   },
+   "1665105": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-24",
+    "digital": null
+   },
+   "1666544": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-18",
+    "digital": null
+   },
+   "1666864": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-08",
+    "digital": null
+   },
+   "1669970": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-02",
+    "digital": null
+   },
+   "1670284": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1671548": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1672994": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1673392": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-31",
+    "digital": null
+   },
+   "1673439": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-12",
+    "digital": null
+   },
+   "1676466": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-14",
+    "digital": null
+   },
+   "1679986": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-11",
+    "digital": null
+   },
+   "1680650": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-05",
+    "digital": null
+   },
+   "1681323": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1683467": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1684016": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-02",
+    "digital": null
+   },
+   "1685539": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-20",
+    "digital": null
+   },
+   "1686715": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-01",
+    "digital": null
+   },
+   "1686780": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1687928": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-05",
+    "digital": null
+   },
+   "1688270": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-20",
+    "digital": null
+   },
+   "1688795": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1690481": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1690834": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-12",
+    "digital": null
+   },
+   "1692825": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1693102": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-14",
+    "digital": null
+   },
+   "1693400": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-26",
+    "digital": null
+   },
+   "1693902": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1694225": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-15",
+    "digital": null
+   },
+   "1695763": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1696095": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1696131": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-11",
+    "digital": null
+   },
+   "1696315": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1697291": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-02",
+    "digital": null
+   },
+   "1699787": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-30",
+    "digital": null
+   },
+   "1700118": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1701250": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-08",
+    "digital": null
+   },
+   "1701716": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-30",
+    "digital": null
+   },
+   "1702398": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-31",
+    "digital": null
+   },
+   "1702549": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-15",
+    "digital": null
+   },
+   "1702954": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1703622": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1704649": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1705061": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-10",
+    "digital": null
+   },
+   "1705213": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1706258": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-23",
+    "digital": null
+   },
+   "1709927": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-11",
+    "digital": null
+   },
+   "1710024": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1710723": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-04",
+    "digital": null
+   },
+   "1710958": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1711182": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1711282": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-25",
+    "digital": null
+   },
+   "1711918": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-04",
+    "digital": null
+   },
+   "1713050": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1713412": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1713517": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1715296": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-01",
+    "digital": null
+   },
+   "1715802": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-11",
+    "digital": null
+   },
+   "1715830": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1716440": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-14",
+    "digital": null
+   },
+   "1717693": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-22",
+    "digital": null
+   },
+   "1718506": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-15",
+    "digital": null
+   },
+   "1718699": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-16",
+    "digital": null
+   },
+   "1718880": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-11",
+    "digital": null
+   },
+   "1718921": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-14",
+    "digital": null
+   },
+   "1720459": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-21",
+    "digital": null
+   },
+   "1720486": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-25",
+    "digital": null
+   },
+   "1721599": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-30",
+    "digital": null
+   },
+   "1721631": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-29",
+    "digital": null
+   },
+   "1721803": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-13",
+    "digital": null
+   },
+   "1723224": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1723558": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-28",
+    "digital": null
+   },
+   "1724015": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1725017": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-02",
+    "digital": null
+   },
+   "1726370": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-22",
+    "digital": null
+   },
+   "1726458": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1726668": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-22",
+    "digital": null
+   },
+   "1727412": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1727438": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-28",
+    "digital": null
+   },
+   "1727718": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-21",
+    "digital": null
+   },
+   "1728238": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1728574": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-14",
+    "digital": null
+   },
+   "1729396": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-01",
+    "digital": null
+   },
+   "1730773": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-15",
+    "digital": null
+   },
+   "1731654": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-14",
+    "digital": null
+   },
+   "1731795": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-28",
+    "digital": null
+   },
+   "1731801": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-09",
+    "digital": null
+   },
+   "1732420": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-24",
+    "digital": null
+   },
+   "1732497": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-29",
+    "digital": null
+   },
+   "1732640": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-24",
+    "digital": null
+   },
+   "1733243": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1733257": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-15",
+    "digital": null
+   },
+   "1733336": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-24",
+    "digital": null
+   },
+   "1734409": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1735772": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1736335": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-22",
+    "digital": null
+   },
+   "1736651": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-08",
+    "digital": null
+   },
+   "1738863": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-18",
+    "digital": null
+   },
+   "1739233": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-30",
+    "digital": null
+   },
+   "1739319": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-24",
+    "digital": null
+   },
+   "1739516": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-10",
+    "digital": null
+   },
+   "1740257": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-20",
+    "digital": null
+   },
+   "1740387": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-01",
+    "digital": null
+   },
+   "1740763": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1740786": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1741184": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1741294": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1741377": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-06",
+    "digital": null
+   },
+   "1741690": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-11",
+    "digital": null
+   },
+   "1741726": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-15",
+    "digital": null
+   },
+   "1743233": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1743372": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1743758": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-07",
+    "digital": null
+   },
+   "1744003": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1744632": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-28",
+    "digital": null
+   },
+   "1744726": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1744846": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-22",
+    "digital": null
+   },
+   "1744850": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-22",
+    "digital": null
+   },
+   "1745195": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745200": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745201": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745208": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745210": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745212": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745216": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745218": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745220": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745230": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745232": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745237": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1745318": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1745337": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1745342": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1745343": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1745348": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1745350": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1745351": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1745357": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1745361": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1745363": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1745879": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1746174": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1746197": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1746535": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1746734": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-12",
+    "digital": null
+   },
+   "1747734": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-12",
+    "digital": null
+   },
+   "1747784": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-17",
+    "digital": null
+   },
+   "1748001": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-30",
+    "digital": null
+   },
+   "1748069": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-08",
+    "digital": null
+   },
+   "1748404": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1748754": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1748786": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1748867": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1748870": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-28",
+    "digital": null
+   },
+   "1748873": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1748874": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1748876": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1748890": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1748894": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1748903": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-29",
+    "digital": null
+   },
+   "1748913": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-24",
+    "digital": null
+   },
+   "1749136": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1749532": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-18",
+    "digital": null
+   },
+   "1750223": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1751103": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-25",
+    "digital": null
+   },
+   "1751884": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1752150": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1752652": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-30",
+    "digital": null
+   },
+   "1753063": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1753124": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-20",
+    "digital": null
+   },
+   "1753262": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-20",
+    "digital": null
+   },
+   "1753820": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-20",
+    "digital": null
+   },
+   "1753884": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1754071": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-01",
+    "digital": null
+   },
+   "1754074": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-19",
+    "digital": null
+   },
+   "1754091": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-19",
+    "digital": null
+   },
+   "1754199": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-22",
+    "digital": null
+   },
+   "1754440": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-22",
+    "digital": null
+   },
+   "1754629": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1754663": {
+    "phase": "upcoming",
+    "theatrical": "2026-10-01",
+    "digital": "2027-01-07"
+   },
+   "1755636": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1755851": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-15",
+    "digital": null
+   },
+   "1756268": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1756487": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-17",
+    "digital": null
+   },
+   "1756740": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-06",
+    "digital": null
+   },
+   "1756787": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1757181": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-30",
+    "digital": null
+   },
+   "1757215": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1757356": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-27",
+    "digital": null
+   },
+   "1757571": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-28",
+    "digital": null
+   },
+   "1757788": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-27",
+    "digital": null
+   },
+   "1758065": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-27",
+    "digital": null
+   },
+   "1758962": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1759133": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-31",
+    "digital": null
+   },
+   "1759234": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-31",
+    "digital": null
+   },
+   "1759522": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1759554": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1759684": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1759745": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-01",
+    "digital": null
+   },
+   "1760056": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-26",
+    "digital": null
+   },
+   "1760166": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1760285": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-11",
+    "digital": null
+   },
+   "1760767": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1760897": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-20",
+    "digital": null
+   },
+   "1760907": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-01",
+    "digital": null
+   },
+   "1761463": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-24",
+    "digital": "2026-12-25"
+   },
+   "1761925": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-25",
+    "digital": null
+   },
+   "1762016": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-10",
+    "digital": null
+   },
+   "1762205": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1763010": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-03",
+    "digital": null
+   },
+   "1763031": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1763269": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-02",
+    "digital": null
+   },
+   "1763671": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-01",
+    "digital": null
+   },
+   "1763747": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-17",
+    "digital": null
+   },
+   "1763751": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-17",
+    "digital": null
+   },
+   "1763752": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-17",
+    "digital": null
+   },
+   "1763753": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-20",
+    "digital": null
+   },
+   "1763770": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1763773": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1763777": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1763780": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1763787": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1763789": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1763790": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-15",
+    "digital": null
+   },
+   "1763791": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1763795": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1763798": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1763905": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-07",
+    "digital": null
+   },
+   "1764132": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-05",
+    "digital": null
+   },
+   "1764501": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1764901": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-06",
+    "digital": null
+   },
+   "1765138": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1765160": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1765176": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1765190": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1765226": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1765237": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1765241": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1765273": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-01",
+    "digital": null
+   },
+   "1765311": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-06",
+    "digital": null
+   },
+   "1765322": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-06",
+    "digital": null
+   },
+   "1765579": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1765630": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-12",
+    "digital": null
+   },
+   "1765637": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1766192": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1766292": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-11",
+    "digital": null
+   },
+   "1766427": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1766566": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-13",
+    "digital": null
+   },
+   "1766588": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1766611": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-08",
+    "digital": null
+   },
+   "1767219": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-04",
+    "digital": null
+   },
+   "1767260": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1767445": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-11",
+    "digital": null
+   },
+   "1767753": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1767898": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1768018": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-12",
+    "digital": null
+   },
+   "1768112": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-10",
+    "digital": null
+   },
+   "1768117": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-01",
+    "digital": null
+   },
+   "1768768": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1768805": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-07",
+    "digital": null
+   },
+   "1769132": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1769182": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1769190": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-12",
+    "digital": null
+   },
+   "1769290": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1769306": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-13",
+    "digital": null
+   },
+   "1769408": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-05",
+    "digital": null
+   },
+   "1769786": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-23",
+    "digital": null
+   },
+   "1769878": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1770051": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1770056": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1770116": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-14",
+    "digital": null
+   },
+   "1770149": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-14",
+    "digital": null
+   },
+   "1770183": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-23",
+    "digital": null
+   },
+   "1770276": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-11",
+    "digital": null
+   },
+   "1770385": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1770424": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1770434": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-05",
+    "digital": null
+   },
+   "1770435": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1770556": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-20",
+    "digital": null
+   },
+   "1770587": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-13",
+    "digital": null
+   },
+   "1770589": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-31",
+    "digital": null
+   },
+   "1770683": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1770704": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-07",
+    "digital": null
+   },
+   "1770782": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-05",
+    "digital": null
+   },
+   "1770805": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-03",
+    "digital": null
+   },
+   "1770860": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-15",
+    "digital": null
+   },
+   "1771174": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-08",
+    "digital": "2027-01-12"
+   },
+   "1771376": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-31",
+    "digital": null
+   },
+   "1771719": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-15",
+    "digital": null
+   },
+   "1771799": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-05",
+    "digital": null
+   },
+   "1771948": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-21",
+    "digital": null
+   },
+   "1772122": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-17",
+    "digital": null
+   },
+   "1772549": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1773236": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-08",
+    "digital": null
+   },
+   "1773238": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-20",
+    "digital": null
+   },
+   "1773496": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1773890": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1773985": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-21",
+    "digital": null
+   },
+   "1774055": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1774137": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-20",
+    "digital": null
+   },
+   "1774262": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-22",
+    "digital": null
+   },
+   "1774305": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1774414": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-24",
+    "digital": null
+   },
+   "1774533": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-23",
+    "digital": null
+   },
+   "1774584": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1774600": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1775046": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-21",
+    "digital": null
+   },
+   "1775053": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-06",
+    "digital": null
+   },
+   "1775096": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-20",
+    "digital": null
+   },
+   "1775692": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1775753": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1775942": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-29",
+    "digital": null
+   },
+   "1776047": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-14",
+    "digital": null
+   },
+   "1776125": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-10",
+    "digital": null
+   },
+   "1776704": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1776730": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1777673": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-23",
+    "digital": null
+   },
+   "1777724": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-24",
+    "digital": null
+   },
+   "1777733": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-24",
+    "digital": null
+   },
+   "1777769": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1777819": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-29",
+    "digital": null
+   },
+   "1778086": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-12",
+    "digital": null
+   },
+   "1778152": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-23",
+    "digital": null
+   },
+   "1778238": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-23",
+    "digital": null
+   },
+   "1778314": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-23",
+    "digital": null
+   },
+   "1778515": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-14",
+    "digital": null
+   },
+   "1778708": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1779172": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1779583": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1779604": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1780003": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1780154": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-15",
+    "digital": null
+   },
+   "1780172": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1780241": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1780243": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1780248": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-13",
+    "digital": null
+   },
+   "1780251": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-13",
+    "digital": null
+   },
+   "1780252": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1780357": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1780420": {
+    "phase": "upcoming",
+    "theatrical": "2026-10-20",
+    "digital": "2026-12-30"
+   },
+   "1781130": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-12",
+    "digital": null
+   },
+   "1781144": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1781343": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-12",
+    "digital": null
+   },
+   "1782181": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1782285": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1783023": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-08",
+    "digital": null
+   },
+   "1783073": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1783139": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-29",
+    "digital": null
+   },
+   "1783188": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-15",
+    "digital": null
+   },
+   "1783354": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-14",
+    "digital": null
+   },
+   "1783367": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-21",
+    "digital": null
+   },
+   "1783424": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-07",
+    "digital": null
+   },
+   "1783442": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-17",
+    "digital": null
+   },
+   "1783469": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1783471": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1783477": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1783478": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1783481": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1783484": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1783487": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1783785": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1783925": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-01",
+    "digital": null
+   },
+   "1784108": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1784178": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1784200": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1784427": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-01",
+    "digital": null
+   },
+   "1785022": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-01",
+    "digital": null
+   },
+   "1785078": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1785095": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1785099": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1785102": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1785103": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1785399": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-01",
+    "digital": null
+   },
+   "1785412": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-30",
+    "digital": null
+   },
+   "1785611": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1785622": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1785688": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-04",
+    "digital": null
+   },
+   "1786052": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1786065": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-03",
+    "digital": null
+   },
+   "1786185": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-08",
+    "digital": null
+   },
+   "1786281": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-05",
+    "digital": null
+   },
+   "1786286": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-01",
+    "digital": null
+   },
+   "1786394": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-04",
+    "digital": null
+   },
+   "1786418": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-01",
+    "digital": null
+   },
+   "1786454": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1786558": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-05",
+    "digital": null
+   },
+   "1786769": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1786862": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-11",
+    "digital": null
+   },
+   "1786896": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1786923": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-23",
+    "digital": null
+   },
+   "1786967": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1787141": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1787236": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1787570": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-27",
+    "digital": null
+   },
+   "1787940": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-01",
+    "digital": null
+   },
+   "1788002": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1788121": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-21",
+    "digital": null
+   },
+   "1788297": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1788302": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1788305": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1788308": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1788466": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-18",
+    "digital": null
+   },
+   "1788474": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-01",
+    "digital": null
+   },
+   "1788658": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1789085": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-29",
+    "digital": null
+   },
+   "1789381": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-25",
+    "digital": null
+   },
+   "1789475": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-05",
+    "digital": null
+   },
+   "1789483": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1790113": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1790222": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1790284": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1790452": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-27",
+    "digital": null
+   },
+   "1791085": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-26",
+    "digital": null
+   },
+   "1791389": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-27",
+    "digital": null
+   },
+   "1791845": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-29",
+    "digital": null
+   },
+   "1791953": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-20",
+    "digital": null
+   },
+   "1792114": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1792144": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-08",
+    "digital": null
+   },
+   "1792369": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1792744": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1792859": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1792913": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-09",
+    "digital": null
+   },
+   "1792952": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1792959": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1792963": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1793127": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1793196": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-20",
+    "digital": null
+   },
+   "1793223": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-08",
+    "digital": null
+   },
+   "1793827": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1793952": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1794133": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1794142": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1794144": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1794145": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1794148": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1794150": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1794456": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1794798": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1794972": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-08",
+    "digital": null
+   },
+   "1795574": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1795652": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-12",
+    "digital": null
+   },
+   "1795697": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-12",
+    "digital": null
+   },
+   "1795809": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1795917": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-15",
+    "digital": null
+   },
+   "1795926": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1795933": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-22",
+    "digital": null
+   },
+   "1796233": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-14",
+    "digital": null
+   },
+   "1796344": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1796580": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-05",
+    "digital": null
+   },
+   "1796643": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1796715": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1796856": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-01",
+    "digital": null
+   },
+   "1796903": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-14",
+    "digital": null
+   },
+   "1797200": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1797226": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1797379": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-04",
+    "digital": null
+   },
+   "1797461": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-15",
+    "digital": null
+   },
+   "1797488": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-10",
+    "digital": null
+   },
+   "1797504": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-11",
+    "digital": null
+   },
+   "1797632": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-18",
+    "digital": null
+   },
+   "1797922": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-11",
+    "digital": null
+   },
+   "1798167": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-18",
+    "digital": null
+   },
+   "1798370": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-07",
+    "digital": null
+   },
+   "1798543": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-18",
+    "digital": null
+   },
+   "1798692": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-14",
+    "digital": null
+   },
+   "1798764": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-22",
+    "digital": null
+   },
+   "1798931": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1799136": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1799596": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1799710": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1799716": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-09",
+    "digital": null
+   },
+   "1799900": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1799975": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-11",
+    "digital": null
+   },
+   "1800085": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-01",
+    "digital": null
+   },
+   "1800092": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-01",
+    "digital": null
+   },
+   "1800109": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-05",
+    "digital": null
+   },
+   "1800218": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1800414": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-22",
+    "digital": null
+   },
+   "1800520": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1800537": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-08",
+    "digital": null
+   },
+   "1800570": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1800821": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-18",
+    "digital": null
+   },
+   "1800953": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1801137": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1801205": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1801218": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1801238": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1801242": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1801248": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1801253": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1801309": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1801722": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-06",
+    "digital": null
+   },
+   "1801769": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1801987": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1801988": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1801991": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1801999": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1802069": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1802468": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-11",
+    "digital": null
+   },
+   "1802679": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-23",
+    "digital": null
+   },
+   "1802699": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1802770": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-08",
+    "digital": null
+   },
+   "1802863": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-30",
+    "digital": null
+   },
+   "1802865": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-21",
+    "digital": null
+   },
+   "1803036": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-13",
+    "digital": null
+   },
+   "1803274": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1803448": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-28",
+    "digital": null
+   },
+   "1803611": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1803661": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-01",
+    "digital": null
+   },
+   "1803709": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-20",
+    "digital": null
+   },
+   "1803771": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-21",
+    "digital": null
+   },
+   "1803803": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-22",
+    "digital": null
+   },
+   "1803806": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1803812": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1803837": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1804306": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1804483": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1804520": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-16",
+    "digital": "2026-12-18"
+   },
+   "1804628": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-21",
+    "digital": null
+   },
+   "1804824": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1804896": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1804909": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1804914": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1805450": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1805639": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1805765": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1805774": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1805830": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1806635": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-16",
+    "digital": null
+   },
+   "1806639": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
+    "digital": null
+   },
+   "1806689": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-31",
+    "digital": null
+   },
+   "1806772": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1806775": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1806795": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-16",
+    "digital": null
+   },
+   "1806808": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1806830": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1806837": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-07",
+    "digital": null
+   },
+   "1807278": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1807647": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1807676": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-25",
+    "digital": null
+   },
+   "1807723": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-23",
+    "digital": null
+   },
+   "1807751": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1807777": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1807941": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1808017": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-01",
+    "digital": null
+   },
+   "1808462": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1808463": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1808541": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1808579": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-21",
+    "digital": null
+   },
+   "1808816": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1808957": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-20",
+    "digital": null
+   },
+   "1809124": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1809505": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-19",
+    "digital": null
+   },
+   "1809632": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1809664": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1809828": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-02",
+    "digital": null
+   },
+   "1810066": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1810092": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-27",
+    "digital": null
+   },
+   "1810567": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-27",
+    "digital": null
+   },
+   "1810846": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-06",
+    "digital": null
+   },
+   "1812298": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-29",
+    "digital": null
+   },
+   "1812818": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1812842": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1812873": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1812995": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1813152": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-03",
+    "digital": null
+   },
+   "1813290": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-06",
+    "digital": null
+   },
+   "1813302": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-27",
+    "digital": null
+   },
+   "1813394": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1813624": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-29",
+    "digital": null
+   },
+   "1814053": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-10",
+    "digital": null
+   },
+   "1814723": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-01",
+    "digital": null
+   },
+   "1814783": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-29",
+    "digital": null
+   },
+   "1814805": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1814884": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1814891": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1814905": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1814939": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-01",
+    "digital": null
+   },
+   "1814972": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-02",
+    "digital": null
+   },
+   "1814990": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-10",
+    "digital": null
+   },
+   "1815386": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-04",
+    "digital": null
+   },
+   "1815581": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1815585": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1815619": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1815623": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1815668": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1815674": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1815811": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-26",
+    "digital": null
+   },
+   "1816156": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
+    "digital": null
+   },
+   "1816343": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-14",
+    "digital": null
+   },
+   "1816357": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-12",
+    "digital": null
+   },
+   "1816378": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1816431": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-02",
+    "digital": null
+   },
+   "1816607": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-03",
+    "digital": null
+   },
+   "1816635": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-27",
+    "digital": null
+   },
+   "1817222": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-28",
+    "digital": null
+   },
+   "1817335": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-15",
+    "digital": null
+   },
+   "1817541": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1817749": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-23",
+    "digital": null
+   },
+   "1819540": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-20",
+    "digital": null
+   },
+   "1819598": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-05",
+    "digital": null
+   },
+   "1819887": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1820018": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-30",
+    "digital": null
+   },
+   "1820066": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1820083": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-21",
+    "digital": null
+   },
+   "1820092": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1820217": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1820308": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-05",
+    "digital": null
+   },
+   "1820317": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-19",
+    "digital": null
+   },
+   "1820318": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-20",
+    "digital": null
+   },
+   "1820321": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-20",
+    "digital": null
+   },
+   "1820324": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-20",
+    "digital": null
+   },
+   "1820399": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1820546": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1820566": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-18",
+    "digital": null
+   },
+   "1820704": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-07",
+    "digital": null
+   },
+   "1820801": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1820806": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-07",
+    "digital": null
+   },
+   "1821442": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-11",
+    "digital": null
+   },
+   "1821514": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-24",
+    "digital": null
+   },
+   "1821537": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-05",
+    "digital": null
+   },
+   "1821566": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1821601": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1821664": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-07",
+    "digital": null
+   },
+   "1821708": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1821756": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-12",
+    "digital": null
+   },
+   "1821892": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-05",
+    "digital": null
+   },
+   "1822060": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-07",
+    "digital": null
+   },
+   "1822094": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-15",
+    "digital": null
+   },
+   "1822135": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-09",
+    "digital": null
+   },
+   "1822268": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1822318": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-08",
+    "digital": null
+   },
+   "1822669": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1822688": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-27",
+    "digital": null
+   },
+   "1823105": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-14",
+    "digital": null
+   },
+   "1823152": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-12",
+    "digital": null
+   },
+   "1823379": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-15",
+    "digital": null
+   },
+   "1823389": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-10",
+    "digital": null
+   },
+   "1823506": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-11",
+    "digital": null
+   },
+   "1823535": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1823780": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-02",
+    "digital": null
+   },
+   "1823908": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-21",
+    "digital": null
+   },
+   "1824122": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1824743": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1824753": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-12",
+    "digital": null
+   },
+   "1824956": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-11",
+    "digital": null
+   },
+   "1825006": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-07",
+    "digital": null
+   },
+   "1825013": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-28",
+    "digital": null
+   },
+   "1825071": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-11",
+    "digital": null
+   },
+   "1825273": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-11",
+    "digital": null
+   },
+   "1825284": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1825449": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-27",
+    "digital": null
+   },
+   "1825541": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-19",
+    "digital": null
+   },
+   "1825957": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1825982": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
+    "digital": null
+   },
+   "1826016": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-25",
+    "digital": null
+   },
+   "1826084": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-18",
+    "digital": null
+   },
+   "1826132": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-11",
+    "digital": null
+   },
+   "1826145": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-14",
+    "digital": null
+   },
+   "1826761": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-16",
+    "digital": null
+   },
+   "1826867": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-15",
+    "digital": null
+   },
+   "1826898": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1827009": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-15",
+    "digital": null
+   },
+   "1827017": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-15",
+    "digital": null
+   },
+   "1827040": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-13",
+    "digital": null
+   },
+   "1827088": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-12",
+    "digital": null
+   },
+   "1827099": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-25",
+    "digital": null
+   },
+   "1827345": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-16",
+    "digital": null
+   },
+   "1827473": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1827921": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-12",
+    "digital": null
+   },
+   "1828024": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-18",
+    "digital": null
+   },
+   "1828301": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-15",
+    "digital": null
+   },
+   "1828335": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-08",
+    "digital": null
+   },
+   "1828611": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-18",
+    "digital": null
+   },
+   "1828694": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-26",
+    "digital": null
+   },
+   "1828723": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-05",
+    "digital": null
+   },
+   "1828745": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-03",
+    "digital": null
+   },
+   "1828761": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-08",
+    "digital": null
+   },
+   "1828785": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-15",
+    "digital": null
+   },
+   "1828839": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-09",
+    "digital": null
+   },
+   "1829142": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-07",
+    "digital": null
+   },
+   "1829447": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-07",
+    "digital": null
+   },
+   "1829484": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-18",
+    "digital": null
+   },
+   "1829488": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-18",
+    "digital": null
+   },
+   "1830944": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-12",
+    "digital": null
+   },
+   "1831206": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-12",
+    "digital": null
+   },
+   "1831298": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-18",
+    "digital": null
+   },
+   "1831522": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-08",
+    "digital": null
+   },
+   "1832527": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-13",
+    "digital": null
+   },
+   "1832951": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-17",
+    "digital": null
+   },
+   "1833169": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1833183": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-17",
+    "digital": null
+   },
+   "1833382": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-18",
+    "digital": null
+   },
+   "1833618": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-18",
+    "digital": null
+   },
+   "1833997": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-05",
+    "digital": null
+   },
+   "1837587": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-01",
+    "digital": null
+   },
+   "1837762": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-19",
+    "digital": null
+   },
+   "1839423": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-01",
+    "digital": null
+   },
+   "1839686": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1839688": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-14",
+    "digital": null
+   },
+   "1841504": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-14",
+    "digital": null
+   },
+   "1841570": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-08",
+    "digital": null
+   },
+   "1841597": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-11",
+    "digital": null
+   },
+   "1841611": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-07",
+    "digital": null
+   },
+   "1842433": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-23",
+    "digital": null
+   },
+   "1843036": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1843333": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1843445": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1846064": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-01",
+    "digital": null
+   },
+   "1847470": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-24",
+    "digital": null
+   },
+   "1847484": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-13",
+    "digital": null
+   },
+   "1847616": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-18",
+    "digital": null
+   },
+   "1847957": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1847994": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-15",
+    "digital": null
+   },
+   "1848085": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-05",
+    "digital": null
+   },
+   "1848483": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1848683": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1849628": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-17",
+    "digital": null
+   },
+   "1849630": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-17",
+    "digital": null
+   },
+   "1849636": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-17",
+    "digital": null
+   },
+   "1849641": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-17",
+    "digital": null
+   },
+   "1849643": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-17",
+    "digital": null
+   },
+   "1849715": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-16",
+    "digital": null
+   },
+   "1850042": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1851794": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-13",
+    "digital": null
+   },
+   "1851807": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-15",
+    "digital": null
+   },
+   "1852169": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1852194": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-14",
+    "digital": "2027-05-12"
+   },
+   "1852252": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-29",
+    "digital": null
+   },
+   "1852322": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-29",
+    "digital": null
+   },
+   "1852839": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-18",
+    "digital": null
+   },
+   "1852883": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-01",
+    "digital": null
+   },
+   "1853775": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-12",
+    "digital": null
+   },
+   "1854935": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1855121": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
+    "digital": null
+   },
+   "1855330": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1855333": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-10",
+    "digital": null
+   },
+   "1856046": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-02",
+    "digital": null
+   },
+   "1856084": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-07",
+    "digital": null
+   },
+   "1856548": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-14",
+    "digital": null
+   },
+   "1857159": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-14",
+    "digital": null
+   },
+   "1857180": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-14",
+    "digital": null
+   },
+   "1857243": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-01",
+    "digital": null
+   },
+   "1857317": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-01",
+    "digital": null
+   },
+   "1857828": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-01",
+    "digital": null
+   },
+   "1858025": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-01",
+    "digital": null
+   },
+   "1858238": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-20",
+    "digital": null
+   },
+   "1858305": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-03",
+    "digital": null
+   },
+   "1858374": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-01",
+    "digital": null
+   },
+   "1858774": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-02",
+    "digital": null
+   },
+   "1859105": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-02",
+    "digital": null
+   },
+   "1859411": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-14",
+    "digital": null
+   },
+   "1859492": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-14",
+    "digital": null
+   },
+   "1859760": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1859883": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-03",
+    "digital": null
+   },
+   "1859904": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-01",
+    "digital": null
+   },
+   "1860401": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1860602": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-06",
+    "digital": null
+   },
+   "1860647": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-04",
+    "digital": null
+   },
+   "1860872": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-05",
+    "digital": null
+   },
+   "1860953": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-13",
+    "digital": null
+   },
+   "1860994": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-01",
+    "digital": null
+   },
+   "1861033": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1861859": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-17",
+    "digital": null
+   },
+   "1862016": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1862109": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-09",
+    "digital": null
+   },
+   "1862110": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-05",
+    "digital": null
+   },
+   "1862504": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-07",
+    "digital": null
+   },
+   "1863280": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-09",
+    "digital": null
+   },
+   "1863404": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-14",
+    "digital": null
+   },
+   "1865566": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1865968": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1865969": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-04",
+    "digital": null
+   },
+   "1866010": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1866484": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-23",
+    "digital": null
+   },
+   "1866608": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-06",
+    "digital": null
+   },
+   "1866935": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-07",
+    "digital": null
+   },
+   "1866936": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-01",
+    "digital": null
+   },
+   "1867727": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-15",
+    "digital": null
+   },
+   "1868986": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1870073": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-15",
+    "digital": null
+   },
+   "1870109": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-20",
+    "digital": null
+   },
+   "1870496": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-12",
+    "digital": null
+   },
+   "1870536": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-07",
+    "digital": null
+   },
+   "1870577": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-08",
+    "digital": null
+   },
+   "1870670": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-03",
+    "digital": null
+   },
+   "1870687": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-08",
+    "digital": null
+   },
+   "1872836": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
+    "digital": null
+   },
+   "1872955": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-09",
+    "digital": null
+   },
+   "1873097": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-09",
+    "digital": null
+   },
+   "1873194": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-09",
+    "digital": null
+   },
+   "1873367": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-09",
+    "digital": null
+   },
+   "1874201": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-10",
+    "digital": null
+   },
+   "1874377": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-30",
+    "digital": null
+   },
+   "1874405": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
+    "digital": null
+   },
+   "1874444": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
+    "digital": null
+   },
+   "1874692": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-21",
+    "digital": null
+   },
+   "1874694": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
+    "digital": null
+   },
+   "1874718": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
+    "digital": null
+   },
+   "1874905": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
+   },
+   "1875159": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-10",
+    "digital": null
+   },
+   "1875851": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-07",
+    "digital": "2027-01-07"
+   },
+   "1876076": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1876168": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-13",
+    "digital": null
+   },
+   "1876366": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-18",
+    "digital": null
+   },
+   "1876785": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-22",
+    "digital": null
+   },
+   "1877222": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-14",
+    "digital": null
+   },
+   "1877697": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-06",
+    "digital": null
+   },
+   "1878452": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-07",
+    "digital": null
+   },
+   "1879213": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-13",
+    "digital": null
+   },
+   "1879215": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-13",
+    "digital": null
+   },
+   "1879907": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-01",
+    "digital": null
+   },
+   "1879998": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-10",
+    "digital": null
+   },
+   "1880843": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-17",
+    "digital": null
+   },
+   "1880951": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-14",
+    "digital": null
+   },
+   "1881265": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-15",
+    "digital": null
+   },
+   "1881334": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-26",
+    "digital": null
+   },
+   "1881426": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-08",
+    "digital": null
+   },
+   "1881588": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1882093": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-22",
+    "digital": null
+   }
+  },
   "GB": {
    "532652": {
     "phase": "upcoming",
@@ -2546,8 +8466,8 @@
     "digital": null
    },
    "1046771": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-27",
+    "phase": "upcoming",
+    "theatrical": "2027-01-01",
     "digital": null
    },
    "1074074": {
@@ -5916,8 +11836,8 @@
     "digital": null
    },
    "1860196": {
-    "phase": "upcoming",
-    "theatrical": "2027-03-01",
+    "phase": "inTheaters",
+    "theatrical": "2026-12-03",
     "digital": null
    },
    "1860380": {
@@ -6032,11 +11952,6 @@
     "theatrical": "2026-10-03",
     "digital": null
    },
-   "676670": {
-    "phase": "upcoming",
-    "theatrical": "2027-02-03",
-    "digital": null
-   },
    "677558": {
     "phase": "inTheaters",
     "theatrical": "2026-12-16",
@@ -6119,7 +12034,7 @@
    },
    "1001016": {
     "phase": "upcoming",
-    "theatrical": "2027-03-17",
+    "theatrical": "2027-04-07",
     "digital": null
    },
    "1001139": {
@@ -7529,7 +13444,7 @@
    },
    "1559068": {
     "phase": "upcoming",
-    "theatrical": "2027-01-13",
+    "theatrical": "2027-04-28",
     "digital": null
    },
    "1560399": {
@@ -7635,6 +13550,11 @@
    "1585239": {
     "phase": "inTheaters",
     "theatrical": "2026-11-04",
+    "digital": null
+   },
+   "1585641": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-10",
     "digital": null
    },
    "1587406": {
@@ -8332,11 +14252,6 @@
     "theatrical": "2026-08-28",
     "digital": null
    },
-   "1758283": {
-    "phase": "upcoming",
-    "theatrical": "2027-02-10",
-    "digital": null
-   },
    "1758886": {
     "phase": "inTheaters",
     "theatrical": "2026-10-28",
@@ -8729,7 +14644,7 @@
    },
    "1812116": {
     "phase": "upcoming",
-    "theatrical": "2027-02-24",
+    "theatrical": "2027-03-03",
     "digital": null
    },
    "1812236": {
@@ -9135,6 +15050,16 @@
    "1881384": {
     "phase": "inTheaters",
     "theatrical": "2026-09-21",
+    "digital": null
+   },
+   "1882547": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-05",
+    "digital": null
+   },
+   "1882588": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-17",
     "digital": null
    }
   },
@@ -10587,11 +16512,6 @@
    "1553591": {
     "phase": "inTheaters",
     "theatrical": "2026-09-24",
-    "digital": null
-   },
-   "1553672": {
-    "phase": "inTheaters",
-    "theatrical": "2026-09-03",
     "digital": null
    },
    "1554138": {
@@ -12134,6 +18054,11 @@
    "947493": {
     "phase": "inTheaters",
     "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "950028": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-16",
     "digital": null
    },
    "1001072": {
@@ -14319,6 +20244,11 @@
    "1870732": {
     "phase": "inTheaters",
     "theatrical": "2026-11-26",
+    "digital": null
+   },
+   "1882476": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-15",
     "digital": null
    }
   },
@@ -18421,6 +24351,11 @@
     "phase": "upcoming",
     "theatrical": "2027-02-19",
     "digital": null
+   },
+   "1882581": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-26",
+    "digital": null
    }
   },
   "KR": {
@@ -18857,11 +24792,6 @@
    "1318413": {
     "phase": "inTheaters",
     "theatrical": "2026-11-11",
-    "digital": null
-   },
-   "1325734": {
-    "phase": "inTheaters",
-    "theatrical": "2026-09-09",
     "digital": null
    },
    "1330701": {
@@ -20638,11 +26568,6 @@
     "theatrical": "2027-04-08",
     "digital": null
    },
-   "1151573": {
-    "phase": "inTheaters",
-    "theatrical": "2026-12-15",
-    "digital": null
-   },
    "1154304": {
     "phase": "inTheaters",
     "theatrical": "2026-12-03",
@@ -21355,7 +27280,7 @@
    },
    "1506980": {
     "phase": "inTheaters",
-    "theatrical": "2026-12-11",
+    "theatrical": "2026-11-12",
     "digital": null
    },
    "1507903": {
@@ -22618,6 +28543,11 @@
     "theatrical": "2026-10-21",
     "digital": null
    },
+   "1802144": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-19",
+    "digital": null
+   },
    "1802605": {
     "phase": "inTheaters",
     "theatrical": "2026-10-16",
@@ -22998,11 +28928,6 @@
     "theatrical": "2026-11-25",
     "digital": null
    },
-   "1851649": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-20",
-    "digital": null
-   },
    "1851809": {
     "phase": "inTheaters",
     "theatrical": "2026-11-27",
@@ -23128,6 +29053,11 @@
     "theatrical": "2026-12-14",
     "digital": null
    },
+   "1873084": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
    "1873098": {
     "phase": "inTheaters",
     "theatrical": "2026-10-09",
@@ -23203,9 +29133,19 @@
     "theatrical": "2026-12-16",
     "digital": null
    },
+   "1881588": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-25",
+    "digital": null
+   },
    "1882089": {
     "phase": "inTheaters",
     "theatrical": "2026-12-12",
+    "digital": null
+   },
+   "1882092": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-11",
     "digital": null
    }
   },
@@ -23638,11 +29578,6 @@
    "1443139": {
     "phase": "upcoming",
     "theatrical": "2026-12-25",
-    "digital": null
-   },
-   "1445172": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-13",
     "digital": null
    },
    "1453317": {
@@ -24308,11 +30243,6 @@
    "1731310": {
     "phase": "upcoming",
     "theatrical": "2026-12-25",
-    "digital": null
-   },
-   "1731669": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-22",
     "digital": null
    },
    "1732327": {
@@ -25219,6 +31149,11 @@
     "phase": "inTheaters",
     "theatrical": "2026-12-11",
     "digital": null
+   },
+   "1882254": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-26",
+    "digital": null
    }
   },
   "CA": {
@@ -25345,11 +31280,6 @@
    "1378149": {
     "phase": "inTheaters",
     "theatrical": "2026-10-09",
-    "digital": null
-   },
-   "1379486": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-13",
     "digital": null
    },
    "1380163": {
@@ -26954,6 +32884,11 @@
     "theatrical": "2027-03-25",
     "digital": null
    },
+   "1448266": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-27",
+    "digital": null
+   },
    "1452168": {
     "phase": "inTheaters",
     "theatrical": "2026-12-03",
@@ -27414,11 +33349,6 @@
     "theatrical": "2026-09-12",
     "digital": null
    },
-   "1765072": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-12",
-    "digital": null
-   },
    "1765336": {
     "phase": "inTheaters",
     "theatrical": "2026-09-06",
@@ -27765,6 +33695,16 @@
     "digital": null
    },
    "1881846": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-14",
+    "digital": null
+   },
+   "1882088": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-14",
+    "digital": null
+   },
+   "1882149": {
     "phase": "inTheaters",
     "theatrical": "2026-12-14",
     "digital": null
@@ -32669,6 +38609,11 @@
    "1421903": {
     "phase": "upcoming",
     "theatrical": "2027-01-08",
+    "digital": null
+   },
+   "1421967": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-09",
     "digital": null
    },
    "1437511": {
