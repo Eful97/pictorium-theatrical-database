@@ -20,7 +20,7 @@ Last documentation review: 2026-12-15.
 - **Access:** unofficial, unauthenticated, best-effort. It is not an official API, has no stability guarantee and may be blocked or change schema at any time.
 - **Used:** title search per region, matched by exact TMDB id, to see whether non-cinema offers exist.
 - **Purpose:** double-check titles that are in theaters for 7+ days where TMDB has no providers and no digital date.
-- **Frequency:** at most `JW_BUDGET` new lookups per run (default 300, 600 ms apart).
+- **Frequency:** at most `JW_BUDGET` new lookups per run (default 600, 600 ms apart).
 - **Cache / retention:** `jw-cache.json`: available 120 days, not available 3 days, not found 7 days.
 - **Attribution:** none required by the project; not affiliated with or endorsed by JustWatch.
 - **Limits:** terms of use and rate limits are not contractually guaranteed; commercial downstream use needs independent verification.

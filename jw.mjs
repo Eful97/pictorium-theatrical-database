@@ -18,7 +18,7 @@ export const TTL_NOT_AVAILABLE_DAYS = 7 // "no digital offers yet" is re-asked s
 export const TTL_UNKNOWN_DAYS = 30 // title not found among the JW results: do not ask again every run
 export const TTL_LEGACY_UNKNOWN_DAYS = 7 // misses cached without `n` searched only 5 results: retry sooner
 const RESULTS = 20 // keep in step with `first:` in QUERY
-export const DEFAULT_BUDGET = 300
+export const DEFAULT_BUDGET = 600
 const HEADERS = {
   "Content-Type": "application/json",
   Accept: "application/json",

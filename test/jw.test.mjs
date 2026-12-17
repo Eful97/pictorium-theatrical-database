@@ -51,7 +51,7 @@ test("pruneCache: available lasts long, not-available is re-asked soon", () => {
 })
 
 test("parseBudget: only a non-negative integer overrides the default", () => {
-  assert.deepEqual(["0", "450", undefined, "", "abc", "-1"].map(parseBudget), [0, 450, 300, 300, 300, 300])
+  assert.deepEqual(["0", "450", undefined, "", "abc", "-1"].map(parseBudget), [0, 450, 600, 600, 600, 600])
 })
 
 test("verify: budget 0 asks nothing but still answers from the cache", async () => {
