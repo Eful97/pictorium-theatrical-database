@@ -1,13 +1,13 @@
 {
  "version": 1,
- "generatedAt": "2026-12-17T09:59:06.188Z",
+ "generatedAt": "2026-12-18T09:45:39.744Z",
  "coverage": {
   "IT": {
    "complete": true,
    "truncated": false,
    "candidateCount": 390,
    "checkedCount": 390,
-   "listCalls": 29,
+   "listCalls": 28,
    "errors": 0
   },
   "PL": {
@@ -21,9 +21,9 @@
   "US": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 1671,
-   "checkedCount": 1671,
-   "listCalls": 103,
+   "candidateCount": 1679,
+   "checkedCount": 1679,
+   "listCalls": 102,
    "errors": 0
   },
   "GB": {
@@ -37,33 +37,33 @@
   "FR": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 736,
-   "checkedCount": 736,
-   "listCalls": 48,
+   "candidateCount": 730,
+   "checkedCount": 730,
+   "listCalls": 47,
    "errors": 0
   },
   "DE": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 713,
-   "checkedCount": 713,
+   "candidateCount": 716,
+   "checkedCount": 716,
    "listCalls": 46,
    "errors": 0
   },
   "ES": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 529,
-   "checkedCount": 529,
+   "candidateCount": 528,
+   "checkedCount": 528,
    "listCalls": 37,
    "errors": 0
   },
   "MX": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 408,
-   "checkedCount": 408,
-   "listCalls": 29,
+   "candidateCount": 410,
+   "checkedCount": 410,
+   "listCalls": 31,
    "errors": 0
   },
   "IL": {
@@ -77,57 +77,57 @@
   "JP": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 388,
-   "checkedCount": 388,
+   "candidateCount": 390,
+   "checkedCount": 390,
    "listCalls": 29,
    "errors": 0
   },
   "KR": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 309,
-   "checkedCount": 309,
+   "candidateCount": 300,
+   "checkedCount": 300,
    "listCalls": 27,
    "errors": 0
   },
   "PT": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 135,
-   "checkedCount": 135,
+   "candidateCount": 136,
+   "checkedCount": 136,
    "listCalls": 16,
    "errors": 0
   },
   "BR": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 777,
-   "checkedCount": 777,
+   "candidateCount": 782,
+   "checkedCount": 782,
    "listCalls": 48,
    "errors": 0
   },
   "IN": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 540,
-   "checkedCount": 540,
-   "listCalls": 36,
+   "candidateCount": 544,
+   "checkedCount": 544,
+   "listCalls": 35,
    "errors": 0
   },
   "CA": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 348,
-   "checkedCount": 348,
+   "candidateCount": 349,
+   "checkedCount": 349,
    "listCalls": 27,
    "errors": 0
   },
   "AU": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 335,
-   "checkedCount": 335,
-   "listCalls": 27,
+   "candidateCount": 334,
+   "checkedCount": 334,
+   "listCalls": 26,
    "errors": 0
   },
   "CZ": {
@@ -149,8 +149,8 @@
   "SA": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 113,
-   "checkedCount": 113,
+   "candidateCount": 114,
+   "checkedCount": 114,
    "listCalls": 16,
    "errors": 0
   },
@@ -167,14 +167,14 @@
    "truncated": false,
    "candidateCount": 385,
    "checkedCount": 385,
-   "listCalls": 30,
+   "listCalls": 31,
    "errors": 0
   },
   "SE": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 156,
-   "checkedCount": 156,
+   "candidateCount": 158,
+   "checkedCount": 158,
    "listCalls": 16,
    "errors": 0
   },
@@ -183,7 +183,7 @@
    "truncated": false,
    "candidateCount": 123,
    "checkedCount": 123,
-   "listCalls": 18,
+   "listCalls": 17,
    "errors": 0
   }
  },
@@ -244,14 +244,9 @@
     "theatrical": "2026-10-29",
     "digital": null
    },
-   "858035": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-22",
-    "digital": null
-   },
-   "891621": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-05",
+   "911916": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-16",
     "digital": null
    },
    "920167": {
@@ -263,11 +258,6 @@
     "phase": "inTheaters",
     "theatrical": "2026-12-03",
     "digital": null
-   },
-   "940009": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-02",
-    "digital": "2026-12-18"
    },
    "947493": {
     "phase": "inTheaters",
@@ -1299,11 +1289,6 @@
     "theatrical": "2026-09-09",
     "digital": null
    },
-   "1767176": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1767667": {
     "phase": "inTheaters",
     "theatrical": "2026-11-05",
@@ -1407,6 +1392,11 @@
    "1783593": {
     "phase": "inTheaters",
     "theatrical": "2026-10-22",
+    "digital": null
+   },
+   "1783597": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-16",
     "digital": null
    },
    "1783610": {
@@ -1818,6 +1808,11 @@
     "phase": "inTheaters",
     "theatrical": "2026-12-07",
     "digital": null
+   },
+   "1884390": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
    }
   },
   "PL": {
@@ -1891,11 +1886,6 @@
     "theatrical": "2026-11-27",
     "digital": null
    },
-   "1058424": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-30",
-    "digital": null
-   },
    "1078446": {
     "phase": "inTheaters",
     "theatrical": "2026-12-04",
@@ -1927,7 +1917,7 @@
     "digital": null
    },
    "1170608": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -2406,11 +2396,6 @@
     "theatrical": "2026-10-12",
     "digital": null
    },
-   "1772673": {
-    "phase": "upcoming",
-    "theatrical": "2026-10-16",
-    "digital": "2026-12-18"
-   },
    "1781061": {
     "phase": "inTheaters",
     "theatrical": "2026-09-18",
@@ -2638,11 +2623,6 @@
     "theatrical": "2026-12-11",
     "digital": null
    },
-   "940009": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-04",
-    "digital": "2026-12-18"
-   },
    "947493": {
     "phase": "upcoming",
     "theatrical": "2027-01-22",
@@ -2659,7 +2639,7 @@
     "digital": null
    },
    "1003596": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -2774,7 +2754,7 @@
     "digital": null
    },
    "1154730": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -2789,13 +2769,18 @@
     "digital": null
    },
    "1170608": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
    "1175410": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
+    "digital": null
+   },
+   "1175842": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-19",
     "digital": null
    },
    "1176962": {
@@ -2843,6 +2828,11 @@
     "theatrical": "2027-01-22",
     "digital": null
    },
+   "1211005": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-30",
+    "digital": null
+   },
    "1211283": {
     "phase": "inTheaters",
     "theatrical": "2026-10-06",
@@ -2862,11 +2852,6 @@
     "phase": "inTheaters",
     "theatrical": "2026-08-26",
     "digital": null
-   },
-   "1213643": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-11",
-    "digital": "2026-12-18"
    },
    "1214368": {
     "phase": "upcoming",
@@ -3199,9 +3184,9 @@
     "digital": null
    },
    "1400336": {
-    "phase": "inTheaters",
+    "phase": "upcoming",
     "theatrical": "2026-11-25",
-    "digital": null
+    "digital": "2026-12-29"
    },
    "1401586": {
     "phase": "upcoming",
@@ -3244,7 +3229,7 @@
     "digital": null
    },
    "1416153": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -3476,6 +3461,11 @@
    "1479429": {
     "phase": "upcoming",
     "theatrical": "2027-04-02",
+    "digital": null
+   },
+   "1479852": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-19",
     "digital": null
    },
    "1480503": {
@@ -3919,9 +3909,9 @@
     "digital": null
    },
    "1585239": {
-    "phase": "inTheaters",
+    "phase": "upcoming",
     "theatrical": "2026-11-06",
-    "digital": null
+    "digital": "2026-12-22"
    },
    "1586293": {
     "phase": "inTheaters",
@@ -4088,6 +4078,11 @@
     "theatrical": "2027-01-15",
     "digital": "2027-01-15"
    },
+   "1616408": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-26",
+    "digital": null
+   },
    "1617234": {
     "phase": "inTheaters",
     "theatrical": "2026-10-02",
@@ -4129,7 +4124,7 @@
     "digital": null
    },
    "1630464": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -4191,6 +4186,11 @@
    "1648626": {
     "phase": "inTheaters",
     "theatrical": "2026-09-22",
+    "digital": null
+   },
+   "1648927": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
     "digital": null
    },
    "1649403": {
@@ -4314,7 +4314,7 @@
     "digital": null
    },
    "1666544": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -4758,11 +4758,6 @@
     "theatrical": "2026-10-30",
     "digital": null
    },
-   "1733257": {
-    "phase": "inTheaters",
-    "theatrical": "2026-09-15",
-    "digital": null
-   },
    "1733336": {
     "phase": "inTheaters",
     "theatrical": "2026-11-24",
@@ -5153,16 +5148,6 @@
     "theatrical": "2026-10-20",
     "digital": null
    },
-   "1753262": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
-   "1753820": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1753884": {
     "phase": "inTheaters",
     "theatrical": "2026-12-04",
@@ -5243,6 +5228,11 @@
     "theatrical": "2026-08-28",
     "digital": null
    },
+   "1757729": {
+    "phase": "inTheaters",
+    "theatrical": "2026-08-30",
+    "digital": null
+   },
    "1757788": {
     "phase": "inTheaters",
     "theatrical": "2026-08-27",
@@ -5306,11 +5296,6 @@
    "1760767": {
     "phase": "inTheaters",
     "theatrical": "2026-09-30",
-    "digital": null
-   },
-   "1760897": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1760907": {
@@ -6423,11 +6408,6 @@
     "theatrical": "2026-10-03",
     "digital": null
    },
-   "1793196": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1793223": {
     "phase": "inTheaters",
     "theatrical": "2026-10-08",
@@ -6630,7 +6610,7 @@
    },
    "1799136": {
     "phase": "upcoming",
-    "theatrical": "2027-02-12",
+    "theatrical": "2027-02-19",
     "digital": null
    },
    "1799596": {
@@ -6878,10 +6858,10 @@
     "theatrical": "2026-10-22",
     "digital": null
    },
-   "1804520": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-16",
-    "digital": "2026-12-18"
+   "1804500": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
+    "digital": null
    },
    "1804628": {
     "phase": "inTheaters",
@@ -6981,6 +6961,11 @@
    "1807278": {
     "phase": "inTheaters",
     "theatrical": "2026-09-25",
+    "digital": null
+   },
+   "1807386": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
     "digital": null
    },
    "1807647": {
@@ -7096,6 +7081,11 @@
    "1812298": {
     "phase": "inTheaters",
     "theatrical": "2026-10-29",
+    "digital": null
+   },
+   "1812793": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
     "digital": null
    },
    "1812818": {
@@ -7364,7 +7354,7 @@
     "digital": null
    },
    "1820566": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -7883,31 +7873,6 @@
     "theatrical": "2026-11-20",
     "digital": null
    },
-   "1849628": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-17",
-    "digital": null
-   },
-   "1849630": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-17",
-    "digital": null
-   },
-   "1849636": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-17",
-    "digital": null
-   },
-   "1849641": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-17",
-    "digital": null
-   },
-   "1849643": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-17",
-    "digital": null
-   },
    "1849715": {
     "phase": "inTheaters",
     "theatrical": "2026-12-16",
@@ -8096,11 +8061,6 @@
    "1860872": {
     "phase": "inTheaters",
     "theatrical": "2026-12-05",
-    "digital": null
-   },
-   "1860953": {
-    "phase": "upcoming",
-    "theatrical": "2027-01-13",
     "digital": null
    },
    "1860994": {
@@ -8412,6 +8372,41 @@
     "phase": "inTheaters",
     "theatrical": "2026-12-14",
     "digital": null
+   },
+   "1884223": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
+    "digital": null
+   },
+   "1884240": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-04",
+    "digital": null
+   },
+   "1884277": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-16",
+    "digital": null
+   },
+   "1884279": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-23",
+    "digital": null
+   },
+   "1884286": {
+    "phase": "upcoming",
+    "theatrical": "2027-04-09",
+    "digital": null
+   },
+   "1884388": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-18",
+    "digital": null
+   },
+   "1884413": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-09",
+    "digital": null
    }
   },
   "GB": {
@@ -8459,11 +8454,6 @@
     "phase": "upcoming",
     "theatrical": "2027-01-29",
     "digital": null
-   },
-   "940009": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-04",
-    "digital": "2026-12-18"
    },
    "951018": {
     "phase": "inTheaters",
@@ -8782,7 +8772,7 @@
    },
    "1372443": {
     "phase": "upcoming",
-    "theatrical": "2027-01-01",
+    "theatrical": "2027-02-15",
     "digital": null
    },
    "1375156": {
@@ -8809,11 +8799,6 @@
     "phase": "upcoming",
     "theatrical": "2027-01-01",
     "digital": null
-   },
-   "1384528": {
-    "phase": "upcoming",
-    "theatrical": "2026-11-20",
-    "digital": "2026-12-18"
    },
    "1384758": {
     "phase": "upcoming",
@@ -8863,6 +8848,11 @@
    "1401586": {
     "phase": "upcoming",
     "theatrical": "2027-03-19",
+    "digital": null
+   },
+   "1404604": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-20",
     "digital": null
    },
    "1405200": {
@@ -9751,7 +9741,7 @@
     "digital": null
    },
    "1675315": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -10201,7 +10191,7 @@
     "digital": null
    },
    "1752397": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -12032,6 +12022,11 @@
     "theatrical": "2026-11-04",
     "digital": null
    },
+   "911916": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-16",
+    "digital": null
+   },
    "920167": {
     "phase": "upcoming",
     "theatrical": "2027-01-27",
@@ -13382,6 +13377,11 @@
     "theatrical": "2026-12-02",
     "digital": null
    },
+   "1534205": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-16",
+    "digital": null
+   },
    "1538497": {
     "phase": "inTheaters",
     "theatrical": "2026-11-25",
@@ -13567,11 +13567,6 @@
     "theatrical": "2027-01-27",
     "digital": null
    },
-   "1577592": {
-    "phase": "inTheaters",
-    "theatrical": "2026-09-02",
-    "digital": null
-   },
    "1578079": {
     "phase": "inTheaters",
     "theatrical": "2026-09-25",
@@ -13602,6 +13597,11 @@
     "theatrical": "2027-03-10",
     "digital": null
    },
+   "1591675": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-16",
+    "digital": null
+   },
    "1596248": {
     "phase": "upcoming",
     "theatrical": "2027-01-06",
@@ -13609,7 +13609,7 @@
    },
    "1599230": {
     "phase": "upcoming",
-    "theatrical": "2027-03-10",
+    "theatrical": "2027-03-03",
     "digital": null
    },
    "1599746": {
@@ -13640,6 +13640,11 @@
    "1609274": {
     "phase": "upcoming",
     "theatrical": "2026-12-23",
+    "digital": null
+   },
+   "1610489": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-31",
     "digital": null
    },
    "1610703": {
@@ -13838,7 +13843,7 @@
     "digital": null
    },
    "1675315": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -15078,7 +15083,7 @@
     "digital": null
    },
    "1879447": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -15102,9 +15107,9 @@
     "theatrical": "2026-10-05",
     "digital": null
    },
-   "1882588": {
-    "phase": "inTheaters",
-    "theatrical": "2026-12-17",
+   "1882708": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-16",
     "digital": null
    },
    "1882728": {
@@ -15115,6 +15120,11 @@
    "1882747": {
     "phase": "upcoming",
     "theatrical": "2027-05-19",
+    "digital": null
+   },
+   "1884065": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-24",
     "digital": null
    }
   },
@@ -15224,11 +15234,6 @@
     "theatrical": "2026-12-31",
     "digital": null
    },
-   "940009": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-03",
-    "digital": "2026-12-18"
-   },
    "947493": {
     "phase": "upcoming",
     "theatrical": "2027-01-21",
@@ -15267,11 +15272,6 @@
    "1025389": {
     "phase": "inTheaters",
     "theatrical": "2026-08-27",
-    "digital": null
-   },
-   "1036081": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1046771": {
@@ -15799,6 +15799,11 @@
     "theatrical": "2026-09-17",
     "digital": null
    },
+   "1337446": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-11",
+    "digital": null
+   },
    "1340208": {
     "phase": "upcoming",
     "theatrical": "2027-03-04",
@@ -15844,11 +15849,6 @@
     "theatrical": "2026-09-24",
     "digital": "2026-12-24"
    },
-   "1376838": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1378537": {
     "phase": "inTheaters",
     "theatrical": "2026-09-03",
@@ -15887,11 +15887,6 @@
    "1384758": {
     "phase": "upcoming",
     "theatrical": "2027-01-28",
-    "digital": null
-   },
-   "1385670": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1388805": {
@@ -16164,11 +16159,6 @@
     "theatrical": "2026-12-03",
     "digital": null
    },
-   "1452237": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-08",
-    "digital": null
-   },
    "1452242": {
     "phase": "inTheaters",
     "theatrical": "2026-11-05",
@@ -16264,11 +16254,6 @@
     "theatrical": "2027-03-18",
     "digital": null
    },
-   "1477576": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-08",
-    "digital": null
-   },
    "1479713": {
     "phase": "inTheaters",
     "theatrical": "2026-11-25",
@@ -16317,11 +16302,6 @@
    "1491100": {
     "phase": "inTheaters",
     "theatrical": "2026-10-22",
-    "digital": null
-   },
-   "1492574": {
-    "phase": "inTheaters",
-    "theatrical": "2026-09-24",
     "digital": null
    },
    "1494501": {
@@ -16579,11 +16559,6 @@
     "theatrical": "2027-01-14",
     "digital": null
    },
-   "1555871": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1555986": {
     "phase": "inTheaters",
     "theatrical": "2026-10-08",
@@ -16824,11 +16799,6 @@
     "theatrical": "2027-04-01",
     "digital": null
    },
-   "1616146": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1616181": {
     "phase": "inTheaters",
     "theatrical": "2026-12-03",
@@ -16992,6 +16962,11 @@
    "1653830": {
     "phase": "upcoming",
     "theatrical": "2027-02-04",
+    "digital": null
+   },
+   "1654025": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-18",
     "digital": null
    },
    "1654912": {
@@ -17319,11 +17294,6 @@
     "theatrical": "2027-04-01",
     "digital": null
    },
-   "1741242": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1741570": {
     "phase": "inTheaters",
     "theatrical": "2026-10-22",
@@ -17362,16 +17332,6 @@
    "1750591": {
     "phase": "inTheaters",
     "theatrical": "2026-09-05",
-    "digital": null
-   },
-   "1753715": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
-   "1755291": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-01",
     "digital": null
    },
    "1755672": {
@@ -17998,6 +17958,11 @@
     "phase": "upcoming",
     "theatrical": "2027-01-29",
     "digital": null
+   },
+   "1884178": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-16",
+    "digital": null
    }
   },
   "ES": {
@@ -18017,7 +17982,7 @@
     "digital": null
    },
    "539745": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -18212,7 +18177,7 @@
     "digital": null
    },
    "1170608": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -18347,7 +18312,7 @@
     "digital": null
    },
    "1277047": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -18379,6 +18344,11 @@
    "1291375": {
     "phase": "inTheaters",
     "theatrical": "2026-11-20",
+    "digital": null
+   },
+   "1291829": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-18",
     "digital": null
    },
    "1299329": {
@@ -18432,7 +18402,7 @@
     "digital": null
    },
    "1315657": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -18452,7 +18422,7 @@
     "digital": null
    },
    "1327147": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -18559,6 +18529,11 @@
    "1388805": {
     "phase": "inTheaters",
     "theatrical": "2026-09-30",
+    "digital": null
+   },
+   "1391239": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-10",
     "digital": null
    },
    "1393726": {
@@ -19471,11 +19446,6 @@
     "theatrical": "2026-09-20",
     "digital": null
    },
-   "1753160": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1753626": {
     "phase": "inTheaters",
     "theatrical": "2026-09-20",
@@ -20066,11 +20036,6 @@
     "theatrical": "2026-11-27",
     "digital": null
    },
-   "1809268": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-12",
-    "digital": null
-   },
    "1811124": {
     "phase": "inTheaters",
     "theatrical": "2026-12-07",
@@ -20129,11 +20094,6 @@
    "1819753": {
     "phase": "inTheaters",
     "theatrical": "2026-11-23",
-    "digital": null
-   },
-   "1819810": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-07",
     "digital": null
    },
    "1820176": {
@@ -20328,6 +20288,11 @@
     "theatrical": "2026-10-15",
     "digital": null
    },
+   "445466": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-03",
+    "digital": null
+   },
    "621304": {
     "phase": "upcoming",
     "theatrical": "2027-01-14",
@@ -20377,11 +20342,6 @@
     "phase": "upcoming",
     "theatrical": "2027-01-28",
     "digital": null
-   },
-   "940009": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-03",
-    "digital": "2026-12-18"
    },
    "1003596": {
     "phase": "inTheaters",
@@ -20568,6 +20528,11 @@
     "theatrical": "2027-03-11",
     "digital": null
    },
+   "1299046": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-17",
+    "digital": null
+   },
    "1299329": {
     "phase": "inTheaters",
     "theatrical": "2026-12-10",
@@ -20621,11 +20586,6 @@
    "1356236": {
     "phase": "inTheaters",
     "theatrical": "2026-09-10",
-    "digital": null
-   },
-   "1365486": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1372443": {
@@ -20755,7 +20715,7 @@
    },
    "1422441": {
     "phase": "upcoming",
-    "theatrical": "2027-01-22",
+    "theatrical": "2027-01-28",
     "digital": null
    },
    "1424965": {
@@ -21151,11 +21111,6 @@
    "1732709": {
     "phase": "upcoming",
     "theatrical": "2027-01-08",
-    "digital": null
-   },
-   "1733257": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-28",
     "digital": null
    },
    "1735803": {
@@ -21957,6 +21912,11 @@
     "phase": "inTheaters",
     "theatrical": "2026-12-15",
     "digital": null
+   },
+   "1881459": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-22",
+    "digital": null
    }
   },
   "IL": {
@@ -22095,11 +22055,6 @@
     "theatrical": "2026-10-29",
     "digital": null
    },
-   "1204680": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1213243": {
     "phase": "inTheaters",
     "theatrical": "2026-08-26",
@@ -22185,11 +22140,6 @@
     "theatrical": "2027-03-25",
     "digital": null
    },
-   "1288445": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1291659": {
     "phase": "inTheaters",
     "theatrical": "2026-10-15",
@@ -22208,11 +22158,6 @@
    "1300968": {
     "phase": "inTheaters",
     "theatrical": "2026-11-19",
-    "digital": null
-   },
-   "1306293": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1307384": {
@@ -22240,11 +22185,6 @@
     "theatrical": "2026-12-03",
     "digital": null
    },
-   "1324241": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1336166": {
     "phase": "inTheaters",
     "theatrical": "2026-10-29",
@@ -22253,11 +22193,6 @@
    "1340208": {
     "phase": "upcoming",
     "theatrical": "2027-02-04",
-    "digital": null
-   },
-   "1341138": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1352774": {
@@ -22712,6 +22647,11 @@
     "theatrical": "2026-08-28",
     "digital": null
    },
+   "823271": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-19",
+    "digital": null
+   },
    "840464": {
     "phase": "upcoming",
     "theatrical": "2027-01-01",
@@ -22732,11 +22672,6 @@
     "theatrical": "2026-11-20",
     "digital": null
    },
-   "940009": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-04",
-    "digital": "2026-12-18"
-   },
    "964849": {
     "phase": "inTheaters",
     "theatrical": "2026-08-28",
@@ -22753,7 +22688,7 @@
     "digital": null
    },
    "1003596": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -22803,7 +22738,7 @@
     "digital": null
    },
    "1111876": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -22873,7 +22808,7 @@
     "digital": null
    },
    "1170608": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -22918,7 +22853,7 @@
     "digital": null
    },
    "1220564": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -22953,7 +22888,7 @@
     "digital": null
    },
    "1259435": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -24048,7 +23983,7 @@
     "digital": null
    },
    "1790602": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -24431,6 +24366,11 @@
     "phase": "inTheaters",
     "theatrical": "2026-09-22",
     "digital": null
+   },
+   "1884135": {
+    "phase": "inTheaters",
+    "theatrical": "2026-09-30",
+    "digital": null
    }
   },
   "KR": {
@@ -24523,11 +24463,6 @@
     "phase": "inTheaters",
     "theatrical": "2026-11-04",
     "digital": null
-   },
-   "940009": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-02",
-    "digital": "2026-12-18"
    },
    "950028": {
     "phase": "inTheaters",
@@ -24787,11 +24722,6 @@
    "1288445": {
     "phase": "inTheaters",
     "theatrical": "2026-11-12",
-    "digital": null
-   },
-   "1291595": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1294380": {
@@ -25104,11 +25034,6 @@
     "theatrical": "2026-09-03",
     "digital": null
    },
-   "1514682": {
-    "phase": "inTheaters",
-    "theatrical": "2026-09-30",
-    "digital": null
-   },
    "1522680": {
     "phase": "inTheaters",
     "theatrical": "2026-09-02",
@@ -25359,11 +25284,6 @@
     "theatrical": "2026-11-25",
     "digital": null
    },
-   "1727780": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-14",
-    "digital": null
-   },
    "1728590": {
     "phase": "inTheaters",
     "theatrical": "2026-10-21",
@@ -25492,11 +25412,6 @@
    "1778765": {
     "phase": "inTheaters",
     "theatrical": "2026-09-14",
-    "digital": null
-   },
-   "1778775": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1778779": {
@@ -25691,11 +25606,6 @@
    }
   },
   "PT": {
-   "4946": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "534183": {
     "phase": "inTheaters",
     "theatrical": "2026-10-06",
@@ -25719,11 +25629,6 @@
    "843352": {
     "phase": "inTheaters",
     "theatrical": "2026-08-28",
-    "digital": null
-   },
-   "858035": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-22",
     "digital": null
    },
    "891621": {
@@ -25946,11 +25851,6 @@
     "theatrical": "2027-03-18",
     "digital": null
    },
-   "1480321": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1483678": {
     "phase": "inTheaters",
     "theatrical": "2026-12-01",
@@ -25974,11 +25874,6 @@
    "1538497": {
     "phase": "inTheaters",
     "theatrical": "2026-11-26",
-    "digital": null
-   },
-   "1551002": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1562642": {
@@ -26185,6 +26080,11 @@
     "phase": "inTheaters",
     "theatrical": "2026-12-17",
     "digital": null
+   },
+   "1884243": {
+    "phase": "inTheaters",
+    "theatrical": "2026-11-15",
+    "digital": null
    }
   },
   "BR": {
@@ -26241,6 +26141,11 @@
    "83761": {
     "phase": "inTheaters",
     "theatrical": "2026-09-09",
+    "digital": null
+   },
+   "87308": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-13",
     "digital": null
    },
    "94513": {
@@ -26497,11 +26402,6 @@
     "phase": "inTheaters",
     "theatrical": "2026-09-19",
     "digital": null
-   },
-   "940009": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-03",
-    "digital": "2026-12-18"
    },
    "970029": {
     "phase": "inTheaters",
@@ -26793,11 +26693,6 @@
     "theatrical": "2027-01-01",
     "digital": null
    },
-   "1280738": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-20",
-    "digital": null
-   },
    "1282173": {
     "phase": "inTheaters",
     "theatrical": "2026-11-26",
@@ -26947,11 +26842,6 @@
     "phase": "inTheaters",
     "theatrical": "2026-11-26",
     "digital": null
-   },
-   "1377237": {
-    "phase": "upcoming",
-    "theatrical": "2026-10-29",
-    "digital": "2026-12-18"
    },
    "1379486": {
     "phase": "inTheaters",
@@ -27163,11 +27053,6 @@
     "theatrical": "2026-12-17",
     "digital": null
    },
-   "1440171": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1440769": {
     "phase": "upcoming",
     "theatrical": "2027-01-14",
@@ -27256,11 +27141,6 @@
    "1473815": {
     "phase": "inTheaters",
     "theatrical": "2026-08-30",
-    "digital": null
-   },
-   "1474957": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1476614": {
@@ -27513,11 +27393,6 @@
     "theatrical": "2026-11-12",
     "digital": null
    },
-   "1571577": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1578024": {
     "phase": "upcoming",
     "theatrical": "2026-12-20",
@@ -27561,11 +27436,6 @@
    "1609955": {
     "phase": "inTheaters",
     "theatrical": "2026-09-30",
-    "digital": null
-   },
-   "1611769": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1613093": {
@@ -27873,11 +27743,6 @@
     "theatrical": "2026-08-31",
     "digital": null
    },
-   "1747183": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1747184": {
     "phase": "inTheaters",
     "theatrical": "2026-12-03",
@@ -27938,16 +27803,6 @@
     "theatrical": "2026-09-18",
     "digital": null
    },
-   "1750822": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
-   "1750834": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1752153": {
     "phase": "inTheaters",
     "theatrical": "2026-08-21",
@@ -27973,24 +27828,9 @@
     "theatrical": "2026-11-04",
     "digital": null
    },
-   "1753261": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
-   "1753313": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1754075": {
     "phase": "inTheaters",
     "theatrical": "2026-08-24",
-    "digital": null
-   },
-   "1754651": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1754942": {
@@ -28031,11 +27871,6 @@
    "1756212": {
     "phase": "inTheaters",
     "theatrical": "2026-08-25",
-    "digital": null
-   },
-   "1756300": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1756538": {
@@ -28201,11 +28036,6 @@
    "1768855": {
     "phase": "inTheaters",
     "theatrical": "2026-09-18",
-    "digital": null
-   },
-   "1769377": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1769868": {
@@ -28888,11 +28718,6 @@
     "theatrical": "2026-11-06",
     "digital": null
    },
-   "1836441": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1839262": {
     "phase": "upcoming",
     "theatrical": "2027-01-01",
@@ -28954,7 +28779,7 @@
     "digital": null
    },
    "1847658": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -29198,6 +29023,11 @@
     "theatrical": "2027-01-01",
     "digital": null
    },
+   "1881058": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-23",
+    "digital": null
+   },
    "1881179": {
     "phase": "inTheaters",
     "theatrical": "2026-12-15",
@@ -29216,6 +29046,21 @@
    "1882092": {
     "phase": "inTheaters",
     "theatrical": "2026-12-11",
+    "digital": null
+   },
+   "1884307": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-17",
+    "digital": null
+   },
+   "1884329": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-20",
+    "digital": null
+   },
+   "1884528": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-10",
     "digital": null
    }
   },
@@ -29331,7 +29176,7 @@
     "digital": null
    },
    "1170608": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -29343,11 +29188,6 @@
    "1187038": {
     "phase": "inTheaters",
     "theatrical": "2026-10-30",
-    "digital": null
-   },
-   "1199439": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-27",
     "digital": null
    },
    "1202167": {
@@ -29476,9 +29316,9 @@
     "digital": null
    },
    "1322273": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-11-20",
-    "digital": "2026-12-18"
+    "digital": null
    },
    "1329016": {
     "phase": "inTheaters",
@@ -29505,11 +29345,6 @@
     "theatrical": "2026-10-30",
     "digital": null
    },
-   "1375156": {
-    "phase": "inTheaters",
-    "theatrical": "2026-10-23",
-    "digital": null
-   },
    "1375441": {
     "phase": "inTheaters",
     "theatrical": "2026-09-25",
@@ -29530,14 +29365,14 @@
     "theatrical": "2026-11-27",
     "digital": null
    },
-   "1384528": {
-    "phase": "upcoming",
-    "theatrical": "2026-11-20",
-    "digital": "2026-12-18"
-   },
    "1384758": {
     "phase": "upcoming",
     "theatrical": "2027-02-05",
+    "digital": null
+   },
+   "1389146": {
+    "phase": "upcoming",
+    "theatrical": "2027-05-14",
     "digital": null
    },
    "1389373": {
@@ -29556,7 +29391,7 @@
     "digital": null
    },
    "1403166": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -29625,10 +29460,10 @@
     "theatrical": "2027-01-29",
     "digital": null
    },
-   "1434462": {
+   "1437144": {
     "phase": "upcoming",
-    "theatrical": "2026-11-13",
-    "digital": "2026-12-18"
+    "theatrical": "2027-05-12",
+    "digital": null
    },
    "1441306": {
     "phase": "inTheaters",
@@ -29645,9 +29480,19 @@
     "theatrical": "2026-12-25",
     "digital": null
    },
+   "1443958": {
+    "phase": "upcoming",
+    "theatrical": "2027-02-05",
+    "digital": null
+   },
    "1453317": {
     "phase": "inTheaters",
     "theatrical": "2026-09-18",
+    "digital": null
+   },
+   "1469537": {
+    "phase": "upcoming",
+    "theatrical": "2027-03-05",
     "digital": null
    },
    "1475768": {
@@ -30171,7 +30016,7 @@
     "digital": null
    },
    "1675315": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -30826,7 +30671,7 @@
     "digital": null
    },
    "1824669": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -30847,7 +30692,7 @@
    },
    "1825734": {
     "phase": "upcoming",
-    "theatrical": "2027-03-31",
+    "theatrical": "2027-04-29",
     "digital": null
    },
    "1826465": {
@@ -30926,7 +30771,7 @@
     "digital": null
    },
    "1837228": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -31065,11 +30910,6 @@
     "theatrical": "2026-08-31",
     "digital": null
    },
-   "1859873": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-26",
-    "digital": null
-   },
    "1860560": {
     "phase": "inTheaters",
     "theatrical": "2026-12-11",
@@ -31181,27 +31021,27 @@
     "digital": null
    },
    "1880386": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
    "1880443": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
    "1881178": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
    "1881182": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
    "1881195": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -31213,6 +31053,21 @@
    "1882254": {
     "phase": "upcoming",
     "theatrical": "2027-02-26",
+    "digital": null
+   },
+   "1883308": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-18",
+    "digital": null
+   },
+   "1883944": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-29",
+    "digital": null
+   },
+   "1884062": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-22",
     "digital": null
    }
   },
@@ -31238,7 +31093,7 @@
     "digital": null
    },
    "1003596": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -31273,7 +31128,7 @@
     "digital": null
    },
    "1170608": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -31368,7 +31223,7 @@
     "digital": null
    },
    "1391239": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -31385,11 +31240,6 @@
    "1398428": {
     "phase": "upcoming",
     "theatrical": "2027-03-21",
-    "digital": null
-   },
-   "1404684": {
-    "phase": "inTheaters",
-    "theatrical": "2026-09-18",
     "digital": null
    },
    "1417935": {
@@ -31887,11 +31737,6 @@
     "theatrical": "2026-08-26",
     "digital": null
    },
-   "1753848": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1755291": {
     "phase": "inTheaters",
     "theatrical": "2026-10-02",
@@ -32045,11 +31890,6 @@
    "1780014": {
     "phase": "inTheaters",
     "theatrical": "2026-10-20",
-    "digital": null
-   },
-   "1783202": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1783424": {
@@ -32275,11 +32115,6 @@
    "1808184": {
     "phase": "inTheaters",
     "theatrical": "2026-11-06",
-    "digital": null
-   },
-   "1808218": {
-    "phase": "inTheaters",
-    "theatrical": "2026-12-06",
     "digital": null
    },
    "1808463": {
@@ -32527,9 +32362,19 @@
     "theatrical": "2026-12-16",
     "digital": null
    },
+   "1881421": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-09",
+    "digital": null
+   },
    "1881455": {
     "phase": "inTheaters",
     "theatrical": "2026-12-15",
+    "digital": null
+   },
+   "1883921": {
+    "phase": "inTheaters",
+    "theatrical": "2026-12-16",
     "digital": null
    }
   },
@@ -32588,11 +32433,6 @@
     "phase": "upcoming",
     "theatrical": "2027-01-28",
     "digital": null
-   },
-   "940009": {
-    "phase": "upcoming",
-    "theatrical": "2026-12-03",
-    "digital": "2026-12-18"
    },
    "961214": {
     "phase": "inTheaters",
@@ -33164,6 +33004,11 @@
     "theatrical": "2026-10-29",
     "digital": null
    },
+   "1614424": {
+    "phase": "upcoming",
+    "theatrical": "2027-06-16",
+    "digital": null
+   },
    "1630030": {
     "phase": "inTheaters",
     "theatrical": "2026-10-01",
@@ -33249,11 +33094,6 @@
     "theatrical": "2026-09-10",
     "digital": null
    },
-   "1697911": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-05",
-    "digital": null
-   },
    "1702350": {
     "phase": "inTheaters",
     "theatrical": "2026-10-22",
@@ -33332,11 +33172,6 @@
    "1740387": {
     "phase": "inTheaters",
     "theatrical": "2026-10-01",
-    "digital": null
-   },
-   "1744177": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1748001": {
@@ -33901,11 +33736,6 @@
     "theatrical": "2026-10-29",
     "digital": null
    },
-   "803208": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "814795": {
     "phase": "upcoming",
     "theatrical": "2027-05-13",
@@ -33929,11 +33759,6 @@
    "947474": {
     "phase": "inTheaters",
     "theatrical": "2026-08-27",
-    "digital": null
-   },
-   "961077": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "977942": {
@@ -34164,11 +33989,6 @@
    "1336166": {
     "phase": "inTheaters",
     "theatrical": "2026-10-08",
-    "digital": null
-   },
-   "1339767": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1356215": {
@@ -34441,11 +34261,6 @@
     "theatrical": "2027-03-04",
     "digital": null
    },
-   "1497970": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1499554": {
     "phase": "inTheaters",
     "theatrical": "2026-09-03",
@@ -34619,11 +34434,6 @@
    "1620313": {
     "phase": "inTheaters",
     "theatrical": "2026-09-03",
-    "digital": null
-   },
-   "1623376": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1645368": {
@@ -35093,11 +34903,6 @@
     "theatrical": "2026-10-02",
     "digital": null
    },
-   "1288445": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1300968": {
     "phase": "inTheaters",
     "theatrical": "2026-11-20",
@@ -35445,11 +35250,6 @@
     "theatrical": "2026-10-01",
     "digital": null
    },
-   "1140521": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1146344": {
     "phase": "inTheaters",
     "theatrical": "2026-08-27",
@@ -35555,11 +35355,6 @@
     "theatrical": "2026-11-05",
     "digital": null
    },
-   "1291595": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1300926": {
     "phase": "upcoming",
     "theatrical": "2026-12-24",
@@ -35573,6 +35368,11 @@
    "1302904": {
     "phase": "inTheaters",
     "theatrical": "2026-09-10",
+    "digital": null
+   },
+   "1312187": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-14",
     "digital": null
    },
    "1318413": {
@@ -35715,11 +35515,6 @@
     "theatrical": "2026-11-26",
     "digital": null
    },
-   "1545621": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1562642": {
     "phase": "inTheaters",
     "theatrical": "2026-11-19",
@@ -35753,11 +35548,6 @@
    "1615596": {
     "phase": "inTheaters",
     "theatrical": "2026-11-12",
-    "digital": null
-   },
-   "1630748": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1642568": {
@@ -35938,7 +35728,7 @@
     "digital": null
    },
    "1003596": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -36008,7 +35798,7 @@
     "digital": null
    },
    "1170608": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -36643,7 +36433,7 @@
     "digital": null
    },
    "1655419": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -37049,7 +36839,7 @@
    },
    "1876566": {
     "phase": "inTheaters",
-    "theatrical": "2026-12-11",
+    "theatrical": "2026-12-05",
     "digital": null
    },
    "1876761": {
@@ -37262,11 +37052,6 @@
    "1242265": {
     "phase": "inTheaters",
     "theatrical": "2026-10-08",
-    "digital": null
-   },
-   "1242876": {
-    "phase": "inTheaters",
-    "theatrical": "2026-09-24",
     "digital": null
    },
    "1248832": {
@@ -37767,11 +37552,6 @@
    "1671548": {
     "phase": "inTheaters",
     "theatrical": "2026-09-25",
-    "digital": null
-   },
-   "1676454": {
-    "phase": "inTheaters",
-    "theatrical": "2026-11-12",
     "digital": null
    },
    "1685736": {
@@ -38448,6 +38228,11 @@
     "phase": "upcoming",
     "theatrical": "2027-02-25",
     "digital": null
+   },
+   "1884257": {
+    "phase": "upcoming",
+    "theatrical": "2027-01-30",
+    "digital": null
    }
   },
   "SE": {
@@ -38512,7 +38297,7 @@
     "digital": null
    },
    "1074074": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -38522,7 +38307,7 @@
     "digital": null
    },
    "1084728": {
-    "phase": "upcoming",
+    "phase": "inTheaters",
     "theatrical": "2026-12-18",
     "digital": null
    },
@@ -38609,6 +38394,11 @@
    "1299799": {
     "phase": "inTheaters",
     "theatrical": "2026-11-27",
+    "digital": null
+   },
+   "1300926": {
+    "phase": "upcoming",
+    "theatrical": "2026-12-25",
     "digital": null
    },
    "1300968": {
@@ -38931,6 +38721,11 @@
     "theatrical": "2026-10-19",
     "digital": null
    },
+   "1810845": {
+    "phase": "inTheaters",
+    "theatrical": "2026-10-29",
+    "digital": null
+   },
    "1826981": {
     "phase": "inTheaters",
     "theatrical": "2026-09-09",
@@ -39003,11 +38798,6 @@
     "theatrical": "2026-12-17",
     "digital": null
    },
-   "1185806": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1205855": {
     "phase": "inTheaters",
     "theatrical": "2026-08-22",
@@ -39031,11 +38821,6 @@
    "1280095": {
     "phase": "upcoming",
     "theatrical": "2027-03-18",
-    "digital": null
-   },
-   "1288445": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1295691": {
@@ -39103,19 +38888,9 @@
     "theatrical": "2026-11-05",
     "digital": null
    },
-   "1522338": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
-    "digital": null
-   },
    "1525646": {
     "phase": "inTheaters",
     "theatrical": "2026-08-23",
-    "digital": null
-   },
-   "1541125": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1541802": {
@@ -39141,11 +38916,6 @@
    "1567791": {
     "phase": "inTheaters",
     "theatrical": "2026-10-01",
-    "digital": null
-   },
-   "1586876": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1590723": {
@@ -39186,11 +38956,6 @@
    "1622688": {
     "phase": "inTheaters",
     "theatrical": "2026-11-19",
-    "digital": null
-   },
-   "1623026": {
-    "phase": "inTheaters",
-    "theatrical": "2026-08-20",
     "digital": null
    },
    "1623376": {

@@ -8,34 +8,34 @@ Which movies are **in theaters or coming soon, but not available to stream or re
 ## Titles mapped today
 
 <!-- stats:start -->
-### 5667 movies mapped in 23 regions
-Updated 2026-12-17 09:59 UTC
+### 5645 movies mapped in 23 regions
+Updated 2026-12-18 09:45 UTC
 
 | Region | In theaters | Upcoming | Saved |
 | --- | ---: | ---: | ---: |
-| 🇺🇸 United States | 938 | 245 | **1183** |
-| 🇬🇧 United Kingdom | 601 | 103 | **704** |
-| 🇫🇷 France | 401 | 235 | **636** |
-| 🇧🇷 Brazil | 478 | 128 | **606** |
-| 🇩🇪 Germany | 353 | 223 | **576** |
-| 🇪🇸 Spain | 364 | 99 | **463** |
-| 🇮🇳 India | 268 | 131 | **399** |
-| 🇯🇵 Japan | 235 | 121 | **356** |
-| 🇲🇽 Mexico | 264 | 64 | **328** |
-| 🇮🇹 Italy | 261 | 65 | **326** |
-| 🇳🇱 Netherlands | 239 | 39 | **278** |
-| 🇨🇦 Canada | 206 | 57 | **263** |
-| 🇨🇿 Czechia | 190 | 65 | **255** |
-| 🇰🇷 South Korea | 216 | 35 | **251** |
-| 🇦🇺 Australia | 181 | 64 | **245** |
-| 🇹🇷 Türkiye | 155 | 78 | **233** |
-| 🇮🇱 Israel | 94 | 44 | **138** |
-| 🇵🇱 Poland | 93 | 42 | **135** |
-| 🇸🇦 Saudi Arabia | 98 | 5 | **103** |
-| 🇸🇪 Sweden | 77 | 24 | **101** |
-| 🇵🇹 Portugal | 81 | 18 | **99** |
-| 🇲🇾 Malaysia | 89 | 7 | **96** |
-| 🇷🇴 Romania | 58 | 9 | **67** |
+| 🇺🇸 United States | 938 | 247 | **1185** |
+| 🇬🇧 United Kingdom | 604 | 99 | **703** |
+| 🇫🇷 France | 403 | 237 | **640** |
+| 🇧🇷 Brazil | 468 | 127 | **595** |
+| 🇩🇪 Germany | 343 | 224 | **567** |
+| 🇪🇸 Spain | 368 | 94 | **462** |
+| 🇮🇳 India | 277 | 124 | **401** |
+| 🇯🇵 Japan | 242 | 115 | **357** |
+| 🇲🇽 Mexico | 265 | 63 | **328** |
+| 🇮🇹 Italy | 260 | 65 | **325** |
+| 🇳🇱 Netherlands | 237 | 40 | **277** |
+| 🇨🇦 Canada | 207 | 54 | **261** |
+| 🇨🇿 Czechia | 185 | 65 | **250** |
+| 🇰🇷 South Korea | 212 | 34 | **246** |
+| 🇦🇺 Australia | 179 | 64 | **243** |
+| 🇹🇷 Türkiye | 158 | 75 | **233** |
+| 🇮🇱 Israel | 89 | 44 | **133** |
+| 🇵🇱 Poland | 93 | 40 | **133** |
+| 🇸🇪 Sweden | 80 | 23 | **103** |
+| 🇸🇦 Saudi Arabia | 94 | 6 | **100** |
+| 🇵🇹 Portugal | 78 | 18 | **96** |
+| 🇲🇾 Malaysia | 83 | 7 | **90** |
+| 🇷🇴 Romania | 57 | 9 | **66** |
 <!-- stats:end -->
 
 *In theaters*: already out in cinemas, not yet available digitally. *Upcoming*: not out in theaters yet, or out but with a digital release already scheduled for a future date. Data comes from TMDB, double-checked directly with JustWatch where TMDB has no availability data.
