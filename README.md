@@ -8,34 +8,34 @@ Which movies are **in theaters or coming soon, but not available to stream or re
 ## Titles mapped today
 
 <!-- stats:start -->
-### 5598 movies mapped in 23 regions
-Updated 2026-12-20 09:29 UTC
+### 5634 movies mapped in 23 regions
+Updated 2026-12-21 10:45 UTC
 
 | Region | In theaters | Upcoming | Saved |
 | --- | ---: | ---: | ---: |
-| 🇺🇸 United States | 917 | 261 | **1178** |
-| 🇬🇧 United Kingdom | 601 | 103 | **704** |
-| 🇫🇷 France | 397 | 236 | **633** |
-| 🇧🇷 Brazil | 467 | 126 | **593** |
-| 🇩🇪 Germany | 330 | 236 | **566** |
-| 🇪🇸 Spain | 361 | 97 | **458** |
-| 🇮🇳 India | 260 | 128 | **388** |
-| 🇯🇵 Japan | 233 | 120 | **353** |
-| 🇮🇹 Italy | 254 | 67 | **321** |
-| 🇲🇽 Mexico | 257 | 64 | **321** |
-| 🇳🇱 Netherlands | 236 | 41 | **277** |
-| 🇨🇦 Canada | 204 | 55 | **259** |
-| 🇨🇿 Czechia | 185 | 66 | **251** |
-| 🇰🇷 South Korea | 209 | 34 | **243** |
+| 🇺🇸 United States | 919 | 264 | **1183** |
+| 🇬🇧 United Kingdom | 598 | 105 | **703** |
+| 🇫🇷 France | 394 | 236 | **630** |
+| 🇧🇷 Brazil | 466 | 127 | **593** |
+| 🇩🇪 Germany | 321 | 236 | **557** |
+| 🇪🇸 Spain | 360 | 98 | **458** |
+| 🇮🇳 India | 258 | 140 | **398** |
+| 🇯🇵 Japan | 238 | 133 | **371** |
+| 🇲🇽 Mexico | 258 | 65 | **323** |
+| 🇮🇹 Italy | 252 | 68 | **320** |
+| 🇳🇱 Netherlands | 236 | 46 | **282** |
+| 🇨🇦 Canada | 205 | 56 | **261** |
+| 🇨🇿 Czechia | 184 | 66 | **250** |
+| 🇰🇷 South Korea | 209 | 37 | **246** |
 | 🇦🇺 Australia | 174 | 65 | **239** |
 | 🇹🇷 Türkiye | 157 | 76 | **233** |
-| 🇮🇱 Israel | 89 | 44 | **133** |
+| 🇮🇱 Israel | 90 | 47 | **137** |
 | 🇵🇱 Poland | 90 | 42 | **132** |
 | 🇸🇪 Sweden | 77 | 27 | **104** |
 | 🇸🇦 Saudi Arabia | 94 | 6 | **100** |
-| 🇵🇹 Portugal | 79 | 19 | **98** |
-| 🇲🇾 Malaysia | 82 | 9 | **91** |
-| 🇷🇴 Romania | 55 | 9 | **64** |
+| 🇵🇹 Portugal | 78 | 19 | **97** |
+| 🇲🇾 Malaysia | 81 | 9 | **90** |
+| 🇷🇴 Romania | 57 | 9 | **66** |
 <!-- stats:end -->
 
 *In theaters*: already out in cinemas, not yet available digitally. *Upcoming*: not out in theaters yet, or out but with a digital release already scheduled for a future date. Data comes from TMDB, double-checked directly with JustWatch where TMDB has no availability data.
