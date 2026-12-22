@@ -413,3 +413,20 @@ test("buildSnapshot: a list without total_pages is malformed, never a complete s
   assert.equal(snap.regions.FR, undefined)
   assert.equal(snap.coverage.IT.complete, true)
 })
+
+test("buildSnapshot: short films are skipped, unless requested; an unknown runtime is kept", async () => {
+  const runtimes = new Map([[1, 12], [2, 40], [3, 41], [4, 0], [5, null], [6, undefined], [7, 12]])
+  const ids = [...runtimes.keys(), ...Array.from({ length: MIN_ENTRIES }, (_, i) => 100 + i)]
+  const base = pagedTmdb({ titlesIn: (a, b) => (a <= "2026-12-01" && "2026-12-01" <= b ? ids : []) })
+  const getJson = async (path, params) => {
+    const id = Number(path.match(/^\/movie\/(\d+)$/)?.[1])
+    const json = await base(path, params)
+    return runtimes.has(id) ? { ...json, runtime: runtimes.get(id) } : json
+  }
+  const metrics = {}
+  const snap = await buildSnapshot({ getJson, regions: ["IT"], now: NOW, requested: [{ id: 7, region: "IT" }], metrics })
+  const listed = [1, 2, 3, 4, 5, 6, 7].filter((id) => snap.regions.IT[id])
+  assert.deepEqual(listed, [3, 4, 5, 6, 7])
+  assert.equal(metrics.shorts, 2)
+  assert.equal(snap.coverage.IT.complete, true) // skipping shorts is a choice, not a gap
+})
