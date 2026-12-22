@@ -8,34 +8,34 @@ Which movies are **in theaters or coming soon, but not available to stream or re
 ## Titles mapped today
 
 <!-- stats:start -->
-### 5634 movies mapped in 23 regions
-Updated 2026-12-21 10:45 UTC
+### 5656 movies mapped in 23 regions
+Updated 2026-12-22 10:24 UTC
 
 | Region | In theaters | Upcoming | Saved |
 | --- | ---: | ---: | ---: |
-| 🇺🇸 United States | 919 | 264 | **1183** |
-| 🇬🇧 United Kingdom | 598 | 105 | **703** |
-| 🇫🇷 France | 394 | 236 | **630** |
-| 🇧🇷 Brazil | 466 | 127 | **593** |
-| 🇩🇪 Germany | 321 | 236 | **557** |
-| 🇪🇸 Spain | 360 | 98 | **458** |
-| 🇮🇳 India | 258 | 140 | **398** |
-| 🇯🇵 Japan | 238 | 133 | **371** |
-| 🇲🇽 Mexico | 258 | 65 | **323** |
-| 🇮🇹 Italy | 252 | 68 | **320** |
-| 🇳🇱 Netherlands | 236 | 46 | **282** |
-| 🇨🇦 Canada | 205 | 56 | **261** |
+| 🇺🇸 United States | 926 | 261 | **1187** |
+| 🇬🇧 United Kingdom | 593 | 104 | **697** |
+| 🇫🇷 France | 393 | 241 | **634** |
+| 🇧🇷 Brazil | 470 | 128 | **598** |
+| 🇩🇪 Germany | 322 | 238 | **560** |
+| 🇪🇸 Spain | 355 | 102 | **457** |
+| 🇮🇳 India | 258 | 142 | **400** |
+| 🇯🇵 Japan | 239 | 136 | **375** |
+| 🇮🇹 Italy | 252 | 70 | **322** |
+| 🇲🇽 Mexico | 255 | 67 | **322** |
+| 🇳🇱 Netherlands | 236 | 45 | **281** |
+| 🇨🇦 Canada | 204 | 56 | **260** |
 | 🇨🇿 Czechia | 184 | 66 | **250** |
-| 🇰🇷 South Korea | 209 | 37 | **246** |
-| 🇦🇺 Australia | 174 | 65 | **239** |
-| 🇹🇷 Türkiye | 157 | 76 | **233** |
-| 🇮🇱 Israel | 90 | 47 | **137** |
+| 🇰🇷 South Korea | 209 | 40 | **249** |
+| 🇦🇺 Australia | 173 | 65 | **238** |
+| 🇹🇷 Türkiye | 156 | 76 | **232** |
+| 🇮🇱 Israel | 90 | 48 | **138** |
 | 🇵🇱 Poland | 90 | 42 | **132** |
-| 🇸🇪 Sweden | 77 | 27 | **104** |
-| 🇸🇦 Saudi Arabia | 94 | 6 | **100** |
-| 🇵🇹 Portugal | 78 | 19 | **97** |
-| 🇲🇾 Malaysia | 81 | 9 | **90** |
-| 🇷🇴 Romania | 57 | 9 | **66** |
+| 🇸🇪 Sweden | 76 | 28 | **104** |
+| 🇸🇦 Saudi Arabia | 93 | 8 | **101** |
+| 🇵🇹 Portugal | 77 | 19 | **96** |
+| 🇲🇾 Malaysia | 82 | 12 | **94** |
+| 🇷🇴 Romania | 59 | 9 | **68** |
 <!-- stats:end -->
 
 *In theaters*: already out in cinemas, not yet available digitally. *Upcoming*: not out in theaters yet, or out but with a digital release already scheduled for a future date. Data comes from TMDB, double-checked directly with JustWatch where TMDB has no availability data.
