@@ -11,6 +11,7 @@ export const PAST_CHUNK_DAYS = 14 // initial slice of the past window
 export const FUTURE_CHUNK_DAYS = 30 // initial slice of the far-ahead window
 export const MAX_LIST_CALLS_PER_REGION = 150 // hard budget; reaching it marks the region truncated
 export const VERIFY_MIN_AGE_DAYS = 7 // younger than this in theaters: JustWatch is not asked, it is not streaming yet
+export const SHORT_MAX_MINUTES = 40 // up to this runtime a title is a short film (Academy definition) and is not listed
 export const MIN_ENTRIES = 20 // below this a run is considered broken and writes nothing
 export const MAX_FAILURE_RATIO = 0.2 // detail requests allowed to fail before the run is rejected
 export const MAX_REGION_DETAIL_ERROR_RATIO = 0.05 // above this a region is left out; below, published as truncated
@@ -28,6 +29,9 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 // TMDB release types: 1 premiere, 2 limited theatrical, 3 theatrical, 4 digital, 5 physical, 6 TV.
 const THEATRICAL_TYPES = new Set([2, 3])
 const DIGITAL_TYPE = 4
+
+/** Short film by TMDB runtime. TMDB uses 0 (or null) for "unknown": that is never a short. */
+export const isShort = (runtime) => runtime > 0 && runtime <= SHORT_MAX_MINUTES
 
 const day = (s) => (typeof s === "string" && DATE_RE.test(s.slice(0, 10)) ? s.slice(0, 10) : null)
 
@@ -299,9 +303,11 @@ export async function buildSnapshot({
   }
   const out = {}
   for (const region of regions) if (!incomplete.has(region)) out[region] = {}
+  let shorts = 0
   ids.forEach((id, i) => {
     const d = details[i]
     if (!d) return
+    if (isShort(d.runtime) && !requestedIds.has(id)) { shorts++; return } // an explicit request wins
     for (const region of candidates.get(id)) {
       if (!out[region]) continue
       const digital = digitalDate(d.release_dates, region)
@@ -412,6 +418,7 @@ export async function buildSnapshot({
     }
   }
   Object.assign(metrics, {
+    shorts,
     calls: {
       tmdbList: listCalls, tmdbDetail: ids.length,
       tmdbUpcoming: found.reduce((n, r) => n + r.upcomingCalls, 0),
@@ -589,7 +596,7 @@ export function buildManifest({ snapshot, snapshotText, metrics, http, jwStats, 
     counts: { regions: Object.keys(snapshot.regions).length, entries: Object.values(byRegion).reduce((a, b) => a + b, 0), byPhase, byRegion },
     coverage: snapshot.coverage ?? {},
     calls: {
-      ...metrics.calls, tmdbRetries: http.retries, candidates: metrics.candidates,
+      ...metrics.calls, tmdbRetries: http.retries, candidates: metrics.candidates, shortsSkipped: metrics.shorts,
       justWatchNew: jwStats.asked, justWatchCacheHits: jwStats.cached,
     },
     errors: { tmdb: http.errors, justWatch: jwStats.errors, rateLimited: http.rateLimited },
