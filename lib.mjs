@@ -577,6 +577,15 @@ export function formatReport({ diff, manifest, guardrails }) {
   return lines.join("\n")
 }
 
+/** theatrical.json text: one title (or one region's coverage) per line, so a daily diff shows one line per changed title. */
+export function formatSnapshot(snapshot) {
+  const lines = (obj, depth) => depth === 0 ? JSON.stringify(obj) : "{\n" + Object.entries(obj)
+    .filter(([, v]) => v !== undefined)
+    .map(([k, v]) => `${JSON.stringify(k)}:${v && typeof v === "object" ? lines(v, k === "coverage" ? 1 : depth - 1) : JSON.stringify(v)}`)
+    .join(",\n") + "\n}"
+  return lines(snapshot, 3) + "\n"
+}
+
 /** manifest.json: integrity and metrics of one run, published next to the snapshot. */
 export function buildManifest({ snapshot, snapshotText, metrics, http, jwStats, previousSnapshot = null, previousManifest = null, regions = REGIONS, runCommit = null, durationSec = null }) {
   const byPhase = { inTheaters: 0, upcoming: 0 }

@@ -5,7 +5,7 @@
 // (optional: read the open title-request issues). Writes nothing when the run looks broken.
 import { readFileSync, writeFileSync, renameSync, appendFileSync, existsSync } from "node:fs"
 import {
-  REGIONS, REQUEST_TTL_DAYS, applyStats, buildManifest, buildSnapshot, checkGuardrails, diffSnapshots, formatReport,
+  REGIONS, REQUEST_TTL_DAYS, applyStats, buildManifest, buildSnapshot, checkGuardrails, diffSnapshots, formatReport, formatSnapshot,
   parseIssueRegion, parseIssueTmdbId,
 } from "./lib.mjs"
 import { createJwVerifier, parseBudget, pruneCache } from "./jw.mjs"
@@ -123,7 +123,7 @@ console.log(`justwatch: ${JSON.stringify(jw.stats)}`)
 
 // Report + guardrails BEFORE anything is written: a regression stops here and the
 // previous snapshot stays live. ALLOW_SHRINK=1 overrides a legitimate large change.
-const snapshotText = JSON.stringify(snapshot, null, 1) + "\n"
+const snapshotText = formatSnapshot(snapshot)
 const manifest = buildManifest({
   snapshot, snapshotText, metrics, http, jwStats: jw.stats,
   previousSnapshot: previous, previousManifest: readJson("manifest.json", null),
