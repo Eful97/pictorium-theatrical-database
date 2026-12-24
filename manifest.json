@@ -4,8 +4,8 @@
  "basedOnCommit": "44e934b37dab202ce53a8393bdc2c208ffedc8e8",
  "snapshot": {
   "file": "theatrical.json",
-  "bytes": 610715,
-  "sha256": "835540d5a8970f39950ebe1420108acc1285c7e1c1c8f0495c921bd730198c0b"
+  "bytes": 452540,
+  "sha256": "e5bc385feaa40fa13c7c9c23f0e34d4ff1c6b8da83833dc4e26d067c0ce7c263"
  },
  "regions": {
   "expected": 23,

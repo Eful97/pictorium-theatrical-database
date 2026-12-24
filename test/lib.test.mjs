@@ -2,7 +2,7 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
 import {
-  applyStats, buildManifest, buildSnapshot, checkGuardrails, chunkRange, classify, diffSnapshots, digitalDate, runAlerts, upcomingStreak, hasProviders, parseIssueRegion, parseIssueTmdbId, theatricalDate, MIN_ENTRIES,
+  applyStats, buildManifest, buildSnapshot, checkGuardrails, chunkRange, classify, diffSnapshots, digitalDate, formatSnapshot, runAlerts, upcomingStreak, hasProviders, parseIssueRegion, parseIssueTmdbId, theatricalDate, MIN_ENTRIES,
 } from "../lib.mjs"
 
 const NOW = Date.parse("2026-12-15T00:00:00Z")
@@ -253,9 +253,20 @@ test("checkGuardrails: anomalous total drop is an error, physiological change is
   assert.deepEqual(checkGuardrails(diffSnapshots(null, prev)), { errors: [], warnings: [] }) // first run
 })
 
+test("formatSnapshot: valid JSON, one title and one coverage region per line", () => {
+  const title = { phase: "upcoming", theatrical: "2027-01-16", digital: null }
+  const snapshot = { version: 1, coverage: { IT: { complete: false, reasons: ["budget"] } }, regions: { IT: { 1: title, 2: title }, FR: {} } }
+  const text = formatSnapshot(snapshot)
+  assert.deepEqual(JSON.parse(text), snapshot)
+  const lines = text.split("\n")
+  assert.ok(lines.includes('"IT":{"complete":false,"reasons":["budget"]}'))
+  assert.ok(lines.includes(`"1":${JSON.stringify(title)},`))
+  assert.ok(lines.includes(`"2":${JSON.stringify(title)}`))
+})
+
 test("buildManifest: counts, hash and size match the published text", () => {
   const snapshot = { ...snapOf({ IT: { ...entries(2), 9: { phase: "upcoming" } } }), coverage: { IT: { complete: true } } }
-  const text = JSON.stringify(snapshot, null, 1) + "\n"
+  const text = formatSnapshot(snapshot)
   const m = buildManifest({
     snapshot, snapshotText: text, metrics: { calls: { tmdbList: 5, tmdbDetail: 3 }, candidates: 3, upcomingShadow: {}, justwatch: {} },
     http: { retries: 1, rateLimited: 1, errors: 0 }, jwStats: { asked: 4, cached: 4, available: 1, notAvailable: 1, miss: 1, errors: 1, blocked: false },
