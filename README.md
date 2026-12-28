@@ -8,33 +8,33 @@ Which movies are **in theaters or coming soon, but not available to stream or re
 ## Titles mapped today
 
 <!-- stats:start -->
-### 3922 movies mapped in 23 regions
-Updated 2026-12-27 10:26 UTC
+### 3941 movies mapped in 23 regions
+Updated 2026-12-28 11:43 UTC
 
 | Region | In theaters | Upcoming | Saved |
 | --- | ---: | ---: | ---: |
-| 🇺🇸 United States | 427 | 206 | **633** |
-| 🇫🇷 France | 349 | 229 | **578** |
-| 🇩🇪 Germany | 264 | 228 | **492** |
-| 🇧🇷 Brazil | 344 | 121 | **465** |
-| 🇮🇳 India | 240 | 144 | **384** |
-| 🇪🇸 Spain | 262 | 100 | **362** |
-| 🇯🇵 Japan | 221 | 131 | **352** |
-| 🇬🇧 United Kingdom | 255 | 94 | **349** |
-| 🇮🇹 Italy | 196 | 69 | **265** |
+| 🇺🇸 United States | 423 | 213 | **636** |
+| 🇫🇷 France | 355 | 229 | **584** |
+| 🇩🇪 Germany | 259 | 229 | **488** |
+| 🇧🇷 Brazil | 344 | 123 | **467** |
+| 🇮🇳 India | 240 | 145 | **385** |
+| 🇪🇸 Spain | 261 | 101 | **362** |
+| 🇯🇵 Japan | 222 | 132 | **354** |
+| 🇬🇧 United Kingdom | 251 | 95 | **346** |
+| 🇮🇹 Italy | 197 | 70 | **267** |
 | 🇲🇽 Mexico | 181 | 61 | **242** |
-| 🇰🇷 South Korea | 186 | 42 | **228** |
-| 🇨🇿 Czechia | 149 | 63 | **212** |
+| 🇰🇷 South Korea | 186 | 43 | **229** |
+| 🇨🇿 Czechia | 149 | 64 | **213** |
 | 🇹🇷 Türkiye | 134 | 77 | **211** |
-| 🇳🇱 Netherlands | 151 | 40 | **191** |
-| 🇦🇺 Australia | 114 | 53 | **167** |
-| 🇨🇦 Canada | 100 | 49 | **149** |
-| 🇮🇱 Israel | 84 | 45 | **129** |
-| 🇵🇱 Poland | 80 | 44 | **124** |
+| 🇳🇱 Netherlands | 152 | 45 | **197** |
+| 🇦🇺 Australia | 114 | 54 | **168** |
+| 🇨🇦 Canada | 99 | 50 | **149** |
+| 🇮🇱 Israel | 84 | 47 | **131** |
+| 🇵🇱 Poland | 82 | 43 | **125** |
 | 🇸🇪 Sweden | 73 | 30 | **103** |
-| 🇸🇦 Saudi Arabia | 83 | 6 | **89** |
-| 🇲🇾 Malaysia | 65 | 16 | **81** |
-| 🇵🇹 Portugal | 59 | 20 | **79** |
+| 🇸🇦 Saudi Arabia | 82 | 6 | **88** |
+| 🇲🇾 Malaysia | 66 | 16 | **82** |
+| 🇵🇹 Portugal | 59 | 22 | **81** |
 | 🇷🇴 Romania | 41 | 12 | **53** |
 <!-- stats:end -->
 
