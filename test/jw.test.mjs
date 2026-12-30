@@ -65,7 +65,6 @@ test("buildSnapshot: JustWatch 'available' removes an old in-theaters entry, a y
   const movies = Array.from({ length: MIN_ENTRIES + 5 }, (_, i) => 1000 + i)
   const getJson = async (path, params) => {
     if (path === "/discover/movie") return { total_pages: 1, results: params.page === "1" ? movies.map((id) => ({ id })) : [] }
-    if (path === "/movie/upcoming") return { total_pages: 1, results: [] }
     const id = Number(path.split("/").pop())
     const theatrical = id === 1001 ? "2026-12-14" : "2026-11-01" // 1001 is one day old
     return { id, title: `T${id}`, release_date: theatrical, release_dates: { results: [{ iso_3166_1: "IT", release_dates: [{ type: 3, release_date: `${theatrical}T00:00:00.000Z` }] }] }, "watch/providers": { results: {} } }

@@ -1,12 +1,12 @@
 # Data sources
 
-Last documentation review: 2026-12-15.
+Last documentation review: 2026-12-30.
 
 ## TMDB
 
 - **URL:** https://www.themoviedb.org/ , API `https://api.themoviedb.org/3`
 - **Access:** official API with the maintainer's own key (`TMDB_API_KEY`).
-- **Used:** `/discover/movie` (theatrical release types 2|3 per region, past window and far-ahead window), `/movie/upcoming`, `/movie/{id}` with `release_dates` and `watch/providers`.
+- **Used:** `/discover/movie` (theatrical release types 2|3 per region, past window and far-ahead window), `/movie/{id}` with `release_dates` and `watch/providers`.
 - **Purpose:** find candidate titles per region, regional theatrical and digital dates, regional providers.
 - **Frequency:** once a day (03:23 UTC), plus on demand and on title-request issues.
 - **Cache / retention:** none besides the published snapshot (`theatrical.json`) and remembered requests (`requests.json`, 150 days).
