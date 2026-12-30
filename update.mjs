@@ -1,4 +1,4 @@
-// Daily run: TMDB discover/upcoming per region -> theatrical.json (+ README stats).
+// Daily run: TMDB discover per region -> theatrical.json (+ README stats).
 // Also answers title requests: open issues labelled `title-request` and the
 // titles remembered in requests.json are checked in every region.
 // Env: TMDB_API_KEY (v3 key or v4 read token), GITHUB_TOKEN + GITHUB_REPOSITORY
@@ -117,7 +117,6 @@ const previous = readJson("theatrical.json", null)
 const snapshot = await buildSnapshot({
   getJson, requested, onRequested: (id, region, o) => outcomes.set(`${id}:${region}`, { id, region, ...o }),
   verifier: jw, metrics,
-  includeUpcoming: process.env.UPCOMING !== "0", // kept until the shadow figures (manifest.upcomingShadow) justify dropping it
 })
 console.log(`justwatch: ${JSON.stringify(jw.stats)}`)
 
@@ -126,7 +125,7 @@ console.log(`justwatch: ${JSON.stringify(jw.stats)}`)
 const snapshotText = formatSnapshot(snapshot)
 const manifest = buildManifest({
   snapshot, snapshotText, metrics, http, jwStats: jw.stats,
-  previousSnapshot: previous, previousManifest: readJson("manifest.json", null),
+  previousSnapshot: previous,
   runCommit: process.env.GITHUB_SHA, durationSec: Math.round((Date.now() - startedAt) / 1000),
 })
 const diff = diffSnapshots(previous, snapshot)
