@@ -8,34 +8,34 @@ Which movies are **in theaters or coming soon, but not available to stream or re
 ## Titles mapped today
 
 <!-- stats:start -->
-### 3948 movies mapped in 23 regions
-Updated 2026-12-29 11:12 UTC
+### 3928 movies mapped in 23 regions
+Updated 2026-12-30 10:52 UTC
 
 | Region | In theaters | Upcoming | Saved |
 | --- | ---: | ---: | ---: |
-| 🇺🇸 United States | 425 | 214 | **639** |
-| 🇫🇷 France | 355 | 231 | **586** |
-| 🇩🇪 Germany | 261 | 227 | **488** |
-| 🇧🇷 Brazil | 344 | 125 | **469** |
-| 🇮🇳 India | 239 | 147 | **386** |
-| 🇪🇸 Spain | 261 | 100 | **361** |
-| 🇯🇵 Japan | 222 | 133 | **355** |
-| 🇬🇧 United Kingdom | 247 | 94 | **341** |
-| 🇮🇹 Italy | 197 | 71 | **268** |
-| 🇲🇽 Mexico | 181 | 61 | **242** |
-| 🇰🇷 South Korea | 187 | 43 | **230** |
+| 🇺🇸 United States | 431 | 216 | **647** |
+| 🇫🇷 France | 363 | 224 | **587** |
+| 🇩🇪 Germany | 260 | 227 | **487** |
+| 🇧🇷 Brazil | 343 | 124 | **467** |
+| 🇮🇳 India | 238 | 148 | **386** |
+| 🇪🇸 Spain | 260 | 101 | **361** |
+| 🇯🇵 Japan | 220 | 135 | **355** |
+| 🇬🇧 United Kingdom | 243 | 96 | **339** |
+| 🇮🇹 Italy | 196 | 77 | **273** |
+| 🇰🇷 South Korea | 193 | 36 | **229** |
 | 🇨🇿 Czechia | 150 | 63 | **213** |
 | 🇹🇷 Türkiye | 134 | 77 | **211** |
+| 🇲🇽 Mexico | 149 | 61 | **210** |
 | 🇳🇱 Netherlands | 150 | 45 | **195** |
-| 🇦🇺 Australia | 111 | 54 | **165** |
+| 🇦🇺 Australia | 110 | 54 | **164** |
 | 🇨🇦 Canada | 99 | 50 | **149** |
-| 🇮🇱 Israel | 84 | 47 | **131** |
-| 🇵🇱 Poland | 81 | 42 | **123** |
-| 🇸🇪 Sweden | 72 | 30 | **102** |
+| 🇮🇱 Israel | 81 | 47 | **128** |
+| 🇵🇱 Poland | 79 | 39 | **118** |
+| 🇸🇪 Sweden | 70 | 30 | **100** |
 | 🇸🇦 Saudi Arabia | 82 | 5 | **87** |
-| 🇲🇾 Malaysia | 66 | 17 | **83** |
+| 🇲🇾 Malaysia | 66 | 20 | **86** |
 | 🇵🇹 Portugal | 58 | 22 | **80** |
-| 🇷🇴 Romania | 41 | 12 | **53** |
+| 🇷🇴 Romania | 42 | 12 | **54** |
 <!-- stats:end -->
 
 *In theaters*: already out in cinemas, not yet available digitally. *Upcoming*: not out in theaters yet, or out but with a digital release already scheduled for a future date. Data comes from TMDB, double-checked directly with JustWatch where TMDB has no availability data.
