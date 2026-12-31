@@ -11,6 +11,8 @@ test("hasDigitalOffer: cinema tickets do not count", () => {
   assert.equal(hasDigitalOffer([{ monetizationType: "CINEMA" }]), false)
   assert.equal(hasDigitalOffer([{ monetizationType: "CINEMA" }, { monetizationType: "RENT" }]), true)
   assert.equal(hasDigitalOffer([]), false)
+  for (const presentationType of ["DVD", "BLURAY", "BLURAY_4K"]) assert.equal(hasDigitalOffer([{ monetizationType: "BUY", presentationType }]), false)
+  assert.equal(hasDigitalOffer([{ monetizationType: "BUY", presentationType: "HD" }]), true)
 })
 
 test("verify: matches by TMDB id, caches the answer, a miss is unknown", async () => {
@@ -43,7 +45,7 @@ test("verify: a 403 blocks the rest of the run, budget caps requests", async () 
 
 test("pruneCache: available lasts long, not-available is re-asked soon", () => {
   const cache = {
-    "1:IT": { a: true, t: "2026-10-01" }, "2:IT": { a: false, t: "2026-12-07" }, "3:IT": { a: false, t: "2026-12-10" },
+    "1:IT": { a: true, d: 1, t: "2026-10-01" }, "7:IT": { a: true, t: "2026-12-14" }, "2:IT": { a: false, t: "2026-12-07" }, "3:IT": { a: false, t: "2026-12-10" },
     "4:IT": { a: null, n: 20, t: "2026-12-01" }, "5:IT": { a: null, n: 20, t: "2026-11-10" },
     "6:IT": { a: null, t: "2026-12-12" }, "7:IT": { a: null, t: "2026-12-01" }, // legacy misses keep 7 days
   }
@@ -55,7 +57,7 @@ test("parseBudget: only a non-negative integer overrides the default", () => {
 })
 
 test("verify: budget 0 asks nothing but still answers from the cache", async () => {
-  const v = createJwVerifier({ cache: { "1:IT": { a: true, t: "2026-12-14" } }, now: NOW, budget: 0, fetchImpl: async () => { throw new Error("must not be called") } })
+  const v = createJwVerifier({ cache: { "1:IT": { a: true, d: 1, t: "2026-12-14" } }, now: NOW, budget: 0, fetchImpl: async () => { throw new Error("must not be called") } })
   assert.equal(await v.verify(1, "A", "IT"), true)
   assert.equal(await v.verify(2, "B", "IT"), null)
   assert.equal(v.stats.asked, 0)

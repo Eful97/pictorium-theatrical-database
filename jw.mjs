@@ -8,7 +8,7 @@ const QUERY = `query GetTitleOffers($country: Country!, $language: Language!, $f
   popularTitles(country: $country, filter: $filter, first: 20) {
     edges { node {
       content(country: $country, language: $language) { title externalIds { tmdbId } }
-      offers(country: $country, platform: WEB) { monetizationType }
+      offers(country: $country, platform: WEB) { monetizationType presentationType }
     } }
   }
 }`
@@ -30,9 +30,10 @@ const HEADERS = {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-/** True when at least one offer is digital (cinema tickets do not count). */
+/** True when at least one offer is digital (cinema tickets and DVD/Blu-ray discs do not count). */
 export function hasDigitalOffer(offers) {
-  return Array.isArray(offers) && offers.some((o) => String(o?.monetizationType ?? "").toUpperCase() !== "CINEMA")
+  return Array.isArray(offers) && offers.some((o) => String(o?.monetizationType ?? "").toUpperCase() !== "CINEMA"
+    && !/^(DVD|BLURAY)/i.test(o?.presentationType ?? ""))
 }
 
 const ttlDays = (entry) => (entry.a === true ? TTL_AVAILABLE_DAYS : entry.a === false ? TTL_NOT_AVAILABLE_DAYS
@@ -50,6 +51,7 @@ export function pruneCache(cache, now = Date.now()) {
   for (const [k, v] of Object.entries(cache ?? {})) {
     const age = now - Date.parse(v?.t)
     if (!Number.isFinite(age)) continue
+    if (v.a === true && !v.d) continue // answered when discs counted as digital: ask again
     if (age < ttlDays(v) * DAY_MS) out[k] = v
   }
   return out
@@ -102,7 +104,7 @@ export function createJwVerifier({ cache = {}, now = Date.now(), budget = DEFAUL
         return null
       }
       const available = hasDigitalOffer(node.offers)
-      cache[key] = { a: available, t: new Date(now).toISOString().slice(0, 10) }
+      cache[key] = { a: available, ...(available ? { d: 1 } : {}), t: new Date(now).toISOString().slice(0, 10) }
       available ? stats.available++ : stats.notAvailable++
       return available
     } catch {
