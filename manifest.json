@@ -1,11 +1,11 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2027-01-01T11:16:46.591Z",
- "basedOnCommit": "402791dfb8a5b7c454a85041a575792128c4ccc2",
+ "generatedAt": "2027-01-02T10:30:57.479Z",
+ "basedOnCommit": "71bf16936f9d9ad92841641c2947abbd2d670640",
  "snapshot": {
   "file": "theatrical.json",
-  "bytes": 442671,
-  "sha256": "bf3bcc93a868d821c1bd451a6b94851f0d1a1a81236f79b0d3a1a7a3228da202"
+  "bytes": 439795,
+  "sha256": "26b5ffec43bdefc556f395616b2a5729e70dca30d86b349d7bb2eb9cc43e324e"
  },
  "regions": {
   "expected": 23,
@@ -14,60 +14,60 @@
  "alerts": [],
  "counts": {
   "regions": 23,
-  "entries": 5915,
+  "entries": 5877,
   "byPhase": {
-   "inTheaters": 4097,
-   "upcoming": 1818
+   "inTheaters": 4031,
+   "upcoming": 1846
   },
   "byRegion": {
-   "IT": 266,
-   "PL": 120,
-   "US": 652,
-   "GB": 342,
+   "IT": 264,
+   "PL": 117,
+   "US": 645,
+   "GB": 337,
    "FR": 596,
-   "DE": 510,
-   "ES": 360,
-   "MX": 205,
-   "IL": 124,
-   "JP": 356,
-   "KR": 222,
-   "PT": 78,
-   "BR": 460,
-   "IN": 386,
-   "CA": 148,
-   "AU": 164,
-   "CZ": 205,
-   "RO": 53,
+   "DE": 507,
+   "ES": 354,
+   "MX": 204,
+   "IL": 125,
+   "JP": 350,
+   "KR": 221,
+   "PT": 77,
+   "BR": 458,
+   "IN": 382,
+   "CA": 147,
+   "AU": 163,
+   "CZ": 206,
+   "RO": 51,
    "SA": 85,
    "TR": 211,
-   "NL": 191,
-   "SE": 99,
-   "MY": 82
+   "NL": 193,
+   "SE": 100,
+   "MY": 84
   }
  },
  "coverage": {
   "IT": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 393,
-   "checkedCount": 393,
-   "listCalls": 28,
+   "candidateCount": 388,
+   "checkedCount": 388,
+   "listCalls": 26,
    "errors": 0
   },
   "PL": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 188,
-   "checkedCount": 188,
+   "candidateCount": 187,
+   "checkedCount": 187,
    "listCalls": 18,
    "errors": 0
   },
   "US": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 1669,
-   "checkedCount": 1669,
-   "listCalls": 99,
+   "candidateCount": 1672,
+   "checkedCount": 1672,
+   "listCalls": 100,
    "errors": 0
   },
   "GB": {
@@ -75,79 +75,79 @@
    "truncated": false,
    "candidateCount": 888,
    "checkedCount": 888,
-   "listCalls": 54,
+   "listCalls": 55,
    "errors": 0
   },
   "FR": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 717,
-   "checkedCount": 717,
-   "listCalls": 45,
+   "candidateCount": 718,
+   "checkedCount": 718,
+   "listCalls": 46,
    "errors": 0
   },
   "DE": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 702,
-   "checkedCount": 702,
-   "listCalls": 42,
+   "candidateCount": 683,
+   "checkedCount": 683,
+   "listCalls": 41,
    "errors": 0
   },
   "ES": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 526,
-   "checkedCount": 526,
+   "candidateCount": 527,
+   "checkedCount": 527,
    "listCalls": 35,
    "errors": 0
   },
   "MX": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 352,
-   "checkedCount": 352,
-   "listCalls": 26,
+   "candidateCount": 345,
+   "checkedCount": 345,
+   "listCalls": 25,
    "errors": 0
   },
   "IL": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 162,
-   "checkedCount": 162,
+   "candidateCount": 156,
+   "checkedCount": 156,
    "listCalls": 16,
    "errors": 0
   },
   "JP": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 419,
-   "checkedCount": 419,
-   "listCalls": 28,
+   "candidateCount": 421,
+   "checkedCount": 421,
+   "listCalls": 30,
    "errors": 0
   },
   "KR": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 295,
-   "checkedCount": 295,
+   "candidateCount": 293,
+   "checkedCount": 293,
    "listCalls": 24,
    "errors": 0
   },
   "PT": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 130,
-   "checkedCount": 130,
-   "listCalls": 15,
+   "candidateCount": 126,
+   "checkedCount": 126,
+   "listCalls": 16,
    "errors": 0
   },
   "BR": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 751,
-   "checkedCount": 751,
-   "listCalls": 44,
+   "candidateCount": 739,
+   "checkedCount": 739,
+   "listCalls": 46,
    "errors": 0
   },
   "IN": {
@@ -155,7 +155,7 @@
    "truncated": false,
    "candidateCount": 565,
    "checkedCount": 565,
-   "listCalls": 34,
+   "listCalls": 36,
    "errors": 0
   },
   "CA": {
@@ -169,77 +169,77 @@
   "AU": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 310,
-   "checkedCount": 310,
-   "listCalls": 24,
+   "candidateCount": 305,
+   "checkedCount": 305,
+   "listCalls": 22,
    "errors": 0
   },
   "CZ": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 272,
-   "checkedCount": 272,
-   "listCalls": 22,
+   "candidateCount": 261,
+   "checkedCount": 261,
+   "listCalls": 23,
    "errors": 0
   },
   "RO": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 91,
-   "checkedCount": 91,
+   "candidateCount": 92,
+   "checkedCount": 92,
    "listCalls": 15,
    "errors": 0
   },
   "SA": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 106,
-   "checkedCount": 106,
+   "candidateCount": 101,
+   "checkedCount": 101,
    "listCalls": 15,
    "errors": 0
   },
   "TR": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 241,
-   "checkedCount": 241,
-   "listCalls": 18,
+   "candidateCount": 246,
+   "checkedCount": 246,
+   "listCalls": 19,
    "errors": 0
   },
   "NL": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 401,
-   "checkedCount": 401,
-   "listCalls": 30,
+   "candidateCount": 389,
+   "checkedCount": 389,
+   "listCalls": 29,
    "errors": 0
   },
   "SE": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 161,
-   "checkedCount": 161,
-   "listCalls": 15,
+   "candidateCount": 163,
+   "checkedCount": 163,
+   "listCalls": 17,
    "errors": 0
   },
   "MY": {
    "complete": true,
    "truncated": false,
-   "candidateCount": 119,
-   "checkedCount": 119,
+   "candidateCount": 117,
+   "checkedCount": 117,
    "listCalls": 15,
    "errors": 0
   }
  },
  "calls": {
-  "tmdbList": 686,
-  "tmdbDetail": 6723,
-  "tmdbDiscover": 686,
+  "tmdbList": 693,
+  "tmdbDetail": 6685,
+  "tmdbDiscover": 693,
   "tmdbRetries": 0,
-  "candidates": 6723,
-  "shortsSkipped": 1887,
-  "justWatchNew": 494,
-  "justWatchCacheHits": 3431
+  "candidates": 6685,
+  "shortsSkipped": 1882,
+  "justWatchNew": 116,
+  "justWatchCacheHits": 3754
  },
  "errors": {
   "tmdb": 0,
@@ -247,16 +247,16 @@
   "rateLimited": 0
  },
  "justWatch": {
-  "eligible": 3925,
+  "eligible": 3870,
   "removed": 2,
   "backlog": {},
   "oldestUnverifiedDays": {},
-  "available": 2,
-  "notAvailable": 455,
-  "miss": 37,
+  "available": 1,
+  "notAvailable": 99,
+  "miss": 16,
   "blocked": false
  },
- "durationSec": 549,
+ "durationSec": 281,
  "sources": [
   "TMDB",
   "JustWatch"
